@@ -1,0 +1,1103 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KS Custom Works — кузовной ремонт в Братске</title>
+<meta name="description" content="Кузовной ремонт, покраска, полировка, сварочные работы и тюнинг в Братске. Запишитесь на осмотр в KS Custom Works.">
+<meta name="theme-color" content="#10120f">
+<link rel="icon" href="assets/frame-1.svg">
+<style>
+:root{color-scheme:dark;--bg:#10120f;--panel:#181c16;--line:#333a30;--text:#f2f4ea;--muted:#b3bbae;--lime:#d8ff58;--ink:#131710;--radius:14px;--gutter:clamp(16px,5vw,76px);font-family:Arial,Helvetica,sans-serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:104px}
+body{margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,textarea,select{font:inherit}
+button{color:inherit;cursor:pointer}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--lime);outline-offset:4px}
+[hidden]{display:none!important}
+.skip{position:fixed;top:.5rem;left:.5rem;padding:1rem;background:var(--lime);color:var(--ink);z-index:10;transform:translateY(-200%)}
+.skip:focus{transform:none}
+.shell{width:min(calc(100% - var(--gutter)*2),1450px);margin-inline:auto}
+.header{position:sticky;z-index:5;top:0;background:rgba(16,18,15,.96);border-bottom:1px solid var(--line);backdrop-filter:blur(16px)}
+.header-inner{min-height:77px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:28px}
+.brand{display:inline-flex;align-items:center;gap:9px;width:max-content;text-decoration:none}
+.brand b{font-size:38px;line-height:1;font-weight:950;letter-spacing:-.13em;font-style:italic;padding-right:4px}
+.brand b span{color:var(--lime)}
+.brand small{font-weight:800;letter-spacing:.13em;font-size:9px;line-height:1.04}
+.header nav{display:flex;align-items:center;gap:clamp(16px,3vw,44px)}
+.header nav a{font-size:14px;color:var(--muted);white-space:nowrap;display:grid;align-items:center;min-height:44px}
+.header nav a:hover,.hero-link:hover,.footer a:hover{color:var(--lime)}
+.button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:16px;border:1px solid transparent;border-radius:6px;padding:0 16px;font-weight:750;font-size:14px;line-height:1.15;text-align:center}
+.button span{font-size:17px}
+.button-primary{background:var(--lime);color:var(--ink)}
+.button-primary:hover{background:#ebffa3}
+.button-outline{background:transparent;border-color:#586252}
+.button-outline:hover{border-color:var(--lime);color:var(--lime)}
+.nav-cta{justify-self:end}
+.hero{padding-block:clamp(42px,8vw,111px) clamp(47px,7vw,100px);display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.3fr);gap:clamp(18px,4vw,60px);align-items:center}
+.hero-copy{position:relative;z-index:1}
+.eyebrow{display:flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);line-height:1.5}
+.eyebrow span,.stage-label span{width:7px;height:7px;flex:none;border-radius:50%;background:var(--lime)}
+h1,h2,h3,p{margin:0}
+h1,h2{font-weight:850;letter-spacing:-.075em;line-height:.98}
+h1{font-size:clamp(3.55rem,6.6vw,7.3rem);margin-block:21px 24px}
+h1 em{font-style:normal;color:var(--lime)}
+h2{font-size:clamp(2.5rem,5.0vw,5.2rem)}
+.hero p,.section-head p,.works p,.booking-grid>div>p{color:var(--muted);line-height:1.6;font-size:clamp(.94rem,1.55vw,1.11rem);max-width:35ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;margin-top:27px}
+.hero-link{display:inline-flex;gap:9px;align-items:center;min-height:44px;font-size:14px;font-weight:700}
+.hero-link span{color:var(--lime)}
+.stage{border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
+.view{position:relative;overflow:hidden;isolation:isolate;aspect-ratio:3/2;background:#181f16;touch-action:pan-y}
+.scene{position:absolute;width:100%;height:100%;inset:0;object-fit:cover;opacity:0;transform-origin:var(--origin-x,50%) var(--origin-y,50%);transform:scale(var(--zoom,1));transition:opacity .55s ease,transform .65s cubic-bezier(.2,.7,.25,1);pointer-events:none}
+.scene.current{opacity:1}
+.view::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0b0e0a96,transparent 23%);pointer-events:none}
+.stage-label,.stage-index{position:absolute;top:16px;z-index:1;font:700 10px/1.3 Arial,sans-serif;letter-spacing:.09em;border:1px solid #ffffff37;background:#10150fe6;border-radius:4px;padding:8px 9px}
+.stage-label{left:16px;display:flex;align-items:center;gap:6px}
+.stage-index{right:16px}
+.stage-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 10px}
+.angles{display:flex;gap:5px}
+.angle{background:transparent;border:1px solid transparent;border-radius:5px;color:var(--muted);font-size:13px;font-weight:700;min-height:44px;padding:0 11px}
+.angle[aria-pressed=true]{color:var(--lime);background:#262e20;border-color:#414f38}
+.angle:hover{color:var(--lime)}
+.concept{font-size:11px;color:var(--muted);white-space:nowrap;padding-right:5px}
+.spots{position:absolute;z-index:2;inset:0;pointer-events:none}
+.spot{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:46px;height:46px;background:transparent;border:none;display:grid;place-items:center;pointer-events:auto}
+.spot span{display:grid;place-items:center;border:1px solid var(--lime);border-radius:50%;width:30px;height:30px;color:var(--lime);background:#1b2818;font-size:21px;line-height:1;box-shadow:0 0 0 5px #d8ff5842}
+.spot[aria-pressed=true] span,.spot:hover span{color:var(--ink);background:var(--lime)}
+.spot:focus-visible{border-radius:50%}
+.spot-info{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding:10px 12px}
+.spot-info strong{font-size:15px}
+.spot-info p{font-size:12px;color:var(--muted);margin-top:4px}
+.spot-info a{color:var(--lime);font-size:13px;white-space:nowrap;display:grid;align-items:center;min-height:44px}
+.spot-info button{width:44px;height:44px;border:1px solid var(--line);border-radius:5px;background:transparent;font-size:24px}
+.section{padding-block:clamp(49px,8vw,106px)}
+.rule{border-top:1px solid var(--line)}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px}
+.section h2{margin-top:12px}
+.service-toolbar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.service-filters,.service-navigation{display:flex;align-items:center;gap:5px}
+.service-filters{flex-wrap:wrap}
+.service-navigation{margin-left:auto}
+.service-navigation span{font-size:.8rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.service-navigation button{width:44px;height:44px;border:1px solid var(--line);border-radius:7px;background:var(--panel);color:var(--lime);font-size:23px}
+.service-navigation button:disabled{opacity:.42;cursor:default}
+.service-navigation button:hover:not(:disabled){background:#293323}
+.services{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 30px) / 4);gap:10px;overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scrollbar-color:#58694b #111a12;padding-bottom:9px}
+.services .service{scroll-snap-align:start}
+.services:focus-visible{outline-offset:3px}
+.service{display:flex;flex-direction:column;min-height:237px;padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);scroll-margin-top:78px}
+.service:target{border-color:var(--lime)}
+.service-icon{font-size:30px;line-height:1;color:var(--lime);margin-bottom:20px}
+.service h3{font-size:clamp(1rem,1.55vw,1.37rem);letter-spacing:-.035em}
+.service p{font-size:.87rem;line-height:1.52;color:var(--muted);margin-block:9px 15px}
+.service-foot{display:flex;justify-content:space-between;align-items:center;gap:2px;margin-top:auto;border-top:1px solid var(--line);padding-top:7px}
+.service-foot span{font-size:14px;color:var(--lime);font-weight:700}
+.service-foot a{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:6px}
+.service-foot a:hover{background:#293323;color:var(--lime)}
+.price-note{max-width:70ch;margin:16px 0 0;color:var(--muted);font-size:.81rem;line-height:1.5}
+.works{background:#131611}
+.works-grid,.booking-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);align-items:center;gap:clamp(25px,6vw,85px)}
+.works p,.booking-grid>div>p{margin:18px 0 10px}
+.comparison{--position:50%;position:relative;isolation:isolate;aspect-ratio:3/2;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:#232820}
+.comparison img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.comparison .before{clip-path:inset(0 calc(100% - var(--position)) 0 0)}
+.compare-label{position:absolute;top:13px;background:#121710e8;border:1px solid #ffffff40;color:var(--text);padding:6px 9px;border-radius:4px;font-size:11px;font-weight:700}
+.compare-label.left{left:13px}.compare-label.right{right:13px}
+.divider{position:absolute;top:0;bottom:0;left:var(--position);width:2px;background:var(--lime);transform:translateX(-50%);display:grid;align-items:center;justify-items:center}
+.divider span{display:grid;place-items:center;background:var(--lime);color:var(--ink);border-radius:50%;width:43px;height:43px;white-space:nowrap;font-size:22px;font-weight:700;transform:translateX(-50%)}
+.comparison input{position:absolute;appearance:none;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.comparison input::-webkit-slider-thumb{appearance:none;width:1px;height:42px}
+.comparison input::-moz-range-thumb{appearance:none;width:1px;height:42px;border:0}
+.comparison:focus-within{outline:2px solid var(--lime);outline-offset:4px}
+.booking-grid{align-items:start}
+.form,.admin-panel{padding:clamp(16px,3vw,30px);background:var(--panel);border:1px solid var(--line);border-radius:var(--radius)}
+.form label{display:grid;gap:7px;font-size:14px;font-weight:700;margin-bottom:15px}
+.form label span{font-weight:400;color:var(--muted)}
+.form-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.form input:not([type=checkbox]),.form select,.form textarea,.order select{width:100%;min-height:46px;border:1px solid #51594d;border-radius:6px;background:#10130f;color:var(--text);padding:9px 11px;font-size:16px}
+.form textarea{resize:vertical}
+.form label.consent{display:flex;gap:7px;align-items:start;line-height:1.5}
+.consent input{accent-color:var(--lime);width:19px;height:19px;flex:none;margin-top:1px}
+.form-status{font-size:14px;line-height:1.45;color:var(--lime)}
+.form-status:not(:empty){margin-top:13px}
+.form-status.error{color:#ffa392}
+.mode-note{font-size:13px;line-height:1.5;color:var(--muted);margin-bottom:15px}
+.mode-note:empty{display:none}
+button:disabled,select:disabled{opacity:.62;cursor:wait}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px;padding-block:25px}
+.address,.footer-links{color:var(--muted);font-size:14px;line-height:1.6}
+.footer-links{display:grid;gap:4px}
+.address a,.footer-links a{display:inline-flex;align-items:center;min-height:44px}
+.admin{min-height:100svh}
+.admin-main{padding-block:50px 85px}
+.admin-main h1{font-size:clamp(2.3rem,7vw,4.5rem);margin-top:15px}
+.admin-panel{max-width:545px}
+.admin-actions{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.orders{display:grid;gap:10px}
+.order{border:1px solid var(--line);border-radius:9px;padding:15px;background:var(--panel);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(120px,170px);gap:8px 20px;align-items:start;overflow-wrap:anywhere}
+.order p,.order time{font-size:14px;color:var(--muted);line-height:1.5}
+.order a{color:var(--lime);display:inline-flex;align-items:center;min-height:44px}
+.order select{grid-column:3;grid-row:1/3}
+@media(max-width:1050px){.hero{gap:20px}.services{grid-auto-columns:calc((100% - 20px) / 3)}}
+@media(max-width:740px){
+ html{scroll-padding-top:112px}.header-inner{grid-template-columns:1fr auto;min-height:auto;gap:0 10px;padding-top:6px}.header nav{grid-row:2;grid-column:1/-1;justify-content:space-between;gap:10px}.header nav a{font-size:13px}.brand b{font-size:33px}.brand small{font-size:8px}.nav-cta{min-height:44px;font-size:12px;padding-inline:10px;gap:6px}
+ .hero{grid-template-columns:minmax(0,1fr);padding-block:29px 44px;gap:24px}
+ h1{font-size:clamp(3.05rem,12.4vw,5rem);margin-block:11px 15px}
+ .hero p{max-width:39ch}.hero-actions{margin-top:15px}.stage-label,.stage-index{top:9px;padding:6px;font-size:9px}.stage-label{left:9px}.stage-index{right:9px}.stage-bar{padding:5px 6px;gap:3px}.angle{padding-inline:7px;font-size:12px}.angles{gap:1px}.concept{font-size:9px;padding-right:1px}
+ .section-head{display:block}.section-head p{margin-top:11px}.services{grid-auto-columns:min(83%,310px);gap:8px}.service{padding:12px;min-height:197px}.service-icon{margin-bottom:12px}.service-foot span{font-size:12px}
+ .works-grid,.booking-grid{grid-template-columns:minmax(0,1fr)}
+ .order{grid-template-columns:1fr}.order select{grid-column:auto;grid-row:auto}
+}
+@media(max-width:365px){.form-pair{grid-template-columns:1fr;gap:0}.hero-actions{gap:1px 9px}.hero-actions .button{padding-inline:8px;gap:5px}.hero-actions .hero-link{font-size:12px}.spot-info{grid-template-columns:1fr auto;gap:3px}.spot-info a{grid-row:2}.spot-info button{grid-column:2;grid-row:1/3}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
+.case-tabs{flex-wrap:wrap;margin-top:12px}
+.case-tabs .angle{border-color:var(--line)}
+#load-more{margin-top:12px}
+#show-demo{margin-top:5px}
+.header-inner{grid-template-columns:1fr auto auto auto;gap:clamp(12px,2.1vw,30px)}
+.header-phone{font-size:13px;font-weight:700;white-space:nowrap;min-height:44px;display:grid;align-items:center}
+.header-phone:hover{color:var(--lime)}
+.hero{padding-block:clamp(35px,6.1vw,90px) clamp(40px,6vw,80px)}
+h1{font-size:clamp(3rem,5.6vw,6.2rem);letter-spacing:-.077em}
+.photo-status{font-size:13px;line-height:1.45;color:var(--muted)}
+.process-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.process-grid article{border-top:1px solid var(--line);padding:19px 0 5px}
+.process-grid h3{margin-bottom:8px;font-size:20px;letter-spacing:-.04em}
+.process-grid p{line-height:1.58;color:var(--muted);max-width:37ch}
+.credits{padding-bottom:22px;color:var(--muted);font-size:12px;line-height:1.5}
+.credits a{text-decoration:underline;text-underline-offset:2px}
+.mobile-contact{display:none}
+@media(max-width:840px){.header-phone{display:none}.header-inner{grid-template-columns:1fr auto 1fr}}
+@media(max-width:740px){
+ .header-inner{grid-template-columns:1fr auto;gap:0 10px}.header nav{grid-row:2;grid-column:1/-1}
+ .hero{padding-block:21px 42px;gap:16px}
+ h1{font-size:clamp(2.35rem,9.25vw,4.7rem);margin-block:9px 13px}
+ .hero-actions{margin-top:11px}
+ .process-grid{grid-template-columns:1fr;gap:8px}.process-grid p{max-width:55ch}
+ .mobile-contact{position:fixed;z-index:6;left:0;right:0;bottom:0;padding:7px max(var(--gutter),env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(var(--gutter),env(safe-area-inset-left));display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:7px;border-top:1px solid var(--line);background:#10120ff5;backdrop-filter:blur(16px)}
+ .mobile-contact .button{min-height:44px;padding-inline:5px;font-size:13px}
+ body:not(.admin){padding-bottom:calc(59px + env(safe-area-inset-bottom))}
+}
+
+/* The garage is the first viewport. Its controls are independent of the photograph. */
+.garage-header{
+ position:absolute;top:0;left:0;right:0;z-index:7;border-bottom:1px solid #e6ffe72b;
+ background:linear-gradient(180deg,#0c100ded,#0c100d9c);padding-top:env(safe-area-inset-top)
+}
+.garage-header .shell{width:min(calc(100% - var(--gutter)*2),1600px)}
+.garage-header .header nav a,.garage-header nav a{color:#e4e9e1}
+.garage-header nav a:hover{color:var(--lime)}
+.garage-header .nav-cta{border-color:#b9e46b88}
+.garage-hero{
+ --garage-edge:clamp(16px,4vw,70px);--garage-footer:calc(22px + env(safe-area-inset-bottom));
+ position:relative;display:block;width:100%;height:100vh;height:100svh;min-height:0;
+ margin:0;padding:0;isolation:isolate;overflow:hidden;background:#101611;scroll-margin-top:0
+}
+.garage-page .garage-hero{scroll-margin:0}
+.garage-hero .hero-copy{
+ position:absolute;top:clamp(101px,16vh,185px);left:var(--garage-edge);z-index:3;
+ pointer-events:none;transition:opacity .28s ease
+}
+.garage-hero .hero-copy .eyebrow{color:#e1e9dc;text-shadow:0 2px 14px #000}
+.garage-hero h1{font-size:clamp(2rem,4.2vw,4.45rem);margin-block:12px 0;letter-spacing:-.068em;text-shadow:0 2px 18px #000a}
+.garage-hero .stage{position:absolute;inset:0;border:0;border-radius:0;background:transparent;overflow:clip}
+.garage-hero .view{
+ position:absolute;inset:0;isolation:isolate;aspect-ratio:auto;overflow:hidden;touch-action:pan-y;
+ background:#101611
+}
+.garage-hero .view::before{
+ content:"";position:absolute;inset:-40px;background-image:var(--garage-backdrop,none);
+ background-size:cover;background-position:center;filter:blur(32px) brightness(.53);opacity:.88
+}
+.garage-hero .view::after{
+ z-index:1;background:linear-gradient(180deg,#07100b50 0%,transparent 29%,transparent 69%,#080d09c9 100%),
+ linear-gradient(90deg,#090e0bcf 0%,#090e0b15 34%,transparent 81%);
+}
+.photo-plane{
+ position:absolute;inset:0;transform-origin:0 0;
+}
+.photo-plane picture,.photo-plane img{display:block;width:100%;height:100%;object-fit:cover}
+.photo-plane .spots{z-index:3}
+.photo-plane .spot{transform:translate(-50%,-50%);width:54px;height:54px}
+.photo-plane .spot span{
+ background:#c7fa67;color:#142113;border:2px solid #e5ffa6;font-size:23px;width:32px;height:32px;
+ box-shadow:0 0 0 5px #c7fa674a,0 0 19px #bdf961a6;
+}
+.photo-plane .spot[aria-pressed=true] span{background:#eaffbc;box-shadow:0 0 0 6px #ceff7a69,0 0 25px #c7fa68}
+.garage-hero .stage-bar{
+ position:absolute;z-index:5;left:var(--garage-edge);bottom:var(--garage-footer);
+ border:1px solid #b1c6b357;border-radius:11px;padding:5px;gap:6px;max-width:calc(100% - var(--garage-edge)*2);
+ background:#101710ed;backdrop-filter:blur(12px)
+}
+.garage-hero .spot-info,.garage-hero .photo-status{
+ position:absolute;z-index:5;right:var(--garage-edge);bottom:calc(86px + env(safe-area-inset-bottom));
+ width:min(440px,calc(100% - var(--garage-edge)*2));padding:13px;
+ border:1px solid #acc1a76b;border-radius:10px;background:#101710f0;backdrop-filter:blur(12px)
+}
+.garage-hero .spot-info strong{font-size:17px}
+.garage-hero .spot-info p{line-height:1.45}
+.garage-next{
+ position:absolute;z-index:6;right:var(--garage-edge);bottom:var(--garage-footer);
+ min-height:47px;display:inline-flex;align-items:center;gap:12px;padding:0 18px;
+ border:1px solid #b8eb718c;border-radius:7px;background:#111b13e8;color:#e9f4e3;
+ font-size:14px;font-weight:750
+}
+.garage-next span{color:var(--lime);font-size:20px}
+.garage-next:hover{background:#253724;color:var(--lime)}
+.garage-hero.is-detail .hero-copy{opacity:0}
+@media(min-width:741px){.garage-hero .hero-copy{padding-right:18px}}
+@media(max-width:740px){
+ .garage-header .header-inner{padding-top:5px}
+ .garage-header .nav-cta{padding-inline:8px;white-space:nowrap;gap:4px}
+ .garage-hero{--garage-footer:calc(57px + env(safe-area-inset-bottom))}
+ .garage-hero .hero-copy{top:calc(117px + env(safe-area-inset-top));left:var(--garage-edge)}
+ .garage-hero h1{font-size:clamp(2.15rem,9.5vw,4rem);margin-top:7px}
+ .garage-hero .hero-copy .eyebrow{font-size:10px}
+ .garage-hero .view::after{
+  background:linear-gradient(180deg,#0a100dee 0%,#0a100d10 32%,transparent 64%,#080d09c9 100%)
+ }
+ .garage-hero .stage-bar{right:var(--garage-edge)}
+ .garage-hero .spot-info,.garage-hero .photo-status{bottom:calc(126px + env(safe-area-inset-bottom))}
+ .garage-hero .spot-info{padding:9px}
+ .garage-next{bottom:calc(7px + env(safe-area-inset-bottom));min-height:44px;border:0;background:#111913d9}
+ .garage-page.in-garage .mobile-contact{visibility:hidden}
+}
+@media(max-aspect-ratio:9/10){
+ .photo-plane img{mask-image:linear-gradient(to bottom,transparent,#000 9%,#000 85%,transparent)}
+}
+@media(max-height:520px) and (orientation:landscape){
+ .garage-hero .hero-copy{top:75px}
+ .garage-hero h1{font-size:clamp(1.7rem,4.2vw,2.7rem)}
+ .garage-hero .stage-bar{bottom:8px}
+ .garage-next{bottom:8px}
+}
+html:has(.garage-page){scroll-padding-top:0}
+@media(max-width:740px) and (max-height:520px) and (orientation:landscape){
+ .garage-hero .hero-copy{top:calc(101px + env(safe-area-inset-top))}
+ .garage-hero .stage-bar{right:auto}
+}
+
+.orbit-frames{position:absolute;inset:0;pointer-events:none}
+.orbit-frame{position:absolute;inset:0;overflow:hidden;opacity:0}
+.orbit-frame img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--shot-x,50%) var(--shot-y,50%)}
+.garage-hero .stage-bar{justify-content:flex-start;gap:4px;padding:5px}
+.shot-button{
+ min-height:44px;padding:0 12px;border:1px solid transparent;border-radius:6px;white-space:nowrap;
+ background:transparent;color:#e3ebdf;font-size:13px;font-weight:700
+}
+.shot-button[aria-pressed=true],.shot-button:hover:not(:disabled){background:#233322;color:var(--lime);border-color:#647a49}
+.shot-button:disabled{opacity:.55;cursor:default}
+.shot-reset{border-color:#465347;padding-inline:9px}
+.shot-reset span{margin-right:3px;color:var(--lime)}
+.garage-hero.is-detail .hero-copy{visibility:hidden}
+@media(max-aspect-ratio:9/10){
+ .orbit-frame{background:#121b15}
+ .orbit-frame::before{content:"";position:absolute;inset:-22px;background:var(--orbit-backdrop) center/cover no-repeat;filter:blur(23px) brightness(.42)}
+ .orbit-frame img{
+  position:absolute;inset:17% 0 auto;height:62%;object-fit:cover;
+  mask-image:linear-gradient(to bottom,transparent,#000 17%,#000 85%,transparent)
+ }
+}
+@media(max-width:740px){
+ .garage-hero .stage-bar{justify-content:space-between}
+ .shot-button{font-size:12px;padding-inline:7px}
+}
+.garage-hero.is-detail #spots{visibility:hidden}
+@media(max-width:350px){
+ .garage-hero .stage-bar{justify-content:space-between;gap:2px;padding:4px}
+ .shot-button{font-size:11.5px;padding-inline:5px}
+ .shot-reset span{margin-right:1px}
+}
+
+.visually-hidden{
+ position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap
+}
+.garage-hero .spot-info.has-inspection{grid-template-columns:minmax(0,1fr) 44px;gap:8px}
+.spot-info.has-inspection #close-spot{grid-column:2;grid-row:1;align-self:start}
+.part-inspection{grid-column:1/-1;border-top:1px solid var(--line);padding-top:7px;min-width:0}
+.inspection-label{display:block;color:#aab8a3;font-size:11px;margin-bottom:6px}
+.inspection-actions,.inspection-switch{display:flex;align-items:center;gap:5px}
+.inspection-actions{flex-wrap:wrap}
+.inspection-switch{background:#111912;border:1px solid var(--line);border-radius:8px;padding:2px}
+.garage-hero .inspection-switch button{
+ width:auto;min-width:42px;height:38px;padding-inline:8px;font-size:12px;line-height:1;border:1px solid transparent
+}
+.shot-reset .reset-long,.shot-reset .reset-short{color:inherit;margin:0}
+.shot-reset .reset-short{display:none}
+@media(max-width:410px){.shot-reset .reset-long{display:none}.shot-reset .reset-short{display:inline}}
+.inspection-switch button[aria-pressed=true]{color:var(--lime);background:#253422;border-color:#516444}
+.garage-hero .inspection-actions a{
+ display:inline-flex;min-height:42px;font-size:12px;padding:0 10px;color:#0c160a;white-space:normal
+}
+.price-note a{text-decoration:underline;text-underline-offset:3px}
+.case-grid{margin-top:24px}
+.case-grid h3,.photo-inquiry h3{font-size:clamp(1.34rem,3vw,2rem);line-height:1.16}
+.case-grid p.case-caption{font-size:.84rem;margin:10px 0 0}
+.case-story{margin-left:12px}
+.case-photo-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.case-photo-pair figure{margin:0;min-width:0;background:#191e17;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.case-photo-pair img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:center 55%}
+.case-photo-pair figcaption{color:var(--muted);font-size:12px;padding:8px}
+.photo-inquiry{padding:18px;border:1px solid var(--line);border-radius:var(--radius);background:#181e16;display:grid;gap:9px}
+.photo-inquiry label,.inquiry-status{font-size:13px;color:var(--muted)}
+.photo-inquiry p{max-width:65ch;color:var(--muted);margin:0;font-size:.95rem;line-height:1.45}
+.photo-inquiry textarea{padding:10px;background:#10150f;color:inherit;border:1px solid var(--line);border-radius:8px;width:100%;min-width:0;font:inherit;resize:vertical}
+.inquiry-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.inquiry-status:empty{display:none}
+@media(min-width:741px){
+ .photo-inquiry{grid-column:1/-1;grid-row:2}
+ #booking-form{grid-column:2;grid-row:1}
+}
+@media(max-width:740px){
+ .garage-hero .spot-info.has-inspection{bottom:calc(118px + env(safe-area-inset-bottom))}
+ .inspection-actions{gap:4px}
+ .garage-hero .inspection-actions a{font-size:11px;padding:0 7px}
+ .case-story{margin-left:0;display:flex}
+}
+
+.garage-hero .inspection-actions .inspection-price{color:var(--lime);padding-inline:3px;min-height:32px;text-decoration:underline;text-underline-offset:3px}
+.orbit-frame.orbit-optics img{transform:scale(1.3);transform-origin:5% 29%}
+@media(max-aspect-ratio:9/10){.orbit-frame.orbit-optics img{transform:scale(1.02)}}
+
+</style>
+</head>
+<body class="garage-page in-garage">
+<a class="skip" href="#main">К содержанию</a>
+<header class="header garage-header">
+  <div class="shell header-inner">
+    <a class="brand" href="#garage" aria-label="KS Custom Works, на главную"><b>KS<span>.</span></b><small>CUSTOM<br>WORKS</small></a>
+    <nav aria-label="Основная навигация"><a href="#garage">Гараж</a><a href="#services">Услуги</a><a href="#works">Работы</a><a href="#contacts">Контакты</a></nav>
+    <a class="header-phone" href="tel:+79836903746">+7 (983) 690-37-46</a>
+    <a class="button button-outline nav-cta" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener">Оценить по фото</a>
+  </div>
+</header>
+<main id="main">
+<section class="hero garage-hero" id="garage" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <div class="eyebrow"><span></span> Кузовная мастерская · Братск</div>
+    <h1 id="hero-title">Кузовной ремонт<br><em>и покраска.</em></h1>
+  </div>
+  <div class="stage">
+    <div class="view" id="garage-view">
+      <div class="photo-plane" id="photo-plane">
+        <picture>
+          <source media="(max-aspect-ratio: 9/10)" srcset="assets/frame-2.webp">
+          <img id="garage-photo" src="assets/frame-3.webp" alt="Тёмно-зелёный Porsche 911 под светом гаража KS Custom Works" fetchpriority="high" decoding="async">
+        </picture>
+        <div id="spots" class="spots"></div>
+      </div>
+      <div class="orbit-frames" id="orbit-frames" aria-hidden="true">
+        <div class="orbit-frame"></div>
+        <div class="orbit-frame"></div>
+      </div>
+    </div>
+    <div class="stage-bar" id="photo-controls" role="group" aria-label="Ракурсы автомобиля">
+      <button type="button" class="shot-button" data-shot="hood" aria-pressed="false">Капот</button>
+      <button type="button" class="shot-button" data-shot="fender" aria-pressed="false">Крыло</button>
+      <button type="button" class="shot-button" data-shot="door" aria-pressed="false">Дверь</button>
+      <button type="button" class="shot-button" data-shot="light" aria-pressed="false">Фара</button>
+      <button type="button" class="shot-button shot-reset" id="photo-reset" disabled><span aria-hidden="true">⟲</span> <span class="reset-long">Общий план</span><span class="reset-short" aria-hidden="true">Общий</span></button>
+    </div>
+    <p class="photo-status" id="photo-status" role="status" hidden></p>
+    <div class="spot-info has-inspection" id="spot-info" hidden aria-live="polite">
+      <div><strong id="spot-title"></strong><p id="spot-text"></p></div>
+      <button id="close-spot" type="button" aria-label="Закрыть описание">×</button>
+      <div class="part-inspection" id="part-inspection" hidden>
+        <span class="inspection-label">Демонстрация на Porsche</span>
+        <div class="inspection-actions">
+          <div class="inspection-switch" role="group" aria-label="Состояние детали">
+            <button type="button" data-condition="before" aria-pressed="true">До</button>
+            <button type="button" data-condition="after" aria-pressed="false">После</button>
+          </div>
+          <a class="button button-primary" href="#photo-inquiry" data-inquiry>У меня похожее повреждение</a>
+          <a class="inspection-price" id="inspection-price" href="#services"></a>
+        </div>
+        <span id="inspection-state" class="visually-hidden" role="status"></span>
+      </div>
+    </div>
+  </div>
+  <a class="garage-next" href="#services">К услугам <span aria-hidden="true">↓</span></a>
+</section>
+<section class="section rule" id="services" aria-labelledby="services-title">
+  <div class="shell">
+    <div class="section-head"><div><div class="eyebrow"><span></span> Услуги и цены</div><h2 id="services-title">Что делаем</h2></div><p>Оцениваем повреждения, согласовываем объём работ, сроки и стоимость перед ремонтом.</p></div>
+    <div class="service-toolbar">
+      <div class="service-filters" role="group" aria-label="Категории услуг">
+        <button type="button" class="angle" data-price-filter="all" aria-pressed="true">Все</button>
+        <button type="button" class="angle" data-price-filter="body" aria-pressed="false">Кузов</button>
+        <button type="button" class="angle" data-price-filter="paint" aria-pressed="false">Покраска</button>
+        <button type="button" class="angle" data-price-filter="finish" aria-pressed="false">Полировка и оптика</button>
+        <button type="button" class="angle" data-price-filter="noise" aria-pressed="false">Шумоизоляция</button>
+      </div>
+      <div class="service-navigation" role="group" aria-label="Листать прайс">
+        <span id="price-position" aria-hidden="true"></span>
+        <button type="button" data-price-step="-1" aria-controls="price-carousel" aria-label="Предыдущая услуга" disabled>‹</button>
+        <button type="button" data-price-step="1" aria-controls="price-carousel" aria-label="Следующая услуга">›</button>
+      </div>
+    </div>
+    <div class="services" id="price-carousel" tabindex="0" role="region" aria-label="Карусель услуг и цен">
+      <article id="service-body" class="service" data-price-category="body"><div class="service-icon" aria-hidden="true">⌁</div><h3>Ремонт вмятин</h3><p>Восстанавливаем форму кузовных деталей после вмятин.</p><div class="service-foot"><span>от 2 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Ремонт вмятин — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-paint" class="service" data-price-category="paint"><div class="service-icon" aria-hidden="true">◈</div><h3>Покраска элемента</h3><p>Подбираем оттенок и окрашиваем отдельную деталь кузова.</p><div class="service-foot"><span>от 15 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Покраска элемента — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-optics" class="service" data-price-category="finish"><div class="service-icon" aria-hidden="true">✦</div><h3>Полировка и восстановление оптики</h3><p>Убираем помутнение и мелкие следы износа на фарах.</p><div class="service-foot"><span>от 1 500 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Полировка и восстановление оптики — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-scratches" class="service" data-price-category="finish"><div class="service-icon" aria-hidden="true">⌁</div><h3>Удаление царапин</h3><p>Подбираем способ восстановления по глубине царапин.</p><div class="service-foot"><span>от 2 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Удаление царапин — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-geometry" class="service" data-price-category="body"><div class="service-icon" aria-hidden="true">⌗</div><h3>Восстановление геометрии кузова</h3><p>Исправляем деформации и перекосы кузова после ДТП.</p><div class="service-foot"><span>от 20 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Восстановление геометрии кузова — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-weld" class="service" data-price-category="body"><div class="service-icon" aria-hidden="true">⌗</div><h3>Сварочные работы</h3><p>Выполняем сварку кузова и меняем проржавевшие пороги.</p><div class="service-foot"><span>от 5 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Сварочные работы — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-bumper" class="service" data-price-category="paint"><div class="service-icon" aria-hidden="true">◈</div><h3>Покраска бамперов</h3><p>Окрашиваем новые и восстановленные бамперы.</p><div class="service-foot"><span>от 15 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Покраска бамперов — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-full-paint" class="service" data-price-category="paint"><div class="service-icon" aria-hidden="true">◈</div><h3>Покраска автомобиля в круг</h3><p>Готовим кузов и окрашиваем все наружные элементы.</p><div class="service-foot"><span>от 200 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Покраска автомобиля в круг — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-polish" class="service" data-price-category="finish"><div class="service-icon" aria-hidden="true">✦</div><h3>Полировка элемента</h3><p>Возвращаем блеск и убираем мелкие потёртости на детали.</p><div class="service-foot"><span>от 1 500 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Полировка элемента — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-noise-doors" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Шумоизоляция дверей</h3><p>Снижаем шум с улицы и вибрацию дверных панелей.</p><div class="service-foot"><span>от 7 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Шумоизоляция дверей — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-noise-roof" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Шумоизоляция крыши</h3><p>Уменьшаем шум дождя и вибрацию крыши.</p><div class="service-foot"><span>от 3 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Шумоизоляция крыши — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-noise-full" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Комплексная шумоизоляция</h3><p>Обрабатываем салон целиком для акустического комфорта.</p><div class="service-foot"><span>от 25 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Комплексная шумоизоляция — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-noise-single" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Шумоизоляция одной арки или двери</h3><p>Обрабатываем одну колесную арку или дверь.</p><div class="service-foot"><span>от 2 500 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Шумоизоляция одной арки или двери — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-noise-trunk" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Шумоизоляция багажника</h3><p>Снижаем шум и вибрации в задней части салона.</p><div class="service-foot"><span>от 6 500 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Шумоизоляция багажника — уточнить стоимость в VK">↗</a></div></article>
+      <article id="service-tuning" class="service" data-price-category="body"><div class="service-icon" aria-hidden="true">⇥</div><h3>Тюнинг</h3><p>Обсуждаем идею и подбираем решения под конкретный автомобиль.</p><div class="service-foot"><span>По оценке</span><a href="#booking" data-book="tuning" aria-label="Записаться на тюнинг">↗</a></div></article>
+    </div>
+    <p class="price-note">Цены «от» указаны по карточкам мастерской. Итоговая стоимость зависит от автомобиля и объёма работ. <a href="https://vk.ru/ks_custom_works" target="_blank" rel="noopener">Услуги мастерской в VK</a></p>
+  </div>
+</section>
+<section class="section rule works" id="works">
+  <div class="shell">
+    <div class="eyebrow"><span></span> Портфолио</div><h2>Работы мастерской</h2>
+    <div class="angles case-tabs" role="group" aria-label="Выбрать работу">
+      <button class="angle" data-case="toyota" aria-controls="case-toyota" aria-pressed="true" type="button">Замена порогов</button>
+      <button class="angle" data-case="front" aria-controls="case-front" aria-pressed="false" type="button">Кузов после ДТП</button>
+    </div>
+    <article class="works-grid case-grid" id="case-toyota" data-case-panel aria-labelledby="case-toyota-title">
+      <div>
+        <h3 id="case-toyota-title">Toyota Corona Premio</h3>
+        <p>Пороги проржавели насквозь. Старые вырезали, приварили новые, нанесли антигравий и покрасили.</p>
+        <a class="hero-link" href="https://m.vk.ru/wall-236446397_14" target="_blank" rel="noopener">Смотреть публикацию в VK</a>
+      </div>
+      <div>
+        <div class="comparison" id="comparison">
+          <img class="after" src="assets/frame-4.jpg" alt="Новый порог Toyota после покраски" width="640" height="480" loading="lazy">
+          <img class="before" src="assets/frame-5.jpg" alt="Проржавевший порог Toyota до ремонта" width="640" height="480" loading="lazy">
+          <span class="compare-label left" aria-hidden="true">До</span><span class="compare-label right" aria-hidden="true">После</span>
+          <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
+          <input id="compare" aria-label="Сравнить пороги до и после ремонта" type="range" min="0" max="100" value="50">
+        </div>
+        <p class="case-caption">Фотографии сняты с разных ракурсов.</p>
+      </div>
+    </article>
+    <article class="works-grid case-grid" id="case-front" data-case-panel aria-labelledby="case-front-title" hidden>
+      <div>
+        <h3 id="case-front-title">Восстановление передней части кузова</h3>
+        <p>Восстановили геометрию крыши и подкапотного пространства, устранили деформации стоек, установили крыло и примерили капот и бампер.</p>
+        <a class="hero-link" href="https://m.vk.ru/wall-236446397_15" target="_blank" rel="noopener">Смотреть публикацию в VK</a>
+        <a class="hero-link case-story" href="https://vk.ru/narrative-236446397_5" target="_blank" rel="noopener">История мастерской в VK</a>
+      </div>
+      <div class="case-photo-pair">
+        <figure><img src="assets/frame-6.webp" alt="Передняя часть автомобиля с повреждённым капотом до ремонта" width="828" height="1428" loading="lazy"><figcaption>До ремонта</figcaption></figure>
+        <figure><img src="assets/frame-7.webp" alt="Промежуточная сборка с примеркой капота и бампера" width="828" height="1439" loading="lazy"><figcaption>Промежуточный этап</figcaption></figure>
+      </div>
+    </article>
+  </div>
+</section>
+<section class="section process-section rule" aria-labelledby="process-title">
+  <div class="shell">
+    <div class="section-head"><div><div class="eyebrow"><span></span> Порядок работы</div><h2 id="process-title">От фото до ремонта</h2></div></div>
+    <div class="process-grid">
+      <article><h3>Отправьте фотографии</h3><p>В сообщении VK укажите марку и модель. Прикрепите общий кадр машины, фото детали и повреждение крупным планом.</p></article>
+      <article><h3>Приезжайте на осмотр</h3><p>В мастерской оценим состояние кузова, подберём способ ремонта и согласуем стоимость и сроки.</p></article>
+      <article><h3>Примите результат</h3><p>При выдаче автомобиля покажем восстановленные участки и ответим на вопросы по уходу.</p></article>
+    </div>
+  </div>
+</section>
+<section class="section booking-section rule" id="booking">
+  <div class="shell booking-grid">
+    <div><div class="eyebrow"><span></span> Запись в мастерскую</div><h2>Запишитесь<br>на осмотр</h2><p>Расскажите, что случилось с автомобилем. Уточним детали и согласуем удобное время.</p>
+    <a class="hero-link" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener">Написать в VK <span aria-hidden="true">↗</span></a></div>
+    <div class="photo-inquiry" id="photo-inquiry" tabindex="-1" aria-labelledby="photo-inquiry-title" hidden>
+      <h3 id="photo-inquiry-title">Оценка повреждения по фото</h3>
+      <p>Добавьте марку и модель авто. В VK приложите общий кадр машины, фото детали целиком и крупный план повреждения.</p>
+      <label for="inquiry-draft">Текст сообщения</label>
+      <textarea id="inquiry-draft" rows="3" maxlength="700"></textarea>
+      <div class="inquiry-actions">
+        <button class="button button-outline" id="copy-inquiry" type="button">Скопировать текст</button>
+        <a class="button button-primary" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener">Открыть чат в VK</a>
+      </div>
+      <span class="inquiry-status" id="inquiry-status" role="status"></span>
+    </div>
+    <form class="form" id="booking-form">
+      <div class="mode-note" id="mode-note"></div>
+      <div class="form-pair"><label>Имя<input name="name" autocomplete="name" maxlength="70" minlength="2" placeholder="Как к вам обращаться" required></label><label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+7 (___) ___-__-__" required></label></div>
+      <div class="form-pair"><label>Автомобиль<input name="vehicle" placeholder="Марка и модель" maxlength="90" minlength="2" required></label><label>Услуга<select name="service" required><option value="">Выберите услугу</option><option value="body">Кузовной ремонт</option><option value="paint">Покраска</option><option value="polish">Полировка</option><option value="weld">Сварочные работы</option><option value="tuning">Тюнинг</option><option value="other">Нужна консультация</option></select></label></div>
+      <label>Что нужно сделать <span>(по желанию)</span><textarea name="notes" rows="3" maxlength="700" placeholder="Например, вмятина на правой двери"></textarea></label>
+      <label class="consent"><input name="consent" type="checkbox" required> <span>Согласен на обработку указанных данных для связи по заявке.</span></label>
+      <button class="button button-primary" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
+      <p class="form-status" role="status" id="booking-status"></p>
+    </form>
+  </div>
+</section>
+</main>
+<footer class="footer rule" id="contacts">
+  <div class="shell footer-inner">
+    <a class="brand" href="#garage" aria-label="KS Custom Works, на главную"><b>KS<span>.</span></b><small>CUSTOM<br>WORKS</small></a>
+    <div class="address">Братск, ГСК «Берёзка», гараж 156<br><a href="tel:+79836903746">+7 (983) 690-37-46</a></div>
+    <div class="footer-links"><a href="https://vk.ru/ks_custom_works" target="_blank" rel="noopener">Сообщество VK ↗</a><a href="https://ks-custom-works-garage.candidcity129.chatgpt.site/admin.html">Панель мастерской</a></div>
+  </div>
+</footer>
+<nav class="mobile-contact" aria-label="Связаться с мастерской">
+  <a class="button button-outline" href="tel:+79836903746">Позвонить</a>
+  <a class="button button-primary" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener">Отправить фото в VK ↗</a>
+</nav>
+<script>
+(async () => {
+'use strict';
+const backend = { url: 'https://nwyfmchdbnniedfzgwgb.supabase.co', key: 'sb_publishable_pgs6aSVGj1msWyFi2hk0zA_9fDIj_fs', preview: true };
+
+
+const services = {
+  body: 'Кузовной ремонт',
+  paint: 'Покраска',
+  polish: 'Полировка',
+  weld: 'Сварочные работы',
+  tuning: 'Тюнинг',
+  other: 'Консультация'
+};
+const statuses = { new: 'Новая', contacted: 'Связались', scheduled: 'Записан', closed: 'Закрыта' };
+
+const online = Boolean(backend.url && backend.key);
+const preview = backend.preview;
+const sessionKey = 'ks-workshop-session';
+
+async function request(path, { method = 'GET', body, token, prefer } = {}) {
+  const headers = { apikey: backend.key, 'Content-Type': 'application/json' };
+  if (token) headers.Authorization = 'Bearer ' + token;
+  if (prefer) headers.Prefer = prefer;
+  const response = await fetch(backend.url + path, {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+    signal: AbortSignal.timeout(14000)
+  });
+  if (!response.ok) {
+    const error = new Error('Сервис вернул ошибку');
+    error.status = response.status;
+    throw error;
+  }
+  return response.status === 204 || response.headers.get('Content-Length') === '0' ? null : response.json();
+}
+
+function readSession() {
+  try {
+    return JSON.parse(sessionStorage.getItem(sessionKey));
+  } catch {
+    return null;
+  }
+}
+
+function saveSession(session) {
+  if (session) sessionStorage.setItem(sessionKey, JSON.stringify(session));
+  else sessionStorage.removeItem(sessionKey);
+}
+
+async function signedInSession(session) {
+  let active = session;
+  if (active.expires_at <= Date.now() / 1000 + 30) {
+    active = await request('/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST', body: { refresh_token: active.refresh_token }
+    });
+  }
+  const user = await request('/auth/v1/user', { token: active.access_token });
+  if (user.app_metadata?.ks_role !== 'workshop_admin') throw new Error('Доступ разрешён администратору мастерской.');
+  saveSession(active);
+  return active;
+}
+
+
+const compare = document.querySelector('#compare');
+compare.addEventListener('input', () => {
+  document.querySelector('#comparison').style.setProperty('--position', compare.value + '%');
+});
+
+const form = document.querySelector('#booking-form');
+const submit = form.querySelector('button[type=submit]');
+const message = document.querySelector('#booking-status');
+const modeNote = document.querySelector('#mode-note');
+const phone = form.elements.phone;
+for (const link of document.querySelectorAll('[data-book]')) {
+  link.addEventListener('click', () => { form.elements.service.value = link.dataset.book; });
+}
+phone.addEventListener('input', () => phone.setCustomValidity(''));
+
+if (preview) {
+  modeNote.textContent = 'Предпросмотр. Используйте кнопку ниже, чтобы подставить тестовые данные. Для реальной записи напишите в VK или позвоните.';
+  const example = document.createElement('button');
+  example.type = 'button';
+  example.className = 'button button-outline';
+  example.textContent = 'Заполнить тестовую заявку';
+  modeNote.after(example);
+  example.style.marginBottom = '15px';
+  example.addEventListener('click', () => {
+    form.elements.name.value = 'Тест KS';
+    phone.value = '+70000000000';
+    phone.setCustomValidity('');
+    form.elements.vehicle.value = 'Учебный автомобиль';
+    form.elements.service.value = 'body';
+    form.elements.notes.value = 'Проверка формы';
+    form.elements.consent.checked = true;
+  });
+}
+if (!online) submit.disabled = true;
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  const values = new FormData(form);
+  const number = phone.value.trim().replace(/[\s()-]/g, '');
+  if (!/^\+?[0-9]{10,15}$/.test(number)) {
+    phone.setCustomValidity('Введите номер из 10–15 цифр.');
+    phone.reportValidity();
+    return;
+  }
+  if (!online || submit.disabled) return;
+  if (preview && number !== '+70000000000') {
+    message.classList.add('error');
+    message.textContent = 'В предпросмотре принимается только тестовый номер.';
+    return;
+  }
+  const appointment = preview ? {
+    name: 'Тест KS', phone: '+70000000000', vehicle: 'Учебный автомобиль',
+    service: values.get('service'), notes: 'Проверка формы', consent: true
+  } : {
+    name: values.get('name').trim(), phone: number, vehicle: values.get('vehicle').trim(),
+    service: values.get('service'), notes: values.get('notes').trim(), consent: true
+  };
+  if (appointment.name.length < 2 || appointment.vehicle.length < 2) {
+    message.classList.add('error');
+    message.textContent = 'Проверьте имя и модель автомобиля.';
+    return;
+  }
+  submit.disabled = true;
+  message.classList.remove('error');
+  message.textContent = 'Сохраняем заявку…';
+  try {
+    await request('/rest/v1/appointments', { method: 'POST', body: appointment, prefer: 'return=minimal' });
+    form.reset();
+    message.textContent = preview ? 'Тестовая заявка сохранена.' : 'Заявка получена. Мастерская свяжется с вами по указанному номеру.';
+  } catch {
+    message.classList.add('error');
+    message.textContent = 'Не удалось сохранить заявку. Повторите попытку или напишите в VK.';
+  } finally {
+    submit.disabled = false;
+  }
+});
+
+const caseButtons = [...document.querySelectorAll('[data-case]')];
+const casePanels = [...document.querySelectorAll('[data-case-panel]')];
+for (const button of caseButtons) {
+  button.addEventListener('click', () => {
+    const target = button.getAttribute('aria-controls');
+    for (const other of caseButtons) other.setAttribute('aria-pressed',String(other === button));
+    for (const panel of casePanels) panel.hidden = panel.id !== target;
+  });
+}
+
+const inquiry = document.querySelector('#photo-inquiry');
+const draft = document.querySelector('#inquiry-draft');
+const inquiryStatus = document.querySelector('#inquiry-status');
+let preparedDraft = '';
+let preparedNote = '';
+let preparedService = '';
+for (const trigger of document.querySelectorAll('[data-inquiry]')) {
+  trigger.addEventListener('click', () => {
+    inquiry.hidden = false;
+    const note = trigger.dataset.description;
+    const service = trigger.dataset.service;
+    const suggestion = 'Здравствуйте! ' + note + ' Автомобиль: [марка и модель]. Фото прикрепляю.';
+    const fields = form.elements;
+    if (!draft.value.trim() || draft.value === preparedDraft) {
+      draft.value = suggestion;
+      preparedDraft = suggestion;
+      inquiryStatus.textContent = '';
+    }
+    if (!fields.service.value || fields.service.value === preparedService) {
+      fields.service.value = service;
+      preparedService = service;
+    }
+    if (!fields.notes.value.trim() || fields.notes.value === preparedNote) {
+      fields.notes.value = note;
+      preparedNote = note;
+    }
+    requestAnimationFrame(() => inquiry.focus({preventScroll:true}));
+  });
+}
+
+document.querySelector('#copy-inquiry').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText(draft.value);
+    inquiryStatus.textContent = 'Текст скопирован. Вставьте его в чат и прикрепите фотографии.';
+  } catch {
+    draft.focus();
+    draft.select();
+    inquiryStatus.textContent = 'Текст выделен. Скопируйте его и вставьте в чат VK.';
+  }
+});
+
+const priceCarousel = document.querySelector('#price-carousel');
+const priceCards = [...priceCarousel.querySelectorAll('[data-price-category]')];
+const priceFilters = [...document.querySelectorAll('[data-price-filter]')];
+const [pricePrevious, priceNext] = document.querySelectorAll('[data-price-step]');
+const pricePosition = document.querySelector('#price-position');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let visiblePrices = priceCards;
+
+function updatePriceNavigation() {
+  const {left, right} = priceCarousel.getBoundingClientRect();
+  const first = visiblePrices.findIndex(card => card.getBoundingClientRect().right > left + 10);
+  const last = visiblePrices.findLastIndex(card => card.getBoundingClientRect().left < right - 10);
+  const position = first === last ? String(first + 1) : (first + 1) + '–' + (last + 1);
+  pricePosition.textContent = position + ' / ' + visiblePrices.length;
+  pricePrevious.disabled = priceCarousel.scrollLeft <= 2;
+  priceNext.disabled = priceCarousel.scrollLeft + priceCarousel.clientWidth >= priceCarousel.scrollWidth - 2;
+}
+
+function filterPrices(category) {
+  for (const card of priceCards) card.hidden = category !== 'all' && card.dataset.priceCategory !== category;
+  for (const button of priceFilters) button.setAttribute('aria-pressed',String(button.dataset.priceFilter === category));
+  visiblePrices = priceCards.filter(card => !card.hidden);
+  priceCarousel.scrollLeft = 0;
+  updatePriceNavigation();
+}
+
+function stepPrice(direction) {
+  const left = priceCarousel.getBoundingClientRect().left;
+  const first = visiblePrices.findIndex(card => card.getBoundingClientRect().left >= left - 2);
+  const index = Math.max(0, Math.min(visiblePrices.length - 1, first + direction));
+  const offset = visiblePrices[index].getBoundingClientRect().left - left;
+  priceCarousel.scrollBy({left:offset, behavior:reducedMotion.matches ? 'instant' : 'smooth'});
+}
+
+for (const button of priceFilters) button.addEventListener('click', () => filterPrices(button.dataset.priceFilter));
+pricePrevious.addEventListener('click', () => stepPrice(-1));
+priceNext.addEventListener('click', () => stepPrice(1));
+priceCarousel.addEventListener('scroll',updatePriceNavigation,{passive:true});
+priceCarousel.addEventListener('keydown',event => {
+  if (event.target !== priceCarousel || !['ArrowLeft','ArrowRight'].includes(event.key)) return;
+  event.preventDefault();
+  stepPrice(event.key === 'ArrowLeft' ? -1 : 1);
+});
+document.querySelector('#inspection-price').addEventListener('click',event => {
+  const card = document.getElementById(event.currentTarget.hash.slice(1));
+  if (card?.hidden) filterPrices(card.dataset.priceCategory);
+});
+new ResizeObserver(updatePriceNavigation).observe(priceCarousel);
+updatePriceNavigation();
+
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+
+  const hero = document.querySelector('#garage');
+  const view = document.querySelector('#garage-view');
+  const plane = document.querySelector('#photo-plane');
+  const picture = document.querySelector('#garage-photo');
+  const spots = document.querySelector('#spots');
+  const info = document.querySelector('#spot-info');
+  const status = document.querySelector('#photo-status');
+  const inspection = document.querySelector('#part-inspection');
+  const inspectionState = document.querySelector('#inspection-state');
+  const inspectionButtons = [...inspection.querySelectorAll('[data-condition]')];
+  const priceLink = document.querySelector('#inspection-price');
+  const inquiryLink = inspection.querySelector('[data-inquiry]');
+  const inspectionGroup = inspection.querySelector('[role=group]');
+  const reset = document.querySelector('#photo-reset');
+  const close = document.querySelector('#close-spot');
+  const controls = [...document.querySelectorAll('[data-shot]')];
+  const layers = [...document.querySelectorAll('.orbit-frame')];
+  const portrait = matchMedia('(max-aspect-ratio: 9/10)');
+  const motion = matchMedia('(prefers-reduced-motion: reduce)');
+  const frames = {
+    h1: ['assets/frame-8.webp', 51, 56],
+    h2: ['assets/frame-9.webp', 50, 54],
+    h3: ['assets/frame-10.webp', 50, 52],
+    h4: ['assets/frame-11.webp', 50, 50],
+    h5: ['assets/frame-12.webp', 50, 50],
+    ha: ['assets/frame-13.webp', 52, 55],
+    hb: ['assets/frame-14.webp', 51, 56],
+    hc: ['assets/frame-15.webp', 50, 53],
+    hd: ['assets/frame-16.webp', 50, 51],
+    f1: ['assets/frame-17.webp', 37, 58],
+    fb: ['assets/frame-18.webp', 51, 53],
+    fa: ['assets/frame-19.webp', 51, 53],
+    s1: ['assets/frame-20.webp', 54, 57],
+    s2: ['assets/frame-21.webp', 50, 61],
+    s3: ['assets/frame-22.webp', 52, 54],
+    s4: ['assets/frame-23.webp', 51, 50],
+    s5: ['assets/frame-24.webp', 51, 50],
+    lb: ['assets/frame-25.webp', 8, 30, true],
+    la: ['assets/frame-19.webp', 8, 30, true],
+    sa: ['assets/frame-26.webp', 53, 56],
+    sb: ['assets/frame-27.webp', 51, 56],
+    sc: ['assets/frame-28.webp', 51, 54],
+    sd: ['assets/frame-29.webp', 51, 52],
+  };
+  const views = [
+    {
+      id:'hood', title:'Капот', price:'scratches', service:'paint', wide:[.393,.503], tall:[.365,.491],
+      beforeText:'На капоте видны царапины и мелкие сколы.',
+      afterText:'Покрытие капота восстановлено.',
+      inquiry:'На капоте царапины или сколы.',
+      frames:['h1','ha','hb','h2','hc','h3','hd','h4','h5'], after:'h4'
+    },
+    {
+      id:'fender', title:'Переднее крыло', price:'body', service:'body', wide:[.612,.487], tall:[.712,.474],
+      beforeText:'На крыле над колесом видны царапины и вмятина.',
+      afterText:'Форма крыла и покрытие восстановлены.',
+      inquiry:'На переднем крыле царапина или вмятина.',
+      frames:['s1','sa','sb','s2','f1','fb'], after:'fa'
+    },
+    {
+      id:'door', title:'Дверь', price:'body', service:'body', wide:[.748,.545], tall:[.865,.522],
+      beforeText:'На двери видны небольшая вмятина и потёртости.',
+      afterText:'Поверхность двери выровнена, потёртости устранены.',
+      inquiry:'На двери вмятина или потёртости.',
+      frames:['s1','sa','sb','s3','sc','sd','s4','s5'], after:'s4'
+    },
+    {
+      id:'light', title:'Передняя фара', price:'optics', service:'polish', wide:[.255,.575], tall:[.215,.545],
+      beforeText:'На рассеивателе фары видны помутнение и следы износа.',
+      afterText:'После полировки рассеиватель снова прозрачный.',
+      inquiry:'Передняя фара помутнела, хочу узнать, можно ли её отполировать.',
+      frames:['s1','sa','sb','s2','f1','lb'], after:'la'
+    }
+  ];
+  const loaded = new Map();
+  let active = null;
+  let currentLayer = null;
+  let busy = false;
+  let lastSource;
+  let resizeFrame;
+
+  const markers = views.map(shot => {
+    const button = document.createElement('button');
+    const plus = document.createElement('span');
+    button.className = 'spot';
+    button.type = 'button';
+    button.title = shot.title;
+    button.setAttribute('aria-label', 'Показать ракурс: ' + shot.title);
+    plus.textContent = '+';
+    plus.setAttribute('aria-hidden', 'true');
+    button.append(plus);
+    button.addEventListener('pointerenter', () => warm(shot), {passive:true});
+    button.addEventListener('focus', () => warm(shot));
+    button.addEventListener('click', event => choose(shot, event.detail === 0));
+    spots.append(button);
+    return {shot,button};
+  });
+
+  function preload(frame) {
+    if (!loaded.has(frame)) {
+      const photo = new Image();
+      photo.alt = '';
+      photo.src = frames[frame][0];
+      loaded.set(frame, photo.decode().then(() => photo).catch(error => {
+        loaded.delete(frame);
+        throw error;
+      }));
+    }
+    return loaded.get(frame);
+  }
+
+  function warm(shot) {
+    Promise.all([...shot.frames, shot.after].map(preload)).catch(() => {});
+  }
+
+  function layout() {
+    if (!picture.naturalWidth || !view.clientWidth || !view.clientHeight) return;
+    const vw = view.clientWidth;
+    const vh = view.clientHeight;
+    const naturalWidth = picture.naturalWidth;
+    const naturalHeight = picture.naturalHeight;
+    const tall = naturalHeight > naturalWidth;
+    const cover = Math.max(vw / naturalWidth, vh / naturalHeight);
+    const scale = tall ? Math.min(cover, vw / (naturalWidth * .95)) : cover;
+    const w = naturalWidth * scale;
+    const h = naturalHeight * scale;
+    const left = (vw - w) / 2;
+    const top = tall ? (vh - h) * .52 : (vh - h) / 2;
+    plane.style.inset = 'auto';
+    Object.assign(plane.style, {width:w+'px',height:h+'px',top:top+'px',left:left+'px'});
+
+    const source = picture.currentSrc || picture.src;
+    if (tall && source !== lastSource) view.style.setProperty('--garage-backdrop','url("' + source + '")');
+    if (!tall) view.style.removeProperty('--garage-backdrop');
+    lastSource = source;
+
+    for (const {shot,button} of markers) {
+      const [x,y] = tall ? shot.tall : shot.wide;
+      button.style.setProperty('--x', x * 100 + '%');
+      button.style.setProperty('--y', y * 100 + '%');
+      button.hidden = left + x * w < 22 || left + x * w > vw - 22 || top + y * h < 70 || top + y * h > vh - 70;
+    }
+  }
+
+  function pathTo(next) {
+    const from = active?.frames ?? [];
+    const to = next?.frames ?? [];
+    if (!from.length) return [...to];
+    let shared = 0;
+    while (shared < from.length && shared < to.length && from[shared] === to[shared]) shared++;
+    if (shared === from.length) return to.slice(shared);
+    const back = from.slice(Math.max(0, shared-1), -1).reverse();
+    if (shared === 0) back.push(null);
+    return back.concat(to.slice(shared));
+  }
+
+  function reveal(layer, from, to, duration) {
+    if (!duration) return Promise.resolve();
+    // Display each complete photograph for most of its slot.
+    return layer.animate(
+      [{opacity:from}, {opacity:to,offset:.46}, {opacity:to}],
+      {duration,fill:'forwards'}
+    ).finished;
+  }
+
+  async function display(frame, photo, duration) {
+    if (view.dataset.frame === (frame || "overview")) return;
+    const previous = currentLayer;
+    if (!frame) {
+      if (!previous) return;
+      await reveal(previous,1,0,duration);
+      previous.style.opacity = '0';
+      previous.getAnimations().forEach(animation => animation.cancel());
+      previous.replaceChildren();
+      currentLayer = null;
+    } else {
+      const incoming = layers.find(layer => layer !== previous);
+      const [,x,y,closeup] = frames[frame];
+      incoming.classList.toggle('orbit-optics',Boolean(closeup));
+      incoming.style.zIndex = '2';
+      incoming.style.setProperty('--shot-x', x + '%');
+      incoming.style.setProperty('--shot-y', y + '%');
+      incoming.style.setProperty('--orbit-backdrop','url("' + photo.src + '")');
+      incoming.replaceChildren(photo);
+      await reveal(incoming,0,1,duration);
+      incoming.style.opacity = '1';
+      incoming.style.zIndex = '1';
+      incoming.getAnimations().forEach(animation => animation.cancel());
+      if (previous) {
+        previous.style.opacity = '0';
+        previous.replaceChildren();
+      }
+      currentLayer = incoming;
+    }
+    view.dataset.frame = frame || 'overview';
+  }
+
+  function updateControls() {
+    view.dataset.view = active?.id || 'overview';
+    for (const button of controls) button.setAttribute('aria-pressed',String(button.dataset.shot === active?.id));
+    reset.disabled = !active;
+    spots.inert = Boolean(active);
+    info.hidden = !active;
+    inspection.hidden = !active;
+    if (active) {
+      document.querySelector('#spot-title').textContent = active.title;
+      inspectionGroup.setAttribute('aria-label',active.title + ' до и после ремонта');
+      const card = document.querySelector('#service-' + active.price);
+      const label = card.querySelector('h3').textContent;
+      const amount = card.querySelector('.service-foot span').textContent;
+      priceLink.textContent = label + ' · ' + amount;
+      priceLink.href = '#' + card.id;
+      inquiryLink.dataset.description = active.inquiry;
+      inquiryLink.dataset.service = active.service;
+      updateInspection(view.dataset.frame === active.after);
+    }
+  }
+
+  function updateInspection(after) {
+    for (const button of inspectionButtons) {
+      button.setAttribute('aria-pressed',String((button.dataset.condition === 'after') === after));
+    }
+    const description = after ? active.afterText : active.beforeText;
+    document.querySelector('#spot-text').textContent = description;
+    inspectionState.textContent = (after ? 'После. ' : 'До. ') + description;
+  }
+
+  for (const button of inspectionButtons) {
+    button.addEventListener('click', async () => {
+      if (busy || !active) return;
+      const after = button.dataset.condition === 'after';
+      const frame = after ? active.after : active.frames.at(-1);
+      if (view.dataset.frame === frame) return;
+      busy = true;
+      status.hidden = true;
+      try {
+        await display(frame, await preload(frame),motion.matches ? 0 : 160);
+        updateInspection(after);
+      } catch {
+        inspectionState.textContent = 'Не удалось загрузить фото. Попробуйте ещё раз.';
+      } finally {
+        busy = false;
+      }
+    });
+  }
+
+  async function choose(shot, keyboard = false) {
+    if (busy) return;
+    const next = shot === active ? null : shot;
+    if (!next && !active) return;
+    busy = true;
+    const previous = active;
+    const trail = motion.matches ? [next?.frames.at(-1) || null] : pathTo(next);
+    view.setAttribute('aria-busy','true');
+    status.hidden = true;
+    try {
+      const photos = await Promise.all(trail.map(frame => frame ? preload(frame) : null));
+      spots.inert = true;
+      hero.classList.add('is-detail');
+      info.hidden = true;
+      for (const [index,frame] of trail.entries()) {
+        const duration = motion.matches ? 0 : (index === trail.length-1 ? 116 : 74);
+        await display(frame,photos[index],duration);
+      }
+      active = next;
+      if (!next) hero.classList.remove('is-detail');
+      updateControls();
+      if (keyboard && next) controls.find(button => button.dataset.shot === next.id)?.focus();
+      if (keyboard && !next) markers.find(item => item.shot === previous)?.button.focus();
+    } catch {
+      hero.classList.toggle('is-detail',Boolean(active));
+      status.hidden = false;
+      status.textContent = 'Не удалось загрузить этот ракурс. Попробуйте ещё раз.';
+      updateControls();
+    } finally {
+      view.removeAttribute('aria-busy');
+      busy = false;
+    }
+  }
+
+  picture.addEventListener('load',layout);
+  portrait.addEventListener('change',layout);
+  if (picture.complete) layout();
+  new ResizeObserver(() => {
+    cancelAnimationFrame(resizeFrame);
+    resizeFrame = requestAnimationFrame(layout);
+  }).observe(view);
+  for (const button of controls) {
+    const shot = views.find(view => view.id === button.dataset.shot);
+    button.addEventListener('pointerenter', () => warm(shot), {passive:true});
+    button.addEventListener('click', event => choose(shot,event.detail === 0));
+  }
+  reset.addEventListener('click',event => choose(null,event.detail === 0));
+  close.addEventListener('click',() => choose(null,true));
+  hero.addEventListener('keydown',event => {
+    if (event.key === 'Escape' && active) choose(null,true);
+  });
+
+  new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle('in-garage',entry.intersectionRatio > .30);
+  }, {threshold:[.30]}).observe(hero);
+  view.dataset.frame = 'overview';
+  updateControls();
+})();
+
+</script>
+</body>
+</html>
