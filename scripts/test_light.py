@@ -39,10 +39,11 @@ try:
             page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='no-preference')
             errors=[]
             page.on('pageerror',lambda e: errors.append(str(e)))
+            page.on('console',lambda m: print(engine.name,m.text,flush=True) if m.type=='warning' else None)
             page.goto(f'http://127.0.0.1:{server.server_port}/')
             cinema=page.locator('#cinema-toggle')
             cinema.click()
-            page.wait_for_function("document.querySelector('#garage-view video')?.currentTime > 1",timeout=20000)
+            page.wait_for_function("Array.from(document.querySelectorAll('#garage-view video')).some(v=>!v.paused&&v.currentTime>1)",timeout=20000)
             page.keyboard.press('Escape')
             expect(cinema).to_have_attribute('aria-pressed','false',timeout=20000)
             assert not errors,errors
