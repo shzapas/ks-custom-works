@@ -7,6 +7,14 @@ for p in Path('assets').glob('*.b64'):
     (out/'assets'/p.stem).write_bytes(base64.b64decode(p.read_text(),validate=True))
 assert len(list((out/'assets').iterdir())) == 29
 
-# Deterministic five-second optical film from the original, no AI or network.
+# Render optical shots without changing the source geometry.
 import subprocess
-subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(out/'assets/frame-3.webp'),'-vf',"scale=3840:-2,zoompan=z='1.02+0.06*(1-cos(PI*on/149))/2':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=150:s=1280x720:fps=30,fade=in:0:24,format=yuv420p",'-frames:v','150','-c:v','libx264','-crf','21','-movflags','+faststart',str(out/'assets/cinema-intro.mp4')],check=True)
+shots=[('intro',3,5,0.06),('light',19,4,0.10),('hood',11,4,0.08),('side',22,4,0.05)]
+for name,frame,seconds,zoom in shots:
+    n=seconds*30
+    source=out/'assets'/f'frame-{frame}.webp'
+    # Fit the original aspect ratio before zooming; never stretch the car.
+    vf=("scale=3840:2160:force_original_aspect_ratio=decrease,pad=3840:2160:(ow-iw)/2:(oh-ih)/2:color=0x101611,"
+        f"zoompan=z='1.02+{zoom}*(1-cos(PI*on/{n-1}))/2':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s=1280x720:fps=30,"
+        "eq=brightness='0.025*sin(2*PI*t/5)':eval=frame,fade=in:0:12,format=yuv420p")
+    subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(source),'-vf',vf,'-frames:v',str(n),'-c:v','libx264','-threads','2','-crf','21','-movflags','+faststart',str(out/'assets'/f'cinema-{name}.mp4')],check=True)
