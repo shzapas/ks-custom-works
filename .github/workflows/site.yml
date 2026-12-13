@@ -1,7 +1,7 @@
 name: Site checks and Pages deployment
 on:
   push:
-    branches: [main, feature/cinematic-garage-2.0, feature/visual-experience-2.2, feature/cinematic-experience-2.3]
+    branches: [main, feature/cinematic-garage-2.0, feature/visual-experience-2.2, feature/cinematic-experience-2.3, feature/immersive-garage-2.4]
   pull_request:
   workflow_dispatch:
 permissions:
