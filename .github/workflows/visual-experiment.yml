@@ -1,0 +1,40 @@
+name: Visual experience 2.2 benchmark
+on:
+  push:
+    branches: [feature/visual-experience-2.2]
+permissions:
+  contents: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - name: Render matched optical motion clips and measure
+        run: |
+          python - <<'PY'
+          import base64, pathlib, subprocess, time, json
+          out=pathlib.Path('experiment'); out.mkdir(exist_ok=True)
+          source=out/'source.webp'
+          source.write_bytes(base64.b64decode(pathlib.Path('assets/frame-3.webp.b64').read_text(),validate=True))
+          rows=[]
+          for fps in (30,60):
+              n=fps*4
+              target=out/f'optical-{fps}.mp4'
+              vf=f"scale=3840:2160:force_original_aspect_ratio=decrease,pad=3840:2160:(ow-iw)/2:(oh-ih)/2,zoompan=z='1.02+0.06*(1-cos(PI*on/{n-1}))/2':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s=1280x720:fps={fps},format=yuv420p"
+              start=time.monotonic()
+              subprocess.run(['ffmpeg','-v','error','-y','-i',str(source),'-vf',vf,'-frames:v',str(n),'-c:v','libx264','-threads','2','-crf','21','-movflags','+faststart',str(target)],check=True)
+              elapsed=time.monotonic()-start
+              probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','v:0','-show_streams','-of','json',str(target)]))['streams'][0]
+              assert probe['avg_frame_rate']==f'{fps}/1' and int(probe['nb_frames'])==n
+              assert (probe['width'],probe['height'])==(1280,720)
+              start=time.monotonic()
+              subprocess.run(['ffmpeg','-v','error','-i',str(target),'-f','null','-'],check=True)
+              rows.append(dict(fps=fps,frames=n,bytes=target.stat().st_size,encode_seconds=elapsed,decode_seconds=time.monotonic()-start))
+          print(json.dumps(rows,indent=2))
+          (out/'metrics.json').write_text(json.dumps(rows,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: visual-benchmark
+          path: experiment
