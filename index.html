@@ -1102,13 +1102,13 @@ updatePriceNavigation();
   function dispose(v){if(v){v.pause();v.remove();v.replaceChildren();v.removeAttribute('src');v.load();}}
   function stopFilm(){stopCinema=true;releaseHold?.();sceneVideo?.pause();nextVideo?.pause();}
   function quality(){const n=navigator.connection;return n?.saveData||['slow-2g','2g','3g'].includes(n?.effectiveType)?'low':'high';}
-  function prepare(urls){
-    const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';
+  function prepare(urls,preloading=false){
+    const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload=preloading?'auto':'metadata';
     v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;pointer-events:none;opacity:0;transition:opacity 180ms linear';
     v.dataset.clip=urls[0];v.dataset.quality=quality();
-    const candidates=quality()==='low'?[urls[2],urls[3],...urls.slice(0,2)]:urls.slice(0,2);
+    const candidates=quality()==='low'?[urls[2],urls[3],urls[1],urls[0]]:[urls[1],urls[0]];
     for(const url of candidates){if(!url)continue;const s=document.createElement('source');s.src=url;s.type=url.endsWith('.webm')?'video/webm':'video/mp4';v.append(s);}
-    view.append(v);v.load();return v;
+    view.append(v);if(preloading)v.load();return v;
   }
   async function playClip(urls,hold,following){
     if(!urls?.length||motion.matches||stopCinema)return false;
@@ -1119,12 +1119,13 @@ updatePriceNavigation();
     try{
       if(!previous)v.style.opacity='1';
       else v.style.opacity='0.01';
-      await Promise.race([v.play(),new Promise((_,reject)=>setTimeout(()=>reject(Error('video timeout')),4000))]);
+      await Promise.race([v.play(),new Promise((_,reject)=>setTimeout(()=>reject(Error('video timeout')),8000))]);
+      await new Promise((resolve,reject)=>{const start=performance.now();function check(){if(stopCinema||v.currentTime>0.05)return resolve();if(performance.now()-start>5000)return reject(Error('no advancing frames'));requestAnimationFrame(check);}check();});
       if(stopCinema)return false;
       v.style.zIndex='4';v.style.opacity='1';
       await new Promise(resolve=>setTimeout(resolve,200));
       dispose(previous);v.style.zIndex='3';
-      if(following&&!stopCinema)nextVideo=prepare(following);
+      if(following&&!stopCinema)nextVideo=prepare(following,true);
       if(!stopCinema)await wait(Math.max(0,hold-200));
       v.pause();return true;
     }catch(error){console.warn('Cinema playback fallback',v.currentSrc,error?.message,v.readyState);dispose(v);dispose(previous);sceneVideo=null;return false;}
