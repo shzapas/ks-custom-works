@@ -1,7 +1,7 @@
 name: Site checks and Pages deployment
 on:
   push:
-    branches: [main, feature/cinematic-garage-2.0]
+    branches: [main, feature/cinematic-garage-2.0, feature/visual-experience-2.2]
   pull_request:
   workflow_dispatch:
 permissions:
@@ -83,7 +83,7 @@ jobs:
           test "$(find dist/assets -name 'cinema-*.webm' | wc -l)" -eq 5
           verify() {
             BASE="$1" python - <<'PY'
-          import os, pathlib, subprocess, tempfile
+          import os, pathlib, subprocess, tempfile, time
           from playwright.sync_api import sync_playwright, expect
           base=os.environ['BASE'].rstrip('/')
           for f in [pathlib.Path('dist/index.html'), *pathlib.Path('dist/assets').glob('cinema-*')]:
