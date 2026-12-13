@@ -38,3 +38,26 @@ with sync_playwright() as p:
     expect(page.locator('#garage-view')).to_have_attribute('data-frame','overview')
     assert not errors,errors
     b.close()
+
+# Verify the generated media and real browser playback, including failure fallback.
+import subprocess, json
+clip=Path('dist/assets/cinema-intro.mp4')
+meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(clip)]))
+assert abs(float(meta['format']['duration'])-5)<0.1
+assert meta['streams'][0]['codec_name']=='h264'
+with sync_playwright() as p:
+    b=p.chromium.launch()
+    page=b.new_page(viewport={'width':390,'height':844},reduced_motion='no-preference')
+    page.goto(Path('dist/index.html').resolve().as_uri())
+    cinema=page.locator('#cinema-toggle')
+    cinema.click()
+    page.wait_for_function("document.querySelector('#garage-view video')?.currentTime > 0.1",timeout=15000)
+    page.keyboard.press('Escape')
+    expect(cinema).to_have_attribute('aria-pressed','false',timeout=15000)
+    expect(page.locator('#garage-view video')).to_have_count(0)
+    page.route('**/cinema-intro.mp4',lambda route:route.abort())
+    cinema.click()
+    expect(cinema).to_have_attribute('aria-pressed','true')
+    expect(cinema).to_have_attribute('aria-pressed','false',timeout=35000)
+    expect(page.locator('#garage-view')).to_have_attribute('data-frame','overview')
+    b.close()
