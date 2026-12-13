@@ -1098,7 +1098,19 @@ updatePriceNavigation();
   let playing = false, stopCinema = false;
   let releaseHold = null;
   const wait = ms => new Promise(resolve => { const timer=setTimeout(()=>{releaseHold=null;resolve();},ms); releaseHold=()=>{clearTimeout(timer);releaseHold=null;resolve();}; });
-  function stopFilm(){stopCinema=true;releaseHold?.();}
+  let sceneVideo=null;
+  function stopFilm(){stopCinema=true;releaseHold?.();sceneVideo?.pause();}
+  async function playClip(urls,hold){
+    if(!urls?.length||motion.matches||stopCinema)return false;
+    const v=document.createElement('video'); sceneVideo=v; v.muted=true;v.playsInline=true;v.preload='metadata';
+    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;pointer-events:none;background:#101611';
+    for(const url of urls){const source=document.createElement('source');source.src=url;source.type=url.endsWith('.webm')?'video/webm':'video/mp4';v.append(source);}
+    view.append(v);
+    try { await Promise.race([v.play(),new Promise((_,reject)=>setTimeout(()=>reject(Error('video timeout')),2500))]); if(!stopCinema)await wait(hold);return true; }
+    catch{return false;} finally{v.pause();v.remove();sceneVideo=null;}
+  }
+  // Populate only with verified, locally hosted video assets.
+  const cinemaClips = {};
   async function film() {
     if (playing) { stopFilm(); return; }
     if (busy) return;
@@ -1130,6 +1142,7 @@ updatePriceNavigation();
         caption.textContent=label;
         // Use deliberate cuts between different camera angles, not dissolves that distort body lines.
         await display(frame,frame?await preload(frame):null,0);
+        if(await playClip(cinemaClips[frame||'overview'],hold))continue;
         if (!motion.matches && !stopCinema) {
           const target=currentLayer || plane;
           const camera=target.animate([{transform:'scale(1)'},{transform:'scale(1.035)'}],{duration:hold,easing:'ease-out',fill:'forwards'});
