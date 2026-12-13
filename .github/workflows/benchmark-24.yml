@@ -1,0 +1,80 @@
+name: Offline comparative benchmark 2.4
+on:
+  push:
+    branches: [feature/immersive-garage-2.4]
+    paths: ['.github/workflows/benchmark-24.yml','index.html']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  benchmark:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          run-id: 49153839207
+          github-token: ${{ github.token }}
+          path: baseline
+      - run: |
+          cp -r baseline candidate
+          python - <<'PY'
+          from pathlib import Path
+          html=Path('index.html').read_text()
+          for f in Path('candidate/assets').glob('cinema-*'):
+              stem=f.stem.rsplit('.',1)[0]
+              html=html.replace('assets/'+stem+f.suffix,'assets/'+f.name)
+          Path('candidate/index.html').write_text(html)
+          PY
+      - run: pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: |
+          python - <<'PY'
+          from http.server import ThreadingHTTPServer,SimpleHTTPRequestHandler
+          from threading import Thread
+          from playwright.sync_api import sync_playwright
+          import json
+          server=ThreadingHTTPServer(('127.0.0.1',0),SimpleHTTPRequestHandler)
+          Thread(target=server.serve_forever,daemon=True).start()
+          results=[]
+          with sync_playwright() as p:
+              for engine in (p.chromium,p.webkit):
+                  browser=engine.launch()
+                  for version in ('baseline','candidate'):
+                      for mode in ('high','low','reduced'):
+                          page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce' if mode=='reduced' else 'no-preference')
+                          page.add_init_script("""(() => {
+                            window.samples=[];window.videoStats=new Map();window.effectSeen=false;
+                            let last=0;
+                            function tick(t){
+                              if(document.querySelector('#cinema-toggle')?.getAttribute('aria-pressed')==='true'){
+                                if(last) samples.push(t-last);last=t;
+                                for(const v of document.querySelectorAll('#garage-view video')){const q=v.getVideoPlaybackQuality?.();if(q)videoStats.set(v,[q.totalVideoFrames,q.droppedVideoFrames]);}
+                                if(document.querySelector('#immersive-light')?.getAnimations().length)window.effectSeen=true;
+                              }else last=0;
+                              requestAnimationFrame(tick);
+                            }requestAnimationFrame(tick);
+                          })()""")
+                          page.add_init_script("Object.defineProperty(navigator,'connection',{value:{saveData:"+str(mode=='low').lower()+",effectiveType:'4g'}})")
+                          page.goto(f'http://127.0.0.1:{server.server_port}/{version}/')
+                          page.locator('#cinema-toggle').click()
+                          if mode!='reduced':
+                              for name in ('intro','light','hood','side','final'):
+                                  page.wait_for_function("(a)=>Array.from(document.querySelectorAll('#garage-view video')).some(v=>v.currentSrc.includes('cinema-'+a.name+(a.low?'-low.':'.'))&&v.currentTime>0.5&&!v.paused)",arg={'name':name,'low':mode=='low'},timeout=35000)
+                          page.wait_for_function("document.querySelector('#cinema-toggle').getAttribute('aria-pressed')==='false'",timeout=40000)
+                          result=page.evaluate("""()=>{const s=samples.slice().sort((a,b)=>a-b);const q=[...videoStats.values()];return {fps:1000*s.length/s.reduce((a,b)=>a+b,0),p95:s[Math.ceil(s.length*.95)-1],frames:s.length,totalVideoFrames:q.reduce((a,b)=>a+b[0],0),droppedVideoFrames:q.reduce((a,b)=>a+b[1],0),effectSeen}}""")
+                          assert result['frames']>0
+                          if version=='candidate': assert result['effectSeen']==(mode=='high'),result
+                          result.update(browser=engine.name,version=version,mode=mode)
+                          results.append(result);print(json.dumps(result),flush=True)
+                          page.close()
+                  browser.close()
+          open('benchmark.json','w').write(json.dumps(results,indent=2))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: benchmark-24
+          path: benchmark.json
