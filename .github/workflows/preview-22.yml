@@ -55,13 +55,12 @@ jobs:
                   for name in ('intro','light','hood','side','final'):
                       urls=['/'+str(f.relative_to('dist')) for f in files if f.name.startswith('cinema-'+name+'.')]
                       urls.sort(key=lambda u: not u.endswith('.mp4') if engine.name=='webkit' else not u.endswith('.webm'))
-                      page.evaluate("""urls => { document.querySelector('#preview-test')?.remove(); const v=document.createElement('video'); v.id='preview-test'; v.muted=true; v.defaultMuted=true; v.playsInline=true; v.controls=true; v.preload='auto'; for(const url of urls){const s=document.createElement('source');s.src=url;s.type=url.endsWith('.mp4')?'video/mp4':'video/webm';v.append(s)} document.body.prepend(v); v.style.cssText='position:fixed;top:0;left:0;width:240px;z-index:99999'; }""",urls)
-                      page.locator('#preview-test').evaluate("v => {v.addEventListener('click',()=>v.play().catch(e=>console.log(e.message)),{once:true})}")
-                      page.locator('#preview-test').click(position={'x':120,'y':40})
+                      page.evaluate("""urls => { document.querySelector('#preview-test')?.remove(); const v=document.createElement('video'); v.id='preview-test'; v.muted=true; v.defaultMuted=true; v.playsInline=true; v.controls=false; v.preload='auto'; for(const url of urls){const s=document.createElement('source');s.src=url;s.type=url.endsWith('.mp4')?'video/mp4':'video/webm';v.append(s)} document.body.prepend(v); v.style.cssText='position:fixed;top:0;left:0;width:240px;z-index:99999'; document.querySelector('#preview-play')?.remove(); const btn=document.createElement('button');btn.id='preview-play';btn.textContent='Play test';btn.style.cssText='position:fixed;top:150px;left:0;z-index:100000';btn.onclick=()=>{v.play().then(()=>window.previewPlayError=null).catch(e=>window.previewPlayError=e.name+': '+e.message)};document.body.prepend(btn); }""",urls)
+                      page.locator('#preview-play').click()
                       try:
                           page.wait_for_function("document.querySelector('#preview-test').currentTime > 1",timeout=30000)
                       except Exception:
-                          print(page.locator('#preview-test').evaluate("v=>({src:v.currentSrc,error:v.error?.message,ready:v.readyState,network:v.networkState,paused:v.paused})"),flush=True)
+                          print(page.locator('#preview-test').evaluate("v=>({src:v.currentSrc,error:v.error?.message,ready:v.readyState,network:v.networkState,paused:v.paused,playError:window.previewPlayError})"),flush=True)
                           raise
                       print(engine.name,name,'PASS',flush=True)
                   browser.close()
