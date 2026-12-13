@@ -1098,13 +1098,28 @@ updatePriceNavigation();
   let playing = false, stopCinema = false;
   let releaseHold = null;
   const wait = ms => new Promise(resolve => { const timer=setTimeout(()=>{releaseHold=null;resolve();},ms); releaseHold=()=>{clearTimeout(timer);releaseHold=null;resolve();}; });
+  const immersive=document.createElement('div');
+  immersive.id='immersive-light';
+  immersive.setAttribute('aria-hidden','true');
+  immersive.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;background:linear-gradient(112deg,transparent 25%,rgba(220,240,255,.13) 48%,transparent 65%);mix-blend-mode:screen;transform:translateX(-100%);';
+  view.append(immersive);
+  let lightAnimation=null, frameProbe=0, frameTimes=[], lastFrame=0;
+  const metrics={frames:0,meanFps:0,p95Ms:0,droppedVideoFrames:0,totalVideoFrames:0};
+  window.ksImmersiveMetrics=metrics;
+  function sampleFrame(t){
+    if(lastFrame&&t-lastFrame<1000)frameTimes.push(t-lastFrame);
+    lastFrame=t;frameProbe=requestAnimationFrame(sampleFrame);
+  }
+  function startProbe(){frameTimes=[];lastFrame=0;Object.assign(metrics,{frames:0,meanFps:0,p95Ms:0,droppedVideoFrames:0,totalVideoFrames:0});frameProbe=requestAnimationFrame(sampleFrame);}
+  function endProbe(){cancelAnimationFrame(frameProbe);const sorted=frameTimes.slice().sort((a,b)=>a-b);metrics.frames=sorted.length;metrics.meanFps=sorted.length?1000*sorted.length/sorted.reduce((a,b)=>a+b,0):0;metrics.p95Ms=sorted.length?sorted[Math.ceil(sorted.length*.95)-1]:0;}
+  function sweep(){lightAnimation?.cancel();if(motion.matches||quality()==='low')return;lightAnimation=immersive.animate([{transform:'translateX(-100%)',opacity:0},{opacity:.65,offset:.35},{transform:'translateX(100%)',opacity:0}],{duration:1400,easing:'ease-in-out'});}
   let sceneVideo=null, nextVideo=null;
-  function dispose(v){if(v){v.pause();v.remove();v.replaceChildren();v.removeAttribute('src');v.load();}}
+  function dispose(v){if(v){const q=v.getVideoPlaybackQuality?.();if(q){metrics.droppedVideoFrames+=q.droppedVideoFrames;metrics.totalVideoFrames+=q.totalVideoFrames;}v.pause();v.remove();v.replaceChildren();v.removeAttribute('src');v.load();}}
   function stopFilm(){stopCinema=true;releaseHold?.();sceneVideo?.pause();nextVideo?.pause();}
   function quality(){const n=navigator.connection;return n?.saveData||['slow-2g','2g','3g'].includes(n?.effectiveType)?'low':'high';}
   function prepare(urls,preloading=false){
     const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload=preloading?'auto':'metadata';
-    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;pointer-events:none;opacity:0;transition:opacity 180ms linear';
+    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;pointer-events:none;opacity:0;transition:opacity 240ms ease-in-out';
     v.dataset.clip=urls[0];v.dataset.quality=quality();
     const candidates=quality()==='low'?[urls[2],urls[3],urls[1],urls[0]]:[urls[1],urls[0]];
     for(const url of candidates){if(!url)continue;const s=document.createElement('source');s.src=url;s.type=url.endsWith('.webm')?'video/webm':'video/mp4';v.append(s);}
@@ -1122,11 +1137,11 @@ updatePriceNavigation();
       await Promise.race([v.play(),new Promise((_,reject)=>setTimeout(()=>reject(Error('video timeout')),8000))]);
       await new Promise((resolve,reject)=>{const start=performance.now();function check(){if(stopCinema||v.currentTime>0.05)return resolve();if(performance.now()-start>5000)return reject(Error('no advancing frames'));requestAnimationFrame(check);}check();});
       if(stopCinema)return false;
-      v.style.zIndex='4';v.style.opacity='1';
-      await new Promise(resolve=>setTimeout(resolve,200));
+      v.style.zIndex='4';v.style.opacity='1';sweep();
+      await new Promise(resolve=>setTimeout(resolve,260));
       dispose(previous);v.style.zIndex='3';
       if(following&&!stopCinema)nextVideo=prepare(following,true);
-      if(!stopCinema)await wait(Math.max(0,hold-200));
+      if(!stopCinema)await wait(Math.max(0,hold-260));
       v.pause();return true;
     }catch(error){console.warn('Cinema playback fallback',v.currentSrc,error?.message,v.readyState);dispose(v);dispose(previous);sceneVideo=null;return false;}
   }
@@ -1136,7 +1151,7 @@ updatePriceNavigation();
     if (busy) return;
     if (active) await choose(null);
     if (active || busy) return;
-    playing = true; stopCinema = false; busy = true;
+    playing = true; stopCinema = false; busy = true; startProbe();
     cinema.setAttribute('aria-pressed','true'); cinema.textContent='■ ВЫХОД';
     hero.classList.add('cinema-playing'); caption.hidden=false;
     spots.inert=true;
@@ -1174,7 +1189,7 @@ updatePriceNavigation();
       }
     } catch { status.hidden=false; status.textContent='Киносцена недоступна. Выберите ракурс.'; }
     finally {
-      dispose(sceneVideo);dispose(nextVideo);sceneVideo=nextVideo=null;
+      dispose(sceneVideo);dispose(nextVideo);sceneVideo=nextVideo=null;lightAnimation?.cancel();endProbe();
       await display(null,null,0);
       playing=false; busy=false; spots.inert=false;
       hero.classList.remove('cinema-playing'); caption.hidden=true;
