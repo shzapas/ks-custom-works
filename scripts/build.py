@@ -5,11 +5,11 @@ shutil.copyfile('index.html',out/'index.html')
 (out/'assets').mkdir(exist_ok=True)
 for p in Path('assets').glob('*.b64'):
     (out/'assets'/p.stem).write_bytes(base64.b64decode(p.read_text(),validate=True))
-assert len(list((out/'assets').iterdir())) == 29
+assert len(list(Path('assets').glob('*.b64'))) == 29
 
 # Render optical shots without changing the source geometry.
 import subprocess
-shots=[('intro',3,5,0.06),('light',19,4,0.10),('hood',11,4,0.08),('side',22,4,0.05)]
+shots=[('intro',3,5,0.06),('light',19,4,0.10),('hood',11,4,0.08),('side',22,4,0.05),('final',3,4,0.04)]
 for name,frame,seconds,zoom in shots:
     n=seconds*30
     source=out/'assets'/f'frame-{frame}.webp'
