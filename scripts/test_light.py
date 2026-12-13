@@ -7,7 +7,7 @@ from threading import Thread
 
 assets=Path('dist/assets')
 clips=sorted(assets.glob('cinema-*'))
-assert len(clips)==15
+assert len(clips)==20
 for clip in clips:
     assert clip.stem.rsplit('.',1)[1]==hashlib.sha256(clip.read_bytes()).hexdigest()[:16]
     cap=cv2.VideoCapture(str(clip))
