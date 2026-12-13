@@ -75,13 +75,15 @@ jobs:
           test "$(find dist/assets -name 'cinema-*.webm' | wc -l)" -eq 5
           verify() {
             BASE="$1" python - <<'PY'
-          import os, pathlib, urllib.request
+          import os, pathlib, subprocess, tempfile
           from playwright.sync_api import sync_playwright, expect
           base=os.environ['BASE'].rstrip('/')
           for f in [pathlib.Path('dist/index.html'), *pathlib.Path('dist/assets').glob('cinema-*')]:
-              url=base+'/'+str(f.relative_to('dist'))
-              with urllib.request.urlopen(url,timeout=45) as response:
-                  assert response.read()==f.read_bytes(), url
+              url=base+'/' + ('' if f.name=='index.html' else str(f.relative_to('dist')))
+              with tempfile.TemporaryDirectory() as tmp:
+                  target=pathlib.Path(tmp)/'download'
+                  subprocess.run(['curl','-fsSL','--retry','5','--retry-all-errors','--retry-delay','5','--max-time','60',url,'-o',str(target)],check=True)
+                  assert target.read_bytes()==f.read_bytes(), url
           with sync_playwright() as p:
               for engine in (p.chromium,p.webkit):
                   browser=engine.launch()
@@ -94,7 +96,7 @@ jobs:
                   cinema.click()
                   expect(cinema).to_have_attribute('aria-pressed','true')
                   page.wait_for_function("document.querySelector('#garage-view video')?.currentTime > 0.1",timeout=20000)
-                  cinema.click(force=True)
+                  page.keyboard.press('Escape')
                   expect(cinema).to_have_attribute('aria-pressed','false',timeout=20000)
                   assert not errors,errors
                   browser.close()
