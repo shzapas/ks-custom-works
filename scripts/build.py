@@ -26,6 +26,8 @@ for name,frame,seconds,zoom in shots:
 
     subprocess.run(['ffmpeg','-v','error','-y','-i',str(out/'assets'/f'cinema-{name}.mp4'),'-vf','scale=640:360,fps=30','-c:v','libx264','-crf','25','-pix_fmt','yuv420p','-movflags','+faststart',str(out/'assets'/f'cinema-{name}-low.mp4')],check=True)
 
+    subprocess.run(['ffmpeg','-v','error','-y','-i',str(out/'assets'/f'cinema-{name}-low.mp4'),'-c:v','libvpx-vp9','-b:v','0','-crf','35','-deadline','good','-cpu-used','4','-an',str(out/'assets'/f'cinema-{name}-low.webm')],check=True)
+
 # Version video URLs by their actual content, not by build time.
 import hashlib
 html=(out/'index.html').read_text()
