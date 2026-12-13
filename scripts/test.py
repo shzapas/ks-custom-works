@@ -22,3 +22,19 @@ with sync_playwright() as p:
         assert not errors,errors
         page.close()
     b.close()
+
+# Exercise real animation and cancellation, not only reduced-motion mode.
+with sync_playwright() as p:
+    b=p.chromium.launch()
+    page=b.new_page(viewport={'width':390,'height':844},reduced_motion='no-preference')
+    errors=[]
+    page.on('pageerror',lambda e:errors.append(str(e)))
+    page.goto(Path('dist/index.html').resolve().as_uri())
+    cinema=page.locator('#cinema-toggle')
+    cinema.click()
+    expect(cinema).to_have_attribute('aria-pressed','true')
+    page.keyboard.press('Escape')
+    expect(cinema).to_have_attribute('aria-pressed','false',timeout=15000)
+    expect(page.locator('#garage-view')).to_have_attribute('data-frame','overview')
+    assert not errors,errors
+    b.close()
