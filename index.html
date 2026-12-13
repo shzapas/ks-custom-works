@@ -1110,7 +1110,7 @@ updatePriceNavigation();
     catch{return false;} finally{v.pause();v.remove();sceneVideo=null;}
   }
   // Populate only with verified, locally hosted video assets.
-  const cinemaClips = {};
+  const cinemaClips = {overview:['assets/cinema-intro.mp4']};
   async function film() {
     if (playing) { stopFilm(); return; }
     if (busy) return;
@@ -1121,7 +1121,7 @@ updatePriceNavigation();
     hero.classList.add('cinema-playing'); caption.hidden=false;
     spots.inert=true;
     const scenes = [
-      ['01 / СВЕТ',null,1100],
+      ['01 / СВЕТ',null,5000],
       ['02 / ДЕТАЛИ','la',1000],
       ['03 / ЛИНИИ КУЗОВА','s1',500],
       ['03 / ЛИНИИ КУЗОВА','sa',500],
@@ -1142,7 +1142,7 @@ updatePriceNavigation();
         caption.textContent=label;
         // Use deliberate cuts between different camera angles, not dissolves that distort body lines.
         await display(frame,frame?await preload(frame):null,0);
-        if(await playClip(cinemaClips[frame||'overview'],hold))continue;
+        if(label==='01 / СВЕТ' && await playClip(cinemaClips[frame||'overview'],hold))continue;
         if (!motion.matches && !stopCinema) {
           const target=currentLayer || plane;
           const camera=target.animate([{transform:'scale(1)'},{transform:'scale(1.035)'}],{duration:hold,easing:'ease-out',fill:'forwards'});
