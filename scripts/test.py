@@ -13,6 +13,12 @@ with sync_playwright() as p:
         btn.click()
         from playwright.sync_api import expect
         expect(btn).to_have_attribute('aria-pressed','true')
+        page.locator('#photo-reset').click()
+        expect(page.locator('#garage-view')).to_have_attribute('data-view','overview')
+        cinema=page.locator('#cinema-toggle')
+        cinema.click()
+        expect(cinema).to_have_attribute('aria-pressed','false',timeout=15000)
+        expect(page.locator('#garage-view')).to_have_attribute('data-frame','overview')
         assert not errors,errors
         page.close()
     b.close()
