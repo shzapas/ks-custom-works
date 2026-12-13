@@ -16,7 +16,7 @@ for name,frame,seconds,zoom in shots:
     # Fit the original aspect ratio before zooming; never stretch the car.
     vf=("scale=3840:2160:force_original_aspect_ratio=decrease,pad=3840:2160:(ow-iw)/2:(oh-ih)/2:color=0x101611,"
         f"zoompan=z='1.02+{zoom}*(1-cos(PI*on/{n-1}))/2':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s=1280x720:fps=30,"
-        "eq=brightness='0.025*sin(2*PI*t/5)':eval=frame,fade=in:0:12,format=yuv420p")
+        "format=yuv444p,geq=lum='clip(lum(X,Y)+9*exp(-pow((X-W*(0.1+0.8*T/5)+0.22*(Y-H/2))/(W*0.12),2))*lum(X,Y)/255,0,255)':cb='cb(X,Y)':cr='cr(X,Y)',fade=in:0:12,format=yuv420p")
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(source),'-vf',vf,'-frames:v',str(n),'-c:v','libx264','-threads','2','-crf','21','-movflags','+faststart',str(out/'assets'/f'cinema-{name}.mp4')],check=True)
 
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(out/'assets'/f'cinema-{name}.mp4'),'-c:v','libvpx-vp9','-b:v','0','-crf','32','-deadline','good','-cpu-used','4','-an',str(out/'assets'/f'cinema-{name}.webm')],check=True)
