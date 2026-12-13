@@ -7,11 +7,14 @@ from threading import Thread
 
 assets=Path('dist/assets')
 clips=sorted(assets.glob('cinema-*'))
-assert len(clips)==10
+assert len(clips)==15
 for clip in clips:
     assert clip.stem.rsplit('.',1)[1]==hashlib.sha256(clip.read_bytes()).hexdigest()[:16]
     cap=cv2.VideoCapture(str(clip))
-    assert abs(cap.get(cv2.CAP_PROP_FPS)-60)<0.1
+    low='-low.' in clip.name
+    fps=30 if low else 60
+    assert abs(cap.get(cv2.CAP_PROP_FPS)-fps)<0.1
+    assert int(cap.get(cv2.CAP_PROP_FRAME_WIDTH))==(640 if low else 1280)
     means=[]
     while True:
         ok,frame=cap.read()
@@ -20,11 +23,11 @@ for clip in clips:
         means.append(float(gray.mean()))
         assert gray.mean()>2 and np.mean(gray>16)>.01, (clip,len(means))
     cap.release()
-    intro='cinema-intro.' in clip.name
-    assert len(means)==(300 if intro else 240), (clip,len(means))
+    intro=clip.name.startswith('cinema-intro')
+    assert len(means)==(5 if intro else 4)*fps, (clip,len(means))
     if intro:
-        assert means[240]>means[0]*3
-        assert all(means[i+60]>means[i] for i in (0,60,120))
+        assert means[4*fps]>means[0]*3
+        assert all(means[i+fps]>means[i] for i in (0,fps,2*fps))
     print(clip.name,len(means),min(means),max(means),flush=True)
 
 server=ThreadingHTTPServer(('127.0.0.1',0),partial(SimpleHTTPRequestHandler,directory='dist'))
@@ -44,6 +47,15 @@ try:
             expect(cinema).to_have_attribute('aria-pressed','false',timeout=20000)
             assert not errors,errors
             print(engine.name,'playback PASS',flush=True)
+            page.add_init_script("Object.defineProperty(navigator,'connection',{value:{saveData:true}})")
+            page.reload()
+            cinema.click()
+            page.wait_for_function("Array.from(document.querySelectorAll('#garage-view video')).some(v=>v.currentSrc.includes('-low.')&&v.currentTime>0.5)")
+            page.wait_for_function("document.querySelectorAll('#garage-view video').length===2")
+            page.keyboard.press('Escape')
+            expect(cinema).to_have_attribute('aria-pressed','false',timeout=20000)
+            assert page.locator('#garage-view video').count()==0
+            print(engine.name,'adaptive and preload PASS',flush=True)
             browser.close()
 finally:
     server.shutdown()
