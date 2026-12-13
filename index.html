@@ -1106,7 +1106,7 @@ updatePriceNavigation();
     const v=document.createElement('video');v.muted=true;v.defaultMuted=true;v.playsInline=true;v.preload='auto';
     v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;pointer-events:none;opacity:0;transition:opacity 180ms linear';
     v.dataset.clip=urls[0];v.dataset.quality=quality();
-    const candidates=quality()==='low'?[urls[2],...urls.slice(0,2)]:urls.slice(0,2);
+    const candidates=quality()==='low'?[urls[2],urls[3],...urls.slice(0,2)]:urls.slice(0,2);
     for(const url of candidates){if(!url)continue;const s=document.createElement('source');s.src=url;s.type=url.endsWith('.webm')?'video/webm':'video/mp4';v.append(s);}
     view.append(v);v.load();return v;
   }
@@ -1127,7 +1127,7 @@ updatePriceNavigation();
       v.pause();return true;
     }catch{dispose(v);dispose(previous);sceneVideo=null;return false;}
   }
-  const cinemaClips = {overview:['assets/cinema-intro.webm','assets/cinema-intro.mp4','assets/cinema-intro-low.mp4'],la:['assets/cinema-light.webm','assets/cinema-light.mp4','assets/cinema-light-low.mp4'],h4:['assets/cinema-hood.webm','assets/cinema-hood.mp4','assets/cinema-hood-low.mp4'],s3:['assets/cinema-side.webm','assets/cinema-side.mp4','assets/cinema-side-low.mp4']};
+  const cinemaClips = {overview:['assets/cinema-intro.webm','assets/cinema-intro.mp4','assets/cinema-intro-low.mp4','assets/cinema-intro-low.webm'],la:['assets/cinema-light.webm','assets/cinema-light.mp4','assets/cinema-light-low.mp4','assets/cinema-light-low.webm'],h4:['assets/cinema-hood.webm','assets/cinema-hood.mp4','assets/cinema-hood-low.mp4','assets/cinema-hood-low.webm'],s3:['assets/cinema-side.webm','assets/cinema-side.mp4','assets/cinema-side-low.mp4','assets/cinema-side-low.webm']};
   async function film() {
     if (playing) { stopFilm(); return; }
     if (busy) return;
@@ -1155,7 +1155,7 @@ updatePriceNavigation();
         const intro=view.animate([{filter:'brightness(.15)'},{filter:'brightness(1)'}],{duration:900});
         await intro.finished;
       }
-      const urlsFor=([label,frame])=>label==='05 / KS CUSTOM WORKS'?['assets/cinema-final.webm','assets/cinema-final.mp4','assets/cinema-final-low.mp4']:cinemaClips[frame||'overview'];
+      const urlsFor=([label,frame])=>label==='05 / KS CUSTOM WORKS'?['assets/cinema-final.webm','assets/cinema-final.mp4','assets/cinema-final-low.mp4','assets/cinema-final-low.webm']:cinemaClips[frame||'overview'];
       for (const [i,[label,frame,hold]] of scenes.entries()) {
         if(stopCinema) break;
         caption.textContent=label;
