@@ -1,4 +1,5 @@
 name: Cloudflare Cinema deployment
+# Initial deployment after repository secrets configuration
 on:
   push:
     branches: [feature/cinematic-garage-2.0]
