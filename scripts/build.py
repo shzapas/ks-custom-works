@@ -20,3 +20,14 @@ for name,frame,seconds,zoom in shots:
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(source),'-vf',vf,'-frames:v',str(n),'-c:v','libx264','-threads','2','-crf','21','-movflags','+faststart',str(out/'assets'/f'cinema-{name}.mp4')],check=True)
 
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(out/'assets'/f'cinema-{name}.mp4'),'-c:v','libvpx-vp9','-b:v','0','-crf','32','-deadline','good','-cpu-used','4','-an',str(out/'assets'/f'cinema-{name}.webm')],check=True)
+
+# Version video URLs by their actual content, not by build time.
+import hashlib
+html=(out/'index.html').read_text()
+for video in sorted((out/'assets').glob('cinema-*')):
+    digest=hashlib.sha256(video.read_bytes()).hexdigest()[:16]
+    versioned=video.with_name(f'{video.stem}.{digest}{video.suffix}')
+    assert 'assets/'+video.name in html
+    html=html.replace('assets/'+video.name,'assets/'+versioned.name)
+    video.rename(versioned)
+(out/'index.html').write_text(html)
