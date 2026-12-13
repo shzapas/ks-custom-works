@@ -5,4 +5,18 @@ shutil.copyfile('index.html',out/'index.html')
 (out/'assets').mkdir(exist_ok=True)
 for p in Path('assets').glob('*.b64'):
     (out/'assets'/p.stem).write_bytes(base64.b64decode(p.read_text(),validate=True))
-assert len(list((out/'assets').iterdir())) == 29
+assert len(list(Path('assets').glob('*.b64'))) == 29
+
+# Render optical shots without changing the source geometry.
+import subprocess
+shots=[('intro',3,5,0.06),('light',19,4,0.10),('hood',11,4,0.08),('side',22,4,0.05),('final',3,4,0.04)]
+for name,frame,seconds,zoom in shots:
+    n=seconds*30
+    source=out/'assets'/f'frame-{frame}.webp'
+    # Fit the original aspect ratio before zooming; never stretch the car.
+    vf=("scale=3840:2160:force_original_aspect_ratio=decrease,pad=3840:2160:(ow-iw)/2:(oh-ih)/2:color=0x101611,"
+        f"zoompan=z='1.02+{zoom}*(1-cos(PI*on/{n-1}))/2':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d={n}:s=1280x720:fps=30,"
+        "format=yuv444p,geq=lum='clip(lum(X,Y)+9*exp(-pow((X-W*(0.1+0.8*T/5)+0.22*(Y-H/2))/(W*0.12),2))*lum(X,Y)/255,0,255)':cb='cb(X,Y)':cr='cr(X,Y)',fade=in:0:12,format=yuv420p")
+    subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(source),'-vf',vf,'-frames:v',str(n),'-c:v','libx264','-threads','2','-crf','21','-movflags','+faststart',str(out/'assets'/f'cinema-{name}.mp4')],check=True)
+
+    subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(out/'assets'/f'cinema-{name}.mp4'),'-c:v','libvpx-vp9','-b:v','0','-crf','32','-deadline','good','-cpu-used','4','-an',str(out/'assets'/f'cinema-{name}.webm')],check=True)

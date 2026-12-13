@@ -1,0 +1,52 @@
+name: Isolated rollback contract
+on:
+  push:
+    branches: [feature/cinematic-garage-2.0]
+permissions:
+  contents: read
+jobs:
+  rollback-contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exercise actual workflow rollback control flow with stubs
+        run: |
+          python - <<'PY'
+          import pathlib, subprocess, textwrap
+          source=pathlib.Path('.github/workflows/site.yml').read_text()
+          start=source.index('          rollback() {')
+          end=source.index('          if ! verify https://ks-custom-works-cinema.pages.dev;',start)
+          tail=textwrap.dedent(source[start:source.index('\n',end)])
+          for deploy_ok,verify_ok,rollback_ok in [(1,1,1),(0,1,1),(1,0,1),(1,0,0)]:
+              stub=f'''
+          set -euo pipefail
+          api=https://invalid.example
+          previous=known-good
+          branch=production
+          deploy() {{ echo deploy; test {deploy_ok} = 1; }}
+          verify() {{ echo verify; test {verify_ok} = 1; }}
+          cf() {{ echo "$*" >&2; printf '{{"success":%s}}' {'true' if rollback_ok else 'false'}; }}
+          '''
+              result=subprocess.run(['bash','-c',textwrap.dedent(stub)+tail],capture_output=True,text=True)
+              failed=not(deploy_ok and verify_ok)
+              assert (result.returncode!=0)==failed,result
+              assert ('/deployments/known-good/rollback' in result.stderr)==failed,result
+              assert ('verify' in result.stdout)==bool(deploy_ok),result
+              print(f'PASS deploy={deploy_ok} verify={verify_ok} rollback={rollback_ok}')
+          PY
+      - name: Test actual stale build guards without network
+        run: |
+          python - <<'PY'
+          import pathlib, subprocess, re, textwrap
+          source=pathlib.Path('.github/workflows/site.yml').read_text()
+          guards=re.findall(r'(?m)^          if \[ "\$\(current_head\)" != "\$GITHUB_SHA" \]; then\n.*\n.*\n          fi',source)
+          assert len(guards)==2, guards
+          for first,second,expected in [('new','new','production'),('old','new','before preview'),('new','old','before production')]:
+              script='set -eu\nGITHUB_SHA=new\ncurrent_head() { echo "$head"; }\n'
+              script+='head='+first+'\n'+textwrap.dedent(guards[0])+'\necho preview\n'
+              script+='head='+second+'\n'+textwrap.dedent(guards[1])+'\necho production\n'
+              result=subprocess.run(['bash','-c',script],capture_output=True,text=True,check=True)
+              assert expected in result.stdout,result
+              assert ('production' in result.stdout.splitlines())==(first==second=='new'),result
+              print('PASS',first,second,expected)
+          PY

@@ -362,6 +362,22 @@ html:has(.garage-page){scroll-padding-top:0}
 .orbit-frame.orbit-optics img{transform:scale(1.3);transform-origin:5% 29%}
 @media(max-aspect-ratio:9/10){.orbit-frame.orbit-optics img{transform:scale(1.02)}}
 
+
+/* Cinematic presentation: optical effects, no geometry morphing. */
+.cinema-toggle{position:absolute;z-index:12;right:clamp(16px,4vw,60px);top:100px;border:1px solid #ffffff65;background:#101611dd;color:#fff;padding:12px 16px;border-radius:4px;cursor:pointer;letter-spacing:.12em;font-size:11px}
+.cinema-toggle[aria-pressed=true]{color:var(--lime)}
+#garage-view{touch-action:pan-y}
+.cinema-screen{position:absolute;inset:0;pointer-events:none;z-index:4;background:radial-gradient(ellipse at 50% 46%,transparent 35%,#0008 100%);opacity:.75}
+.cinema-screen::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,transparent 35%,#e0ffcf18 49%,transparent 63%);transform:translateX(-110%)}
+.cinema-playing .cinema-screen::after{animation:ks-light 3s ease-in-out 1}
+.cinema-playing .hero-copy,.cinema-playing .stage-bar,.cinema-playing .spot-info,.cinema-playing .garage-next{visibility:hidden!important}
+.cinema-playing #spots{visibility:hidden}
+.cinema-playing .cinema-screen{border-block:clamp(16px,5vh,48px) solid #080a08}
+.cinema-caption{position:absolute;bottom:15%;left:7%;z-index:8;color:white;font-size:clamp(16px,3vw,34px);letter-spacing:.15em;pointer-events:none;text-shadow:0 2px 12px #000}
+.cinema-caption[hidden]{display:none}
+@keyframes ks-light{to{transform:translateX(110%)}}
+@media(prefers-reduced-motion:reduce){.cinema-screen::after{animation:none!important}}
+@media(max-width:600px){.cinema-toggle{top:76px;right:14px;padding:10px}}
 </style>
 </head>
 <body class="garage-page in-garage">
@@ -389,12 +405,12 @@ html:has(.garage-page){scroll-padding-top:0}
         </picture>
         <div id="spots" class="spots"></div>
       </div>
-      <div class="orbit-frames" id="orbit-frames" aria-hidden="true">
+      <div class="cinema-screen" aria-hidden="true"></div><div class="orbit-frames" id="orbit-frames" aria-hidden="true">
         <div class="orbit-frame"></div>
         <div class="orbit-frame"></div>
       </div>
     </div>
-    <div class="stage-bar" id="photo-controls" role="group" aria-label="Ракурсы автомобиля">
+    <button type="button" class="cinema-toggle" id="cinema-toggle" aria-pressed="false">▶ CINEMA</button><div class="cinema-caption" id="cinema-caption" hidden aria-live="polite"></div><div class="stage-bar" id="photo-controls" role="group" aria-label="Ракурсы автомобиля">
       <button type="button" class="shot-button" data-shot="hood" aria-pressed="false">Капот</button>
       <button type="button" class="shot-button" data-shot="fender" aria-pressed="false">Крыло</button>
       <button type="button" class="shot-button" data-shot="door" aria-pressed="false">Дверь</button>
@@ -1054,7 +1070,7 @@ updatePriceNavigation();
       hero.classList.add('is-detail');
       info.hidden = true;
       for (const [index,frame] of trail.entries()) {
-        const duration = motion.matches ? 0 : (index === trail.length-1 ? 116 : 74);
+        const duration = motion.matches ? 0 : (index === trail.length-1 ? 260 : 115);
         await display(frame,photos[index],duration);
       }
       active = next;
@@ -1072,6 +1088,89 @@ updatePriceNavigation();
       busy = false;
     }
   }
+
+
+  const cinema = document.querySelector('#cinema-toggle');
+  const caption = document.querySelector('#cinema-caption');
+  const header=document.querySelector('.garage-header');
+  const positionCinema=()=>{cinema.style.top=(Math.max(0,header.getBoundingClientRect().bottom-hero.getBoundingClientRect().top)+12)+'px';};
+  new ResizeObserver(positionCinema).observe(header); positionCinema();
+  let playing = false, stopCinema = false;
+  let releaseHold = null;
+  const wait = ms => new Promise(resolve => { const timer=setTimeout(()=>{releaseHold=null;resolve();},ms); releaseHold=()=>{clearTimeout(timer);releaseHold=null;resolve();}; });
+  let sceneVideo=null;
+  function stopFilm(){stopCinema=true;releaseHold?.();sceneVideo?.pause();}
+  async function playClip(urls,hold){
+    if(!urls?.length||motion.matches||stopCinema)return false;
+    const v=document.createElement('video'); sceneVideo=v; v.muted=true;v.playsInline=true;v.preload='metadata';
+    v.style.cssText='position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:3;pointer-events:none;background:#101611';
+    for(const url of urls){const source=document.createElement('source');source.src=url;source.type=url.endsWith('.webm')?'video/webm':'video/mp4';v.append(source);}
+    view.append(v);
+    try { await Promise.race([v.play(),new Promise((_,reject)=>setTimeout(()=>reject(Error('video timeout')),2500))]); if(!stopCinema)await wait(hold);return true; }
+    catch{return false;} finally{v.pause();v.remove();sceneVideo=null;}
+  }
+  // Populate only with verified, locally hosted video assets.
+  const cinemaClips = {overview:['assets/cinema-intro.webm','assets/cinema-intro.mp4'],la:['assets/cinema-light.webm','assets/cinema-light.mp4'],h4:['assets/cinema-hood.webm','assets/cinema-hood.mp4'],s3:['assets/cinema-side.webm','assets/cinema-side.mp4']};
+  async function film() {
+    if (playing) { stopFilm(); return; }
+    if (busy) return;
+    if (active) await choose(null);
+    if (active || busy) return;
+    playing = true; stopCinema = false; busy = true;
+    cinema.setAttribute('aria-pressed','true'); cinema.textContent='■ ВЫХОД';
+    hero.classList.add('cinema-playing'); caption.hidden=false;
+    spots.inert=true;
+    const scenes = [
+      ['01 / СВЕТ',null,5000],
+      ['02 / ДЕТАЛИ','la',4000],
+      ['02 / КАПОТ','h4',4000],
+      ['03 / ЛИНИИ КУЗОВА','s1',500],
+      ['03 / ЛИНИИ КУЗОВА','sa',500],
+      ['03 / ЛИНИИ КУЗОВА','sb',500],
+      ['03 / ЛИНИИ КУЗОВА','s3',4000],
+      ['04 / ВОССТАНОВЛЕНИЕ','s5',850],
+      ['04 / ВОССТАНОВЛЕНИЕ','s4',850],
+      ['05 / KS CUSTOM WORKS',null,4000]
+    ];
+    try {
+      await Promise.all([...new Set(scenes.map(scene=>scene[1]).filter(Boolean))].map(preload));
+      if (!motion.matches && !stopCinema) {
+        const intro=view.animate([{filter:'brightness(.15)'},{filter:'brightness(1)'}],{duration:900});
+        await intro.finished;
+      }
+      for (const [label,frame,hold] of scenes) {
+        if(stopCinema) break;
+        caption.textContent=label;
+        // Use deliberate cuts between different camera angles, not dissolves that distort body lines.
+        await display(frame,frame?await preload(frame):null,0);
+        if(await playClip(label==='05 / KS CUSTOM WORKS'?['assets/cinema-final.webm','assets/cinema-final.mp4']:cinemaClips[frame||'overview'],hold))continue;
+        if (!motion.matches && !stopCinema) {
+          const target=currentLayer || plane;
+          const camera=target.animate([{transform:'scale(1)'},{transform:'scale(1.035)'}],{duration:hold,easing:'ease-out',fill:'forwards'});
+          try { await wait(hold); } finally { camera.cancel(); }
+        }
+      }
+    } catch { status.hidden=false; status.textContent='Киносцена недоступна. Выберите ракурс.'; }
+    finally {
+      await display(null,null,0);
+      playing=false; busy=false; spots.inert=false;
+      hero.classList.remove('cinema-playing'); caption.hidden=true;
+      cinema.setAttribute('aria-pressed','false'); cinema.textContent='▶ CINEMA';
+      updateControls();
+    }
+  }
+  cinema.addEventListener('click',film);
+  hero.addEventListener('keydown',e=>{if(e.key==='Escape'&&playing)stopFilm();});
+  let gesture=null;
+  view.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.target.closest('button,a')||busy)return;gesture={x:e.clientX,y:e.clientY,id:e.pointerId};});
+  view.addEventListener('pointercancel',()=>gesture=null);
+  view.addEventListener('pointerup',e=>{
+    if(!gesture||gesture.id!==e.pointerId)return;
+    const dx=e.clientX-gesture.x,dy=e.clientY-gesture.y;gesture=null;
+    if(busy||Math.abs(dx)<55||Math.abs(dx)<Math.abs(dy)*1.5)return;
+    const order=[null,...views],i=order.indexOf(active);
+    choose(order[(i+(dx<0?1:order.length-1))%order.length]);
+  });
 
   picture.addEventListener('load',layout);
   portrait.addEventListener('change',layout);
