@@ -48,6 +48,11 @@ try:
             expect(cinema).to_have_attribute('aria-pressed','false',timeout=20000)
             assert not errors,errors
             print(engine.name,'playback PASS',flush=True)
+            result=page.evaluate("window.ksImmersiveMetrics")
+            assert result['frames']>0 and result['meanFps']>0 and result['p95Ms']>0,result
+            assert result['totalVideoFrames']>=result['droppedVideoFrames']>=0,result
+            print(engine.name,'immersive metrics',result,flush=True)
+            assert page.locator('#immersive-light').count()==1
             page.close()
             page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='no-preference')
             page.add_init_script("Object.defineProperty(navigator,'connection',{value:{saveData:true}})")
@@ -59,6 +64,7 @@ try:
             page.keyboard.press('Escape')
             expect(cinema).to_have_attribute('aria-pressed','false',timeout=20000)
             assert page.locator('#garage-view video').count()==0
+            assert page.locator('#immersive-light').evaluate('e=>e.getAnimations().length')==0
             print(engine.name,'adaptive and preload PASS',flush=True)
             browser.close()
 finally:
