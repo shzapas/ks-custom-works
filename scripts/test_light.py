@@ -35,7 +35,7 @@ Thread(target=server.serve_forever,daemon=True).start()
 try:
     with sync_playwright() as p:
         for engine in (p.chromium,p.webkit):
-            browser=engine.launch()
+            browser=engine.launch(channel='chromium') if engine.name=='chromium' else engine.launch()
             page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='no-preference')
             errors=[]
             page.on('pageerror',lambda e: errors.append(str(e)))
@@ -47,8 +47,11 @@ try:
             expect(cinema).to_have_attribute('aria-pressed','false',timeout=20000)
             assert not errors,errors
             print(engine.name,'playback PASS',flush=True)
+            page.close()
+            page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='no-preference')
             page.add_init_script("Object.defineProperty(navigator,'connection',{value:{saveData:true}})")
-            page.reload()
+            page.goto(f'http://127.0.0.1:{server.server_port}/')
+            cinema=page.locator('#cinema-toggle')
             cinema.click()
             page.wait_for_function("Array.from(document.querySelectorAll('#garage-view video')).some(v=>v.currentSrc.includes('-low.')&&v.currentTime>0.5)")
             page.wait_for_function("document.querySelectorAll('#garage-view video').length===2")
