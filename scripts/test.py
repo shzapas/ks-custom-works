@@ -41,15 +41,15 @@ with sync_playwright() as p:
 
 # Verify the generated media and real browser playback, including failure fallback.
 import subprocess, json
-clip=Path('dist/assets/cinema-intro.mp4')
+clip=next(Path('dist/assets').glob('cinema-intro.*.mp4'))
 meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(clip)]))
 assert abs(float(meta['format']['duration'])-5)<0.1
 assert meta['streams'][0]['codec_name']=='h264'
 for name,seconds in [('intro',5),('light',4),('hood',4),('side',4),('final',4)]:
-    m=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(Path('dist/assets')/f'cinema-{name}.mp4')]))
+    m=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(next(Path('dist/assets').glob(f'cinema-{name}.*.mp4')))]))
     assert abs(float(m['format']['duration'])-seconds)<0.1
     assert (m['streams'][0]['width'],m['streams'][0]['height'])==(1280,720)
-    webm=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(Path('dist/assets')/f'cinema-{name}.webm')]))
+    webm=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(next(Path('dist/assets').glob(f'cinema-{name}.*.webm')))]))
     assert webm['streams'][0]['codec_name']=='vp9'
     assert abs(float(webm['format']['duration'])-seconds)<0.1
 with sync_playwright() as p:
