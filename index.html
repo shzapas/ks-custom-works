@@ -1117,6 +1117,8 @@ updatePriceNavigation();
     if(nextVideo&&nextVideo!==v)dispose(nextVideo);
     nextVideo=null;sceneVideo=v;
     try{
+      if(!previous)v.style.opacity='1';
+      else v.style.opacity='0.01';
       await Promise.race([v.play(),new Promise((_,reject)=>setTimeout(()=>reject(Error('video timeout')),4000))]);
       if(stopCinema)return false;
       v.style.zIndex='4';v.style.opacity='1';
@@ -1125,7 +1127,7 @@ updatePriceNavigation();
       if(following&&!stopCinema)nextVideo=prepare(following);
       if(!stopCinema)await wait(Math.max(0,hold-200));
       v.pause();return true;
-    }catch{dispose(v);dispose(previous);sceneVideo=null;return false;}
+    }catch(error){console.warn('Cinema playback fallback',v.currentSrc,error?.message,v.readyState);dispose(v);dispose(previous);sceneVideo=null;return false;}
   }
   const cinemaClips = {overview:['assets/cinema-intro.webm','assets/cinema-intro.mp4','assets/cinema-intro-low.mp4','assets/cinema-intro-low.webm'],la:['assets/cinema-light.webm','assets/cinema-light.mp4','assets/cinema-light-low.mp4','assets/cinema-light-low.webm'],h4:['assets/cinema-hood.webm','assets/cinema-hood.mp4','assets/cinema-hood-low.mp4','assets/cinema-hood-low.webm'],s3:['assets/cinema-side.webm','assets/cinema-side.mp4','assets/cinema-side-low.mp4','assets/cinema-side-low.webm']};
   async function film() {
