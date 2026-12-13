@@ -1,0 +1,36 @@
+name: Isolated rollback contract
+on:
+  push:
+    branches: [feature/cinematic-garage-2.0]
+permissions:
+  contents: read
+jobs:
+  rollback-contract:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Exercise actual workflow rollback control flow with stubs
+        run: |
+          python - <<'PY'
+          import pathlib, subprocess, textwrap
+          source=pathlib.Path('.github/workflows/site.yml').read_text()
+          start=source.index('          rollback() {')
+          end=source.index('          if ! verify https://ks-custom-works-cinema.pages.dev;',start)
+          tail=textwrap.dedent(source[start:source.index('\n',end)])
+          for deploy_ok,verify_ok,rollback_ok in [(1,1,1),(0,1,1),(1,0,1),(1,0,0)]:
+              stub=f'''
+          set -euo pipefail
+          api=https://invalid.example
+          previous=known-good
+          branch=production
+          deploy() {{ echo deploy; test {deploy_ok} = 1; }}
+          verify() {{ echo verify; test {verify_ok} = 1; }}
+          cf() {{ echo "$*" >&2; printf '{{"success":%s}}' {'true' if rollback_ok else 'false'}; }}
+          '''
+              result=subprocess.run(['bash','-c',textwrap.dedent(stub)+tail],capture_output=True,text=True)
+              failed=not(deploy_ok and verify_ok)
+              assert (result.returncode!=0)==failed,result
+              assert ('/deployments/known-good/rollback' in result.stderr)==failed,result
+              assert ('verify' in result.stdout)==bool(deploy_ok),result
+              print(f'PASS deploy={deploy_ok} verify={verify_ok} rollback={rollback_ok}')
+          PY
