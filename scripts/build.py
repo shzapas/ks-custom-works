@@ -1,6 +1,6 @@
 from pathlib import Path
 import base64, shutil
-out=Path('dist'); out.mkdir(exist_ok=True)
+out=Path('dist'); shutil.rmtree(out,ignore_errors=True); out.mkdir()
 shutil.copyfile('index.html',out/'index.html')
 (out/'assets').mkdir(exist_ok=True)
 for p in Path('assets').glob('*.b64'):
@@ -23,6 +23,8 @@ for name,frame,seconds,zoom in shots:
         subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(source),'-vf',vf,'-frames:v',str(n),'-c:v','libx264','-threads','2','-crf','21','-movflags','+faststart',str(out/'assets'/f'cinema-{name}.mp4')],check=True)
 
     subprocess.run(['ffmpeg','-hide_banner','-loglevel','error','-y','-i',str(out/'assets'/f'cinema-{name}.mp4'),'-c:v','libvpx-vp9','-b:v','0','-crf','32','-deadline','good','-cpu-used','4','-an',str(out/'assets'/f'cinema-{name}.webm')],check=True)
+
+    subprocess.run(['ffmpeg','-v','error','-y','-i',str(out/'assets'/f'cinema-{name}.mp4'),'-vf','scale=640:360,fps=30','-c:v','libx264','-crf','25','-pix_fmt','yuv420p','-movflags','+faststart',str(out/'assets'/f'cinema-{name}-low.mp4')],check=True)
 
 # Version video URLs by their actual content, not by build time.
 import hashlib
