@@ -45,10 +45,13 @@ clip=Path('dist/assets/cinema-intro.mp4')
 meta=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(clip)]))
 assert abs(float(meta['format']['duration'])-5)<0.1
 assert meta['streams'][0]['codec_name']=='h264'
-for name,seconds in [('intro',5),('light',4),('hood',4),('side',4)]:
+for name,seconds in [('intro',5),('light',4),('hood',4),('side',4),('final',4)]:
     m=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(Path('dist/assets')/f'cinema-{name}.mp4')]))
     assert abs(float(m['format']['duration'])-seconds)<0.1
     assert (m['streams'][0]['width'],m['streams'][0]['height'])==(1280,720)
+    webm=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_format','-show_streams','-of','json',str(Path('dist/assets')/f'cinema-{name}.webm')]))
+    assert webm['streams'][0]['codec_name']=='vp9'
+    assert abs(float(webm['format']['duration'])-seconds)<0.1
 with sync_playwright() as p:
     b=p.chromium.launch()
     page=b.new_page(viewport={'width':390,'height':844},reduced_motion='no-preference')
@@ -59,7 +62,7 @@ with sync_playwright() as p:
     page.keyboard.press('Escape')
     expect(cinema).to_have_attribute('aria-pressed','false',timeout=15000)
     expect(page.locator('#garage-view video')).to_have_count(0)
-    page.route('**/cinema-intro.mp4',lambda route:route.abort())
+    page.route('**/cinema-intro.*',lambda route:route.abort())
     cinema.click()
     expect(cinema).to_have_attribute('aria-pressed','true')
     expect(cinema).to_have_attribute('aria-pressed','false',timeout=60000)
