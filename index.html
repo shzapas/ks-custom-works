@@ -1101,7 +1101,7 @@ updatePriceNavigation();
   const immersive=document.createElement('div');
   immersive.id='immersive-light';
   immersive.setAttribute('aria-hidden','true');
-  immersive.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;background:linear-gradient(112deg,transparent 25%,rgba(220,240,255,.13) 48%,transparent 65%);mix-blend-mode:screen;transform:translateX(-100%);';
+  immersive.style.cssText='position:absolute;inset:0;pointer-events:none;z-index:5;opacity:0;background:linear-gradient(112deg,transparent 25%,rgba(220,240,255,.13) 48%,transparent 65%);mix-blend-mode:screen;mask-image:radial-gradient(ellipse 42% 24% at 50% 59%,black 25%,transparent 100%);background-size:220% 100%;background-position:0% 50%;';
   view.append(immersive);
   let lightAnimation=null, frameProbe=0, frameTimes=[], lastFrame=0;
   const metrics={frames:0,meanFps:0,p95Ms:0,droppedVideoFrames:0,totalVideoFrames:0};
@@ -1112,7 +1112,7 @@ updatePriceNavigation();
   }
   function startProbe(){frameTimes=[];lastFrame=0;Object.assign(metrics,{frames:0,meanFps:0,p95Ms:0,droppedVideoFrames:0,totalVideoFrames:0});frameProbe=requestAnimationFrame(sampleFrame);}
   function endProbe(){cancelAnimationFrame(frameProbe);const sorted=frameTimes.slice().sort((a,b)=>a-b);metrics.frames=sorted.length;metrics.meanFps=sorted.length?1000*sorted.length/sorted.reduce((a,b)=>a+b,0):0;metrics.p95Ms=sorted.length?sorted[Math.ceil(sorted.length*.95)-1]:0;}
-  function sweep(){lightAnimation?.cancel();if(motion.matches||quality()==='low')return;lightAnimation=immersive.animate([{transform:'translateX(-100%)',opacity:0},{opacity:.65,offset:.35},{transform:'translateX(100%)',opacity:0}],{duration:1400,easing:'ease-in-out'});}
+  function sweep(){lightAnimation?.cancel();if(motion.matches||quality()==='low')return;lightAnimation=immersive.animate([{backgroundPosition:'0% 50%',opacity:0},{opacity:.65,offset:.35},{backgroundPosition:'100% 50%',opacity:0}],{duration:1400,easing:'ease-in-out'});}
   let sceneVideo=null, nextVideo=null;
   function dispose(v){if(v){const q=v.getVideoPlaybackQuality?.();if(q){metrics.droppedVideoFrames+=q.droppedVideoFrames;metrics.totalVideoFrames+=q.totalVideoFrames;}v.pause();v.remove();v.replaceChildren();v.removeAttribute('src');v.load();}}
   function stopFilm(){stopCinema=true;releaseHold?.();sceneVideo?.pause();nextVideo?.pause();}
