@@ -1110,7 +1110,7 @@ updatePriceNavigation();
     catch{return false;} finally{v.pause();v.remove();sceneVideo=null;}
   }
   // Populate only with verified, locally hosted video assets.
-  const cinemaClips = {overview:['assets/cinema-intro.mp4'],la:['assets/cinema-light.mp4'],h4:['assets/cinema-hood.mp4'],s3:['assets/cinema-side.mp4']};
+  const cinemaClips = {overview:['assets/cinema-intro.webm','assets/cinema-intro.mp4'],la:['assets/cinema-light.webm','assets/cinema-light.mp4'],h4:['assets/cinema-hood.webm','assets/cinema-hood.mp4'],s3:['assets/cinema-side.webm','assets/cinema-side.mp4']};
   async function film() {
     if (playing) { stopFilm(); return; }
     if (busy) return;
@@ -1143,7 +1143,7 @@ updatePriceNavigation();
         caption.textContent=label;
         // Use deliberate cuts between different camera angles, not dissolves that distort body lines.
         await display(frame,frame?await preload(frame):null,0);
-        if(await playClip(label==='05 / KS CUSTOM WORKS'?['assets/cinema-final.mp4']:cinemaClips[frame||'overview'],hold))continue;
+        if(await playClip(label==='05 / KS CUSTOM WORKS'?['assets/cinema-final.webm','assets/cinema-final.mp4']:cinemaClips[frame||'overview'],hold))continue;
         if (!motion.matches && !stopCinema) {
           const target=currentLayer || plane;
           const camera=target.animate([{transform:'scale(1)'},{transform:'scale(1.035)'}],{duration:hold,easing:'ease-out',fill:'forwards'});
