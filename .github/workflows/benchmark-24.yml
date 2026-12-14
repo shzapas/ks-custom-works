@@ -67,7 +67,11 @@ jobs:
                                   page.wait_for_function("(a)=>Array.from(document.querySelectorAll('#garage-view video')).some(v=>v.currentSrc.includes('cinema-'+a.name+(a.low?'-low.':'.'))&&v.currentTime>0.5&&!v.paused)",arg={'name':name,'low':mode=='low'},timeout=35000)
                           page.wait_for_function("document.querySelector('#cinema-toggle').getAttribute('aria-pressed')==='false'",timeout=40000)
                           result=page.evaluate("""()=>{const s=samples.slice().sort((a,b)=>a-b);const q=[...videoStats.values()];return {fps:s.length?1000*s.length/s.reduce((a,b)=>a+b,0):null,p95:s.length?s[Math.ceil(s.length*.95)-1]:null,frames:s.length,totalVideoFrames:q.reduce((a,b)=>a+b[0],0),droppedVideoFrames:q.reduce((a,b)=>a+b[1],0),effectSeen}}""")
-                          assert result['frames']>0
+                          if mode=='reduced':
+                              assert result['totalVideoFrames']==0 and not result['effectSeen'],result
+                              result['fps']=None;result['p95']=None
+                          else:
+                              assert result['frames']>0,result
                           if version=='candidate': assert result['effectSeen']==(mode=='high'),result
                           result.update(browser=engine.name,version=version,mode=mode)
                           results.append(result);print(json.dumps(result),flush=True)
