@@ -1,5 +1,6 @@
 name: Offline comparative benchmark 2.4
 on:
+  workflow_dispatch:
   push:
     branches: [feature/immersive-garage-2.4]
     paths: ['.github/workflows/benchmark-24.yml','index.html']
@@ -8,6 +9,7 @@ permissions:
   actions: read
 jobs:
   benchmark:
+    if: github.ref == 'refs/heads/feature/immersive-garage-2.4'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -41,7 +43,7 @@ jobs:
           results=[]
           with sync_playwright() as p:
               for engine in (p.chromium,p.webkit):
-                  browser=engine.launch()
+                  browser=engine.launch(channel='chromium') if engine.name=='chromium' else engine.launch()
                   for version in ('baseline','candidate'):
                       for mode in ('high','low','reduced'):
                           page=browser.new_page(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,reduced_motion='reduce' if mode=='reduced' else 'no-preference')
@@ -64,11 +66,12 @@ jobs:
                               for name in ('intro','light','hood','side','final'):
                                   page.wait_for_function("(a)=>Array.from(document.querySelectorAll('#garage-view video')).some(v=>v.currentSrc.includes('cinema-'+a.name+(a.low?'-low.':'.'))&&v.currentTime>0.5&&!v.paused)",arg={'name':name,'low':mode=='low'},timeout=35000)
                           page.wait_for_function("document.querySelector('#cinema-toggle').getAttribute('aria-pressed')==='false'",timeout=40000)
-                          result=page.evaluate("""()=>{const s=samples.slice().sort((a,b)=>a-b);const q=[...videoStats.values()];return {fps:1000*s.length/s.reduce((a,b)=>a+b,0),p95:s[Math.ceil(s.length*.95)-1],frames:s.length,totalVideoFrames:q.reduce((a,b)=>a+b[0],0),droppedVideoFrames:q.reduce((a,b)=>a+b[1],0),effectSeen}}""")
+                          result=page.evaluate("""()=>{const s=samples.slice().sort((a,b)=>a-b);const q=[...videoStats.values()];return {fps:s.length?1000*s.length/s.reduce((a,b)=>a+b,0):null,p95:s.length?s[Math.ceil(s.length*.95)-1]:null,frames:s.length,totalVideoFrames:q.reduce((a,b)=>a+b[0],0),droppedVideoFrames:q.reduce((a,b)=>a+b[1],0),effectSeen}}""")
                           assert result['frames']>0
                           if version=='candidate': assert result['effectSeen']==(mode=='high'),result
                           result.update(browser=engine.name,version=version,mode=mode)
                           results.append(result);print(json.dumps(result),flush=True)
+                          open('benchmark.json','w').write(json.dumps(results,indent=2))
                           page.close()
                   browser.close()
           open('benchmark.json','w').write(json.dumps(results,indent=2))
