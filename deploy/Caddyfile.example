@@ -1,0 +1,15 @@
+{$SITE_HOST} {
+ root * {$SITE_ROOT}
+ @api path /api/*
+ handle @api {
+  reverse_proxy 127.0.0.1:8080
+ }
+ handle {
+  file_server
+ }
+ header {
+  X-Content-Type-Options nosniff
+  Referrer-Policy no-referrer
+  X-Frame-Options DENY
+ }
+}
