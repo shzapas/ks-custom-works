@@ -1,0 +1,55 @@
+name: Final release safe preview
+on:
+  push:
+    branches: [feature/final-release]
+    paths: ['.github/workflows/final-preview.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  preview:
+    if: github.ref == 'refs/heads/feature/final-release'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          run-id: 49243776074
+          github-token: ${{ github.token }}
+          path: dist
+      - name: Disable collection and reuse verified media
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import re
+          html=Path('index.html').read_text()
+          for f in Path('dist/assets').glob('cinema-*'):
+              original=re.sub(r'\.[0-9a-f]{16}(?=\.)','',f.name)
+              html=html.replace('assets/'+original,'assets/'+f.name)
+          html=html.replace('<form class="form" id="booking-form">','<form class="form" id="booking-form" inert>')
+          assert 'id="booking-form" inert' in html
+          html=html.replace('</body>','<div style="position:fixed;top:0;left:0;right:0;background:#fff;color:#111;z-index:99999;text-align:center;padding:8px">Тестовое превью — приём заявок отключён</div></body>')
+          Path('dist/index.html').write_text(html)
+          Path('dist/_redirects').write_text('/api/* /api-disabled.json 404\n')
+          Path('dist/api-disabled.json').write_text('{"error":"disabled"}')
+          PY
+      - name: Deploy only new preview alias
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          project=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/ks-custom-works-cinema")
+          production=$(jq -er '.result.production_branch | select(length>0)' <<< "$project")
+          test "$production" != "final-release-safe"
+          npx --yes wrangler@4.173.1 pages deploy dist --project-name=ks-custom-works-cinema --branch=final-release-safe
+      - name: Verify safe preview
+        run: |
+          set -euo pipefail
+          base=https://final-release-safe.ks-custom-works-cinema.pages.dev
+          curl -fsSL --retry 5 --retry-all-errors "$base/" -o /tmp/ks-preview.html
+          cmp dist/index.html /tmp/ks-preview.html
+          status=$(curl -sS -o /tmp/ks-api-response -w '%{http_code}' -X POST "$base/api/appointments" -H 'Content-Type: application/json' -d '{}')
+          test "$status" = 404 || test "$status" = 405
