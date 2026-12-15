@@ -47,7 +47,14 @@ jobs:
           import shutil
           shutil.rmtree('dist/admin',ignore_errors=True)
           shutil.copytree('admin','dist/admin')
-          Path('dist/_redirects').write_text('/api/* /api-disabled.json 404\n')
+          Path('dist/_redirects').unlink(missing_ok=True)
+          Path('dist/404.html').write_text('<!doctype html><title>Not found</title>Not found')
+          for name in ['_worker.js','functions']:
+              p=Path('dist')/name
+              if p.is_dir(): shutil.rmtree(p)
+              else: p.unlink(missing_ok=True)
+          p=Path('dist/admin/index.html')
+          p.write_text(p.read_text().replace('id="login"','id="login" inert'))
           Path('dist/api-disabled.json').write_text('{"error":"disabled"}')
           PY
       - name: Deploy only new preview alias
@@ -64,11 +71,16 @@ jobs:
         run: |
           set -euo pipefail
           base=https://final-release-safe.ks-custom-works-cinema.pages.dev
-          curl -fsSL --retry 5 --retry-all-errors "$base/" -o /tmp/ks-preview.html
+          for i in $(seq 1 12); do
+            curl -fsSL "$base/?check=$GITHUB_SHA" -o /tmp/ks-preview.html && cmp -s dist/index.html /tmp/ks-preview.html && break
+            sleep 5
+          done
           cmp dist/index.html /tmp/ks-preview.html
-          status=$(curl -sS -o /tmp/ks-api-response -w '%{http_code}' -X POST "$base/api/appointments" -H 'Content-Type: application/json' -d '{}')
-          test "$status" = 404 || test "$status" = 405
-          status=$(curl -sS -o /tmp/ks-admin-response -w '%{http_code}' "$base/api/admin/appointments")
-          test "$status" = 404 || test "$status" = 405
-          curl -fsSL "$base/admin/" -o /tmp/ks-admin.html
+          post=$(curl -sS -o /tmp/ks-api-response -w '%{http_code}' -X POST "$base/api/appointments" -H 'Content-Type: application/json' -d '{}')
+          admin=$(curl -sS -o /tmp/ks-admin-response -w '%{http_code}' "$base/api/admin/appointments")
+          panel=$(curl -sSL -o /tmp/ks-admin.html -w '%{http_code}' "$base/admin/")
+          printf 'POST booking: %s\nGET admin API: %s\nGET admin page: %s\n' "$post" "$admin" "$panel"
+          test "$post" = 404 || test "$post" = 405
+          test "$admin" = 404 || test "$admin" = 405
+          test "$panel" = 200
           cmp dist/admin/index.html /tmp/ks-admin.html
