@@ -1,0 +1,23 @@
+[Unit]
+Description=KS Custom Works API
+After=network.target
+[Service]
+Type=simple
+User=ksworks
+Group=ksworks
+WorkingDirectory=/opt/ks-custom-works
+Environment=PORT=8080
+Environment=SQLITE_PATH=/var/lib/ks-custom-works/appointments.sqlite
+Environment=ACCEPT_LEADS=false
+Environment=ADMIN_ENABLED=false
+EnvironmentFile=/etc/ks-custom-works/runtime.env
+ExecStart=/usr/bin/node /opt/ks-custom-works/server/node-runtime.mjs
+Restart=on-failure
+UMask=0077
+StateDirectory=ks-custom-works
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+[Install]
+WantedBy=multi-user.target
