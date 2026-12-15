@@ -2,7 +2,7 @@ name: Final release integration
 on:
   push:
     branches: [feature/final-release]
-    paths: ['server/**','scripts/test_booking.py','scripts/test_admin.py','admin/**','index.html','.github/workflows/release-integration.yml']
+    paths: ['server/**','scripts/test_booking.py','scripts/test_admin.py','admin/**','index.html','.github/workflows/final-preview.yml','.github/workflows/release-integration.yml']
 permissions:
   contents: read
 jobs:
