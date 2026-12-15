@@ -1,4 +1,4 @@
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import sync_playwright, expect
 import json
 with sync_playwright() as p:
     for engine in (p.chromium,p.webkit):
@@ -15,8 +15,8 @@ with sync_playwright() as p:
         form.locator('[name=consent]').check()
         form.locator('[type=submit]').click()
         draft=page.get_by_role('textbox',name='Текст заявки для ВК')
-        draft.wait_for(state='visible')
-        assert 'Synthetic' in draft.input_value()
+        expect(draft).to_have_value(__import__('re').compile('Synthetic'), timeout=10000)
+        expect(draft).to_be_visible()
         link=page.get_by_role('link',name='Скопировать заявку и открыть ВК')
         assert link.get_attribute('href')=='https://vk.me/ks_custom_works'
         assert form.locator('.form-pair').first.evaluate("e=>getComputedStyle(e).gridTemplateColumns.split(' ').length")==1
