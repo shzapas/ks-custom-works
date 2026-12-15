@@ -666,8 +666,9 @@ form.addEventListener('submit',async event=>{
     const response=await fetch('/api/appointments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(appointment)});
     const result=await response.json();
     if(!response.ok||result.accepted!==true||result.id!==appointment.id)throw Error('Not accepted');
+    form.reset();pendingId=null;
     vkDraft.value=['Здравствуйте! Заявка №'+result.id,'Имя: '+appointment.name,'Телефон: '+appointment.phone,'Автомобиль: '+appointment.vehicle,'Услуга: '+serviceLabel,'Комментарий: '+appointment.notes].join('\n');
-    vkDraft.hidden=false;vkLink.hidden=false;form.reset();pendingId=null;
+    vkDraft.hidden=false;vkLink.hidden=false;
     message.textContent='Заявка сохранена. При желании отправьте копию в ВК.';
   }catch{message.classList.add('error');message.textContent='Не удалось подтвердить сохранение. Повторите попытку или напишите в VK.';}
   finally{submit.disabled=false;}
