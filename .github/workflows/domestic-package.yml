@@ -1,0 +1,61 @@
+name: Domestic staging package
+on:
+  push:
+    branches: [feature/final-release]
+    paths: ['.github/workflows/domestic-package.yml']
+permissions:
+  contents: read
+  actions: read
+jobs:
+  package:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test server/appointments.test.mjs server/worker.test.mjs server/admin.test.mjs server/node-runtime.test.mjs
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+          run-id: 49243776074
+          github-token: ${{ github.token }}
+          path: media
+      - name: Assemble staging package
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil,re,hashlib,zipfile
+          root=Path('package')
+          public=root/'public'
+          public.mkdir(parents=True)
+          shutil.copytree('media/assets',public/'assets')
+          html=Path('index.html').read_text()
+          for f in (public/'assets').glob('cinema-*'):
+              original=re.sub(r'\.[0-9a-f]{16}(?=\.)','',f.name)
+              html=html.replace('assets/'+original,'assets/'+f.name)
+          (public/'index.html').write_text(html)
+          shutil.copytree('admin',public/'admin')
+          shutil.copytree('server',root/'server',ignore=shutil.ignore_patterns('*.test.mjs','wrangler*'))
+          shutil.copytree('deploy',root/'deploy')
+          shutil.copy('COMMERCIAL-RELEASE.md',root)
+          assert len(list((public/'assets').glob('cinema-*.mp4')))==10
+          assert len(list((public/'assets').glob('cinema-*.webm')))==10
+          files=sorted(p for p in root.rglob('*') if p.is_file())
+          (root/'SHA256SUMS').write_text(''.join(hashlib.sha256(p.read_bytes()).hexdigest()+'  '+p.relative_to(root).as_posix()+'\n' for p in files))
+          with zipfile.ZipFile('ks-custom-works-domestic-staging.zip','w',zipfile.ZIP_DEFLATED) as z:
+              for p in sorted(root.rglob('*')):
+                  if p.is_file(): z.write(p,p.relative_to(root))
+          with zipfile.ZipFile('ks-custom-works-domestic-staging.zip') as z:
+              assert z.testzip() is None
+          PY
+          sha256sum ks-custom-works-domestic-staging.zip > ks-custom-works-domestic-staging.zip.sha256
+          cat ks-custom-works-domestic-staging.zip.sha256
+      - uses: actions/upload-artifact@v4
+        with:
+          name: domestic-staging
+          path: |
+            ks-custom-works-domestic-staging.zip
+            ks-custom-works-domestic-staging.zip.sha256
+          if-no-files-found: error
