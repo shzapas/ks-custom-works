@@ -1,0 +1,24 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {readFileSync} from 'node:fs';
+import {accept,deliver} from './appointments.mjs';
+test('storage, duplicate, conflict, failed delivery and retry',async()=>{
+ const db=new DatabaseSync(':memory:');db.exec(readFileSync(new URL('./schema.sql',import.meta.url),'utf8'));
+ const env={ACCEPT_LEADS:'true',TELEGRAM_BOT_TOKEN:'fake',TELEGRAM_CHAT_ID:'-123',DB:{prepare(sql){return {bind(...args){return {run:async()=>db.prepare(sql).run(...args),first:async()=>db.prepare(sql).get(...args)}}}}}};
+ const x={id:crypto.randomUUID(),name:'Test',phone:'+70000000000',vehicle:'Test car',service:'body',notes:'',consent:true};
+ const req=(v)=>new Request('https://example.test/api/appointments',{method:'POST',headers:{Origin:'https://example.test','Content-Type':'application/json'},body:JSON.stringify(v)});
+ assert.equal((await accept(req(x),env)).status,202);
+ assert.equal((await accept(req(x),env)).status,202);
+ assert.equal((await accept(req({...x,name:'Other'}),env)).status,409);
+ assert.equal((await accept(req({...x,consent:false}),env)).status,400);
+ assert.equal(db.prepare('SELECT count(*) AS n FROM appointments').get().n,1);
+ const now=Date.now();
+ assert.equal(await deliver(env,async()=>{throw Error('offline')},now),false);
+ assert.equal(db.prepare('SELECT status FROM appointments').get().status,'pending');
+ assert.equal(await deliver(env,async()=>{throw Error('too early')},now),false);
+ assert.equal(await deliver(env,async()=>Response.json({ok:true,result:{chat:{id:-123},message_id:1}}),now+3600000),true);
+ assert.equal(db.prepare('SELECT status FROM appointments').get().status,'sent');
+ assert.equal(await deliver(env,async()=>{throw Error('duplicate')},now+7200000),false);
+ db.close();
+});
