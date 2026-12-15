@@ -151,7 +151,8 @@ button:disabled,select:disabled{opacity:.62;cursor:wait}
  .works-grid,.booking-grid{grid-template-columns:minmax(0,1fr)}
  .order{grid-template-columns:1fr}.order select{grid-column:auto;grid-row:auto}
 }
-@media(max-width:365px){.form-pair{grid-template-columns:1fr;gap:0}.hero-actions{gap:1px 9px}.hero-actions .button{padding-inline:8px;gap:5px}.hero-actions .hero-link{font-size:12px}.spot-info{grid-template-columns:1fr auto;gap:3px}.spot-info a{grid-row:2}.spot-info button{grid-column:2;grid-row:1/3}}
+@media(max-width:600px){.form-pair{grid-template-columns:1fr;gap:0}#booking-form{scroll-margin-bottom:120px;padding-bottom:90px}}
+@media(max-width:365px){.hero-actions{gap:1px 9px}.hero-actions .button{padding-inline:8px;gap:5px}.hero-actions .hero-link{font-size:12px}.spot-info{grid-template-columns:1fr auto;gap:3px}.spot-info a{grid-row:2}.spot-info button{grid-column:2;grid-row:1/3}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 .case-tabs{flex-wrap:wrap;margin-top:12px}
 .case-tabs .angle{border-color:var(--line)}
@@ -640,66 +641,36 @@ for (const link of document.querySelectorAll('[data-book]')) {
 }
 phone.addEventListener('input', () => phone.setCustomValidity(''));
 
-if (preview) {
-  modeNote.textContent = 'Предпросмотр. Используйте кнопку ниже, чтобы подставить тестовые данные. Для реальной записи напишите в VK или позвоните.';
-  const example = document.createElement('button');
-  example.type = 'button';
-  example.className = 'button button-outline';
-  example.textContent = 'Заполнить тестовую заявку';
-  modeNote.after(example);
-  example.style.marginBottom = '15px';
-  example.addEventListener('click', () => {
-    form.elements.name.value = 'Тест KS';
-    phone.value = '+70000000000';
-    phone.setCustomValidity('');
-    form.elements.vehicle.value = 'Учебный автомобиль';
-    form.elements.service.value = 'body';
-    form.elements.notes.value = 'Проверка формы';
-    form.elements.consent.checked = true;
-  });
-}
-if (!online) submit.disabled = true;
-
-form.addEventListener('submit', async event => {
+const vkDraft=document.createElement('textarea');
+vkDraft.readOnly=true;vkDraft.hidden=true;vkDraft.setAttribute('aria-label','Текст заявки для ВК');
+const vkLink=document.createElement('a');
+vkLink.className='button button-outline';vkLink.href='https://vk.me/ks_custom_works';vkLink.hidden=true;vkLink.textContent='Скопировать заявку и открыть ВК';
+message.after(vkDraft,vkLink);
+vkLink.addEventListener('click',async e=>{
+  e.preventDefault();
+  try{await navigator.clipboard.writeText(vkDraft.value);location.assign(vkLink.href);}
+  catch{vkDraft.focus();vkDraft.select();message.textContent='Скопируйте выделенный текст и откройте чат ВК.';vkLink.textContent='Открыть ВК';vkLink.onclick=()=>location.assign(vkLink.href);}
+});
+let pendingId=null;
+form.addEventListener('input',()=>{pendingId=null;});
+form.addEventListener('submit',async event=>{
   event.preventDefault();
-  const values = new FormData(form);
-  const number = phone.value.trim().replace(/[\s()-]/g, '');
-  if (!/^\+?[0-9]{10,15}$/.test(number)) {
-    phone.setCustomValidity('Введите номер из 10–15 цифр.');
-    phone.reportValidity();
-    return;
-  }
-  if (!online || submit.disabled) return;
-  if (preview && number !== '+70000000000') {
-    message.classList.add('error');
-    message.textContent = 'В предпросмотре принимается только тестовый номер.';
-    return;
-  }
-  const appointment = preview ? {
-    name: 'Тест KS', phone: '+70000000000', vehicle: 'Учебный автомобиль',
-    service: values.get('service'), notes: 'Проверка формы', consent: true
-  } : {
-    name: values.get('name').trim(), phone: number, vehicle: values.get('vehicle').trim(),
-    service: values.get('service'), notes: values.get('notes').trim(), consent: true
-  };
-  if (appointment.name.length < 2 || appointment.vehicle.length < 2) {
-    message.classList.add('error');
-    message.textContent = 'Проверьте имя и модель автомобиля.';
-    return;
-  }
-  submit.disabled = true;
-  message.classList.remove('error');
-  message.textContent = 'Сохраняем заявку…';
-  try {
-    await request('/rest/v1/appointments', { method: 'POST', body: appointment, prefer: 'return=minimal' });
-    form.reset();
-    message.textContent = preview ? 'Тестовая заявка сохранена.' : 'Заявка получена. Мастерская свяжется с вами по указанному номеру.';
-  } catch {
-    message.classList.add('error');
-    message.textContent = 'Не удалось сохранить заявку. Повторите попытку или напишите в VK.';
-  } finally {
-    submit.disabled = false;
-  }
+  if(submit.disabled||!form.reportValidity())return;
+  const values=new FormData(form);
+  const number=phone.value.trim().replace(/[\s()-]/g,'');
+  if(!/^\+?[0-9]{10,15}$/.test(number)){phone.setCustomValidity('Введите номер из 10–15 цифр.');phone.reportValidity();return;}
+  const appointment={id:pendingId||(pendingId=crypto.randomUUID()),name:String(values.get('name')).trim(),phone:number,vehicle:String(values.get('vehicle')).trim(),service:values.get('service'),notes:String(values.get('notes')).trim(),consent:form.elements.consent.checked};
+  const serviceLabel=form.elements.service.selectedOptions[0].textContent;
+  submit.disabled=true;message.classList.remove('error');message.textContent='Сохраняем заявку…';
+  try{
+    const response=await fetch('/api/appointments',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(appointment)});
+    const result=await response.json();
+    if(!response.ok||result.accepted!==true||result.id!==appointment.id)throw Error('Not accepted');
+    vkDraft.value=['Здравствуйте! Заявка №'+result.id,'Имя: '+appointment.name,'Телефон: '+appointment.phone,'Автомобиль: '+appointment.vehicle,'Услуга: '+serviceLabel,'Комментарий: '+appointment.notes].join('\n');
+    vkDraft.hidden=false;vkLink.hidden=false;form.reset();pendingId=null;
+    message.textContent='Заявка сохранена. При желании отправьте копию в ВК.';
+  }catch{message.classList.add('error');message.textContent='Не удалось подтвердить сохранение. Повторите попытку или напишите в VK.';}
+  finally{submit.disabled=false;}
 });
 
 const caseButtons = [...document.querySelectorAll('[data-case]')];
