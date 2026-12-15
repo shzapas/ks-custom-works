@@ -13,6 +13,18 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - name: Require successful integration for exact commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          for i in $(seq 1 60); do
+            result=$(gh api "repos/$GITHUB_REPOSITORY/actions/workflows/release-integration.yml/runs?head_sha=$GITHUB_SHA&event=push" --jq '.workflow_runs[0].conclusion // ""')
+            if [ "$result" = success ]; then exit 0; fi
+            if [ -n "$result" ]; then exit 1; fi
+            sleep 5
+          done
+          exit 1
       - uses: actions/download-artifact@v4
         with:
           name: site
@@ -32,6 +44,9 @@ jobs:
           assert 'id="booking-form" inert' in html
           html=html.replace('</body>','<div style="position:fixed;top:0;left:0;right:0;background:#fff;color:#111;z-index:99999;text-align:center;padding:8px">Тестовое превью — приём заявок отключён</div></body>')
           Path('dist/index.html').write_text(html)
+          import shutil
+          shutil.rmtree('dist/admin',ignore_errors=True)
+          shutil.copytree('admin','dist/admin')
           Path('dist/_redirects').write_text('/api/* /api-disabled.json 404\n')
           Path('dist/api-disabled.json').write_text('{"error":"disabled"}')
           PY
@@ -53,3 +68,7 @@ jobs:
           cmp dist/index.html /tmp/ks-preview.html
           status=$(curl -sS -o /tmp/ks-api-response -w '%{http_code}' -X POST "$base/api/appointments" -H 'Content-Type: application/json' -d '{}')
           test "$status" = 404 || test "$status" = 405
+          status=$(curl -sS -o /tmp/ks-admin-response -w '%{http_code}' "$base/api/admin/appointments")
+          test "$status" = 404 || test "$status" = 405
+          curl -fsSL "$base/admin/" -o /tmp/ks-admin.html
+          cmp dist/admin/index.html /tmp/ks-admin.html
