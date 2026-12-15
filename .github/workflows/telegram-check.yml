@@ -17,9 +17,11 @@ jobs:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           python - <<'PY'
-          import os,json,urllib.request,urllib.error,sys
+          import os,json,urllib.request,urllib.error,sys,re
           token=os.environ.get('BOT_TOKEN','').strip()
           if not token: sys.exit('Missing Telegram secret')
+          if not re.fullmatch(r'[0-9]+:[A-Za-z0-9_-]+',token):
+              sys.exit('Invalid token format: store only the raw BotFather token, without labels or URLs')
           def api(method):
               try:
                   with urllib.request.urlopen('https://api.telegram.org/bot'+token+'/'+method,timeout=15) as response:
