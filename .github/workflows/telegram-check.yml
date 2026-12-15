@@ -17,8 +17,8 @@ jobs:
           BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
         run: |
           python - <<'PY'
-          import os,json,urllib.request,sys
-          token=os.environ.get('BOT_TOKEN')
+          import os,json,urllib.request,urllib.error,sys
+          token=os.environ.get('BOT_TOKEN','').strip()
           if not token: sys.exit('Missing Telegram secret')
           def api(method):
               try:
@@ -26,8 +26,10 @@ jobs:
                       data=json.load(response)
                   if not data.get('ok'): raise ValueError()
                   return data['result']
-              except Exception:
-                  sys.exit('Telegram API request failed: '+method)
+              except urllib.error.HTTPError as e:
+                  sys.exit('Telegram HTTP status '+str(e.code)+' for '+method.split('?')[0])
+              except Exception as e:
+                  sys.exit('Telegram request failure type: '+type(e).__name__)
           bot=api('getMe')
           if bot.get('username','').lower()!='ks_custom_works_leads_bot': sys.exit('Unexpected bot identity')
           print('Bot identity verified')
