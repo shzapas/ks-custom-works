@@ -1,0 +1,23 @@
+name: Final release integration
+on:
+  push:
+    branches: [feature/final-release]
+    paths: ['server/**','scripts/test_booking.py','index.html','.github/workflows/release-integration.yml']
+permissions:
+  contents: read
+jobs:
+  integration:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node --test server/appointments.test.mjs server/worker.test.mjs
+      - run: pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: |
+          python -m http.server 8765 --bind 127.0.0.1 >/tmp/ks-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          python scripts/test_booking.py
