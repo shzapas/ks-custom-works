@@ -22,9 +22,10 @@ jobs:
           if not token: sys.exit('Missing Telegram secret')
           if not re.fullmatch(r'[0-9]+:[A-Za-z0-9_-]+',token):
               sys.exit('Invalid token format: store only the raw BotFather token, without labels or URLs')
-          def api(method):
+          def api(method, payload=None):
               try:
-                  with urllib.request.urlopen('https://api.telegram.org/bot'+token+'/'+method,timeout=15) as response:
+                  request=urllib.request.Request('https://api.telegram.org/bot'+token+'/'+method, data=json.dumps(payload).encode() if payload is not None else None, headers={'Content-Type':'application/json'})
+                  with urllib.request.urlopen(request,timeout=40) as response:
                       data=json.load(response)
                   if not data.get('ok'): raise ValueError()
                   return data['result']
@@ -37,7 +38,9 @@ jobs:
           print('Bot identity verified')
           if api('getWebhookInfo').get('url'): sys.exit('Existing webhook detected; not modified')
           groups=set()
-          for update in api('getUpdates?limit=100&timeout=0'):
+          updates=api('getUpdates',{'limit':100,'timeout':25,'allowed_updates':['message','my_chat_member']})
+          print('Update count:',len(updates))
+          for update in updates:
               for field in ('message','my_chat_member'):
                   chat=update.get(field,{}).get('chat',{})
                   if chat.get('type') in ('group','supergroup') and chat.get('title')=='KS Custom Works | Заявки':
@@ -45,4 +48,7 @@ jobs:
           if len(groups)!=1: sys.exit('Expected one matching group; send a fresh addressed command')
           chat_id=groups.pop()
           print('Verified group Chat ID:',chat_id)
+          sent=api('sendMessage',{'chat_id':chat_id,'text':'KS Custom Works: тест подключения сайта. Клиентских данных нет.'})
+          if sent.get('chat',{}).get('id')!=chat_id: sys.exit('Unexpected destination')
+          print('Test message delivered')
           PY
