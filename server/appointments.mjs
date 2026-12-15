@@ -27,7 +27,7 @@ export async function deliver(env,send=fetch,now=Date.now()){
  if(!row)return false;
  try{
  const x=JSON.parse(row.payload);
- const message=['Новая заявка №'+x.id,'Имя: '+x.name,'Телефон: '+x.phone,'Автомобиль: '+x.vehicle,'Услуга: '+services[x.service],'Комментарий: '+x.notes].join('\n');
+ const message='Новая заявка №'+x.id+' — откройте защищённую панель мастерской.';
  const res=await send('https://api.telegram.org/bot'+env.TELEGRAM_BOT_TOKEN+'/sendMessage',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:env.TELEGRAM_CHAT_ID,text:message}),signal:AbortSignal.timeout(15000)});
  const data=await res.json();if(!res.ok||!data.ok||String(data.result?.chat?.id)!==String(env.TELEGRAM_CHAT_ID))throw Error('delivery');
  await env.DB.prepare("UPDATE appointments SET status='sent',lease=NULL,telegram_message_id=? WHERE id=? AND lease=?").bind(String(data.result.message_id),row.id,lease).run();
