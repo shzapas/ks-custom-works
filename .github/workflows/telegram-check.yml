@@ -1,0 +1,44 @@
+name: Telegram connection check
+on:
+  push:
+    branches: [feature/final-release]
+    paths: [.github/workflows/telegram-check.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  check:
+    if: github.ref == 'refs/heads/feature/final-release'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify bot and discover group without exposing token
+        env:
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+        run: |
+          python - <<'PY'
+          import os,json,urllib.request,sys
+          token=os.environ.get('BOT_TOKEN')
+          if not token: sys.exit('Missing Telegram secret')
+          def api(method):
+              try:
+                  with urllib.request.urlopen('https://api.telegram.org/bot'+token+'/'+method,timeout=15) as response:
+                      data=json.load(response)
+                  if not data.get('ok'): raise ValueError()
+                  return data['result']
+              except Exception:
+                  sys.exit('Telegram API request failed: '+method)
+          bot=api('getMe')
+          if bot.get('username','').lower()!='ks_custom_works_leads_bot': sys.exit('Unexpected bot identity')
+          print('Bot identity verified')
+          if api('getWebhookInfo').get('url'): sys.exit('Existing webhook detected; not modified')
+          groups=set()
+          for update in api('getUpdates?limit=100&timeout=0'):
+              for field in ('message','my_chat_member'):
+                  chat=update.get(field,{}).get('chat',{})
+                  if chat.get('type') in ('group','supergroup') and chat.get('title')=='KS Custom Works | Заявки':
+                      groups.add(chat['id'])
+          if len(groups)!=1: sys.exit('Expected one matching group; send a fresh addressed command')
+          chat_id=groups.pop()
+          print('Verified group Chat ID:',chat_id)
+          PY
