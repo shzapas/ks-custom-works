@@ -56,6 +56,7 @@ jobs:
           p=Path('dist/admin/index.html')
           p.write_text(p.read_text().replace('id="login"','id="login" inert'))
           Path('dist/api-disabled.json').write_text('{"error":"disabled"}')
+          Path('dist/_worker.js').write_text("export default {async fetch(request,env){const path=new URL(request.url).pathname;if(path==='/api'||path.startsWith('/api/'))return new Response(JSON.stringify({error:'disabled'}),{status:404,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});return env.ASSETS.fetch(request);}};")
           PY
       - name: Deploy only new preview alias
         env:
@@ -81,6 +82,8 @@ jobs:
           panel=$(curl -sSL -o /tmp/ks-admin.html -w '%{http_code}' "$base/admin/")
           printf 'POST booking: %s\nGET admin API: %s\nGET admin page: %s\n' "$post" "$admin" "$panel"
           test "$post" = 404 || test "$post" = 405
-          test "$admin" = 404 || test "$admin" = 405
+          test "$admin" = 404
+          jq -e '.error == "disabled"' /tmp/ks-admin-response
+          jq -e '.error == "disabled"' /tmp/ks-api-response
           test "$panel" = 200
           cmp dist/admin/index.html /tmp/ks-admin.html
