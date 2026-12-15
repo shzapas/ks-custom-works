@@ -1,0 +1,5 @@
+# Domestic staging
+Use an existing authorized Linux host physically in Russia, Node 22 and Caddy. No resources are provisioned by this repository.
+Copy server modules to /opt/ks-custom-works/server. Use a separate public directory containing only verified site assets, index.html and admin UI; never expose the repository, database or environment file. Do not copy Cloudflare preview inert markup into the eventual commercial build; keep collection disabled until approved.
+Set SITE_HOST and SITE_ROOT in Caddy's service environment; configure DNS and HTTPS on the domestic host. Install the example service with a dedicated unprivileged user. Create /etc/ks-custom-works/runtime.env with mode 0600, PUBLIC_ORIGIN=https://your-domain, ACCEPT_LEADS=false and ADMIN_ENABLED=false. Keep real credentials out of Git and the public preview.
+Check both API routes return 503 and static assets return 200. Run synthetic integration tests separately. Before enabling collection implement rate limiting, backup/restore, privacy requirements and obtain operator approval. No real data is permitted at this stage.
