@@ -38,7 +38,7 @@ export async function onRequest({request, env}) {
       services[input.service], input.vehicle, input.slot].join('\n');
     stage = 'transport';
     const response = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
-      method:'POST', redirect:'error', headers:{'Content-Type':'application/json'},
+      method:'POST', redirect:'manual', headers:{'Content-Type':'application/json'},
       body:JSON.stringify({chat_id:Number(chat), text})
     });
     stage = 'telegram';
