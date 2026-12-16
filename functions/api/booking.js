@@ -17,8 +17,11 @@ export async function onRequest({request, env}) {
       !['В любое время','Утром','Днём','Вечером'].includes(input.slot) ||
       ('test' in input && input.test !== true)) return reply(400);
 
+  let stage = 'configuration';
   try {
-    const {token, chat} = JSON.parse(env.KS_BOOKING);
+    const binding = env.KS_BOOKING;
+    const {token, chat} = typeof binding === 'string' ? JSON.parse(binding) : binding;
+    stage = 'cooldown';
     if (!token || !chat) return reply(503);
     // Best-effort cooldown per edge location. Never retain raw network addresses.
     const ip = request.headers.get('CF-Connecting-IP');
@@ -29,20 +32,24 @@ export async function onRequest({request, env}) {
     if (await cache.match(key)) return reply(429);
     await cache.put(key, new Response('1', {headers:{'Cache-Control':'public,max-age=60'}}));
 
+    stage = 'message';
     const id = crypto.randomUUID().replaceAll('-', '').slice(0,10).toUpperCase();
     const text = [input.test ? 'ТЕСТ — без клиента' : 'Заявка на осмотр', '№' + id,
       services[input.service], input.vehicle, input.slot].join('\n');
+    stage = 'transport';
     const response = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
       method:'POST', redirect:'error', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({chat_id:chat, text}), signal:AbortSignal.timeout(10000)
+      body:JSON.stringify({chat_id:Number(chat), text}), signal:AbortSignal.timeout?.(10000)
     });
+    stage = 'telegram';
+    if (!response.ok) return reply(502, {delivered:false, stage, status:response.status});
     const {ok, result} = await response.json();
-    if (!response.ok || ok !== true || String(result?.chat?.id) !== String(chat) ||
+    if (ok !== true || String(result?.chat?.id) !== String(chat) ||
         result.chat.title !== 'KS Custom Works | Заявки' ||
         result.from?.username?.toLowerCase() !== 'ks_custom_works_leads_bot' ||
-        !Number.isSafeInteger(result.message_id) || result.message_id <= 0) return reply(502);
+        !Number.isSafeInteger(result.message_id) || result.message_id <= 0) return reply(502, {delivered:false, stage:'receipt'});
     return reply(200, {delivered:true, id});
   } catch {
-    return reply(502);
+    return reply(502, {delivered:false, stage});
   }
 }

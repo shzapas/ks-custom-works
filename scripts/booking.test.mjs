@@ -27,7 +27,7 @@ test('only confirm delivery to the expected group',async()=>{
 });
 test('no false success or error details on network failure',async()=>{
   globalThis.fetch=async()=>{throw Error('fake')};
-  assert.deepEqual(await (await send()).json(),{delivered:false});
+  assert.deepEqual(await (await send()).json(),{delivered:false,stage:'transport'});
 });
 test('edge cooldown',async()=>{
   caches.default.match=async()=>true;
