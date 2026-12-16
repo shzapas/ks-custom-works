@@ -39,7 +39,7 @@ export async function onRequest({request, env}) {
     stage = 'transport';
     const response = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {
       method:'POST', redirect:'error', headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({chat_id:Number(chat), text}), signal:AbortSignal.timeout?.(10000)
+      body:JSON.stringify({chat_id:Number(chat), text})
     });
     stage = 'telegram';
     if (!response.ok) return reply(502, {delivered:false, stage, status:response.status});
@@ -49,7 +49,8 @@ export async function onRequest({request, env}) {
         result.from?.username?.toLowerCase() !== 'ks_custom_works_leads_bot' ||
         !Number.isSafeInteger(result.message_id) || result.message_id <= 0) return reply(502, {delivered:false, stage:'receipt'});
     return reply(200, {delivered:true, id});
-  } catch {
+  } catch (error) {
+    if (stage === 'transport' && error instanceof TypeError) stage = 'request';
     return reply(502, {delivered:false, stage});
   }
 }
