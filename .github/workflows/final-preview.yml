@@ -38,7 +38,7 @@ jobs:
           if [ -z "$CHAT_ID" ]; then
             # Initial provisioning from the verified Telegram connection check.
             if curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/ks-custom-works-cinema" | jq -e '.result.deployment_configs.preview.env_vars.KS_BOOKING.type == "secret_text"' >/dev/null; then exit 0; fi
-            CHAT_ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/152813058070/logs" | sed -nE 's/.*Verified group Chat ID: (-[0-9]+).*/\1/p')
+            CHAT_ID=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/152813058070/logs" | sed -nE 's/.*Verified group Chat ID: (-[0-9]+).*/\1/p')
             export CHAT_ID
           fi
           python scripts/configure_booking.py
