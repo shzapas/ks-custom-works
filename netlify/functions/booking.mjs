@@ -15,7 +15,8 @@ function approvedSite(source) {
 export default async function booking(request) {
   const source = request.headers.get('Origin');
   const url = new URL(request.url);
-  const allowed = source === origin || approvedSite(source);
+  const numberOnly = source === 'https://shzapas.github.io' && process.env.KS_PAGES_NUMBER_ONLY === 'true';
+  const allowed = numberOnly || source === origin || approvedSite(source);
   const headers = {'Cache-Control':'no-store', Vary:'Origin'};
   const reply = (status, data = {delivered:false}) => Response.json(data, {status, headers});
   if (request.method !== 'POST' && request.method !== 'OPTIONS') return reply(405);
@@ -39,7 +40,10 @@ export default async function booking(request) {
   } catch {
     return reply(400);
   }
-  if (!input || Object.keys(input).some(k => !['vehicle','slot','service','test'].includes(k)) ||
+  if (numberOnly) {
+    // No customer fields, identifiers or message text are accepted from Pages.
+    if (new TextDecoder().decode(body) !== '{}') return reply(400);
+  } else if (!input || Object.keys(input).some(k => !['vehicle','slot','service','test'].includes(k)) ||
       typeof input.service !== 'string' || !Object.hasOwn(services, input.service) ||
       !['Легковой','Внедорожник','Минивэн','Другой'].includes(input.vehicle) ||
       !['В любое время','Утром','Днём','Вечером'].includes(input.slot) ||
@@ -53,7 +57,7 @@ export default async function booking(request) {
 
     stage = 'message';
     const id = crypto.randomUUID().replaceAll('-', '').slice(0,10).toUpperCase();
-    const text = [input.test ? 'ТЕСТ — без клиента' : 'Заявка на осмотр', '№' + id,
+    const text = numberOnly ? '№' + id : [input.test ? 'ТЕСТ — без клиента' : 'Заявка на осмотр', '№' + id,
       services[input.service], input.vehicle, input.slot].join('\n');
     stage = 'transport';
     const response = await fetch('https://api.telegram.org/bot' + token + '/sendMessage', {

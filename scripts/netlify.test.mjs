@@ -75,3 +75,24 @@ test('Only the configured HTTPS site may preflight and submit',async()=>{
   assert.equal((await options(process.env.KS_SITE_ORIGIN)).status,204);
   delete process.env.KS_SITE_ORIGIN;
 });
+test('Pages accepts only an empty object, emits only a server-generated number', async () => {
+  const pages = 'https://shzapas.github.io';
+  delete process.env.KS_PAGES_NUMBER_ONLY;
+  assert.equal((await send({},pages)).status,403);
+  process.env.KS_PAGES_NUMBER_ONLY='true';
+  const messages=[];
+  globalThis.fetch=async (_,options)=>{
+    messages.push(JSON.parse(options.body).text);
+    return Response.json({ok:true,result:receipt});
+  };
+  assert.equal((await send({},pages+'.example.org')).status,403);
+  for (const body of [input,{name:'test'},{phone:'123'},{notes:'test'},{test:true},[],null])
+    assert.equal((await send(body,pages)).status,400);
+  const response=await send({},pages);
+  assert.equal(response.headers.get('Access-Control-Allow-Origin'),pages);
+  const data=await response.json();
+  assert.equal(data.delivered,true);
+  assert.match(data.id,/^[A-F0-9]{10}$/);
+  assert.deepEqual(messages,['№'+data.id]);
+  delete process.env.KS_PAGES_NUMBER_ONLY;
+});
