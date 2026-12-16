@@ -1,8 +1,8 @@
-name: Final release safe preview
+name: Publish static booking site
 on:
   push:
     branches: [feature/final-release]
-    paths: ['.github/workflows/final-preview.yml']
+    paths: ['index.html','cinema/**','assets/**','scripts/static_site.py','scripts/test_booking.py','.github/workflows/final-preview.yml','.github/workflows/release-integration.yml']
 permissions:
   contents: read
   actions: read
@@ -25,39 +25,7 @@ jobs:
             sleep 5
           done
           exit 1
-      - uses: actions/download-artifact@v4
-        with:
-          name: site
-          run-id: 49243776074
-          github-token: ${{ github.token }}
-          path: dist
-      - name: Disable collection and reuse verified media
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          import re
-          html=Path('index.html').read_text()
-          for f in Path('dist/assets').glob('cinema-*'):
-              original=re.sub(r'\.[0-9a-f]{16}(?=\.)','',f.name)
-              html=html.replace('assets/'+original,'assets/'+f.name)
-          html=html.replace('<form class="form" id="booking-form">','<form class="form" id="booking-form" inert>')
-          assert 'id="booking-form" inert' in html
-          html=html.replace('</body>','<div style="position:fixed;top:0;left:0;right:0;background:#fff;color:#111;z-index:99999;text-align:center;padding:8px">Тестовое превью — приём заявок отключён</div></body>')
-          Path('dist/index.html').write_text(html)
-          import shutil
-          shutil.rmtree('dist/admin',ignore_errors=True)
-          shutil.copytree('admin','dist/admin')
-          Path('dist/_redirects').unlink(missing_ok=True)
-          Path('dist/404.html').write_text('<!doctype html><title>Not found</title>Not found')
-          for name in ['_worker.js','functions']:
-              p=Path('dist')/name
-              if p.is_dir(): shutil.rmtree(p)
-              else: p.unlink(missing_ok=True)
-          p=Path('dist/admin/index.html')
-          p.write_text(p.read_text().replace('id="login"','id="login" inert'))
-          Path('dist/api-disabled.json').write_text('{"error":"disabled"}')
-          Path('dist/_worker.js').write_text("export default {async fetch(request,env){const path=new URL(request.url).pathname;if(path==='/api'||path.startsWith('/api/'))return new Response(JSON.stringify({error:'disabled'}),{status:404,headers:{'Content-Type':'application/json','Cache-Control':'no-store'}});return env.ASSETS.fetch(request);}};")
-          PY
+      - run: python scripts/static_site.py
       - name: Deploy only new preview alias
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -66,24 +34,19 @@ jobs:
           set -euo pipefail
           project=$(curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/ks-custom-works-cinema")
           production=$(jq -er '.result.production_branch | select(length>0)' <<< "$project")
-          test "$production" != "final-release-safe"
-          npx --yes wrangler@4.173.1 pages deploy dist --project-name=ks-custom-works-cinema --branch=final-release-safe
-      - name: Verify safe preview
+          test "$production" != "final-release"
+          npx --yes wrangler@4.173.1 pages deploy dist --project-name=ks-custom-works-cinema --branch=final-release
+      - name: Verify public page and disabled routes
         run: |
           set -euo pipefail
-          base=https://final-release-safe.ks-custom-works-cinema.pages.dev
+          base=https://final-release.ks-custom-works-cinema.pages.dev
           for i in $(seq 1 12); do
             curl -fsSL "$base/?check=$GITHUB_SHA" -o /tmp/ks-preview.html && cmp -s dist/index.html /tmp/ks-preview.html && break
             sleep 5
           done
           cmp dist/index.html /tmp/ks-preview.html
-          post=$(curl -sS -o /tmp/ks-api-response -w '%{http_code}' -X POST "$base/api/appointments" -H 'Content-Type: application/json' -d '{}')
-          admin=$(curl -sS -o /tmp/ks-admin-response -w '%{http_code}' "$base/api/admin/appointments")
-          panel=$(curl -sSL -o /tmp/ks-admin.html -w '%{http_code}' "$base/admin/")
-          printf 'POST booking: %s\nGET admin API: %s\nGET admin page: %s\n' "$post" "$admin" "$panel"
-          test "$post" = 404 || test "$post" = 405
-          test "$admin" = 404
-          jq -e '.error == "disabled"' /tmp/ks-admin-response
-          jq -e '.error == "disabled"' /tmp/ks-api-response
-          test "$panel" = 200
-          cmp dist/admin/index.html /tmp/ks-admin.html
+          for path in api/admin/appointments admin/; do
+            test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/$path")" = 404
+          done
+          code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$base/api/appointments" -d '{}')
+          test "$code" = 404 || test "$code" = 405
