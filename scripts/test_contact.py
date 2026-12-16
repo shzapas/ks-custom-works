@@ -31,7 +31,20 @@ with sync_playwright() as pw:
             p = ctx.new_page()
             p.on('pageerror', lambda e: errors.append(str(e)))
             p.goto(base)
+            assets = sorted((root / 'assets').iterdir())
+            assert len(assets) == 29
+            for asset in assets:
+                assert p.evaluate("""async url => {
+                    const image = new Image(); image.src = url;
+                    await image.decode(); return image.naturalWidth > 0;
+                }""", base + 'assets/' + asset.name), asset.name
             assert p.locator('.service').count() == 15
+            for category in ('body', 'paint', 'finish', 'noise', 'all'):
+                btn = p.locator('[data-price-filter=' + category + ']')
+                btn.click()
+                expect(btn).to_have_attribute('aria-pressed', 'true')
+                assert p.locator('.service:visible').count() == (15 if category == 'all' else p.locator('.service[data-price-category=' + category + ']').count())
+            print(engine.name, width, '29 images and price filters OK', flush=True)
             assert p.locator('#garage-photo').evaluate('e=>e.naturalWidth>0')
             for shot in p.locator('.shot-button[data-shot]').all():
                 shot.click()
