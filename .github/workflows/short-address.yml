@@ -19,49 +19,9 @@ jobs:
       - run: |
           python scripts/static_site.py
           node --test scripts/booking.test.mjs
-      - name: Reserve the first available exact Pages name
-        id: reserve
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: |
-          python - <<'PY'
-          import json, os, urllib.request as u, urllib.error
-          root = 'https://api.cloudflare.com/client/v4/accounts/' + os.environ['CLOUDFLARE_ACCOUNT_ID'] + '/pages/projects'
-          headers = {'Authorization':'Bearer '+os.environ['CLOUDFLARE_API_TOKEN'], 'Content-Type':'application/json'}
-          names = ['kscustomworks','kscustom','ks-custom-works']
-          candidates = []
-          for name in names:
-              domain = name+'.pages.dev'
-              try:
-                  req = u.Request('https://cloudflare-dns.com/dns-query?name='+domain+'&type=A', headers={'Accept':'application/dns-json'})
-                  with u.urlopen(req,timeout=10) as res:
-                      dns = json.load(res)
-                  print(domain, 'DNS status',dns['Status'], 'records', len(dns.get('Answer',[])))
-                  if dns.get('Answer'): continue
-              except Exception:
-                  print(domain,'DNS inconclusive')
-              candidates.append(name)
-          for name in candidates:
-              body = json.dumps({'name':name, 'production_branch':'ks-release'}).encode()
-              try:
-                  with u.urlopen(u.Request(root,data=body,headers=headers),timeout=30) as res:
-                      project = json.load(res)['result']
-              except urllib.error.HTTPError as error:
-                  codes = [e['code'] for e in json.load(error)['errors']]
-                  print(name,'Pages HTTP',error.code,'codes',codes)
-                  if error.code == 409 or 8000002 in codes: continue
-                  raise SystemExit(1)
-              print('New Pages domain',project['subdomain'])
-              if project['subdomain'] != name+'.pages.dev': continue
-              assert project['name']==name and project['production_branch']=='ks-release'
-              with open(os.environ['GITHUB_OUTPUT'],'a') as f: print('name='+name,file=f)
-              break
-          else: raise SystemExit('No exact address available')
-          PY
       - name: Adapt only the server origin and secret destination
         env:
-          SITE: ${{ steps.reserve.outputs.name }}
+          SITE: kscustomworks
         run: |
           sed -i "s/final-release.ks-custom-works-cinema.pages.dev/$SITE.pages.dev/g" functions/api/booking.js scripts/booking.test.mjs
           sed -i "s@/pages/projects/ks-custom-works-cinema@/pages/projects/$SITE@g;s/'preview'/'production'/g" scripts/configure_booking.py
@@ -80,10 +40,39 @@ jobs:
             CHAT_ID=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/152813058070/logs" | sed -nE 's/.*Verified group Chat ID: (-[0-9]+).*/\1/p')
             export CHAT_ID
           fi
-          python scripts/configure_booking.py
+          python - <<'PY'
+          import json, os, sys, urllib.request, urllib.error
+          from pathlib import Path
+          code = Path('scripts/configure_booking.py').read_text()
+          verify, install = code.split("print('Verified bot and group')")
+          exec(verify)
+          request = urllib.request.Request(base + '/sendMessage',
+              data=json.dumps({'chat_id':int(chat),'text':'ТЕСТ — проверка подключения kscustomworks.pages.dev, без клиента.',
+                               'disable_notification':True}).encode(),
+              headers={'Content-Type':'application/json'})
+          try:
+              with urllib.request.urlopen(request,timeout=20) as res:
+                  sent = json.load(res)['result']
+              assert str(sent['chat']['id']) == chat
+              print('Direct Telegram delivery verified')
+          except urllib.error.HTTPError as error:
+              data = json.load(error)
+              target = data.get('parameters',{}).get('migrate_to_chat_id')
+              if not target:
+                  reason = data.get('description','').lower()
+                  for known in ['chat not found','not enough rights','kicked','deactivated','not a member','chat_write_forbidden','group chat was upgraded']:
+                      if known in reason: sys.exit('Telegram rejected: '+known)
+                  sys.exit('Telegram rejected HTTP '+str(error.code))
+              print('Telegram reported a group migration, checking successor')
+              os.environ['CHAT_ID'] = str(target)
+              exec(verify)
+          except Exception:
+              sys.exit('Telegram delivery verification failed')
+          exec(install)
+          PY
       - name: Check binding type and publish pinned release
         env:
-          SITE: ${{ steps.reserve.outputs.name }}
+          SITE: kscustomworks
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
@@ -92,7 +81,7 @@ jobs:
           npx --yes wrangler@4.173.1 pages deploy dist --project-name="$SITE" --branch=ks-release --commit-dirty=true
       - name: Verify both pages and new API
         env:
-          SITE: ${{ steps.reserve.outputs.name }}
+          SITE: kscustomworks
         run: |
           set -euo pipefail
           for host in "$SITE.pages.dev" final-release.ks-custom-works-cinema.pages.dev; do
