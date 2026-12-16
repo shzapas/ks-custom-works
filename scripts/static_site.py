@@ -8,6 +8,11 @@ out = root / 'dist'
 assets = out / 'assets'
 assets.mkdir(parents=True, exist_ok=False)
 html = (root / 'index.html').read_text()
+for number in (2, 3):
+    encoded = (root / f'assets/preview-{number}.webp.b64').read_text().strip()
+    if len(base64.b64decode(encoded, validate=True)) > 25 * 1024:
+        raise ValueError('Oversized Porsche preview')
+    html = html.replace(f'assets/preview-{number}.webp', 'data:image/webp;base64,' + encoded)
 for src in (root / 'assets').glob('frame-*.b64'):
     (assets / src.stem).write_bytes(base64.b64decode(src.read_bytes()))
 for src in (root / 'cinema').glob('cinema-*'):
@@ -24,5 +29,5 @@ assert len(list(assets.glob('frame-*'))) == 29
 (out / '_headers').write_text("""/*
   Referrer-Policy: no-referrer
   X-Content-Type-Options: nosniff
-  Content-Security-Policy: default-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; media-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'
+  Content-Security-Policy: default-src 'self'; connect-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'none'
 """)

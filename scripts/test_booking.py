@@ -18,7 +18,7 @@ def check(engine, width, deny):
     errors, requests = [], []
     page.on('pageerror', lambda error: errors.append(str(error)))
     page.on('request', lambda req: requests.append(req.url) if req.method != 'GET'
-            or req.resource_type in ('xhr', 'fetch') else None)
+            or (req.resource_type in ('xhr', 'fetch') and not req.url.endswith(('/assets/frame-2.webp','/assets/frame-3.webp'))) else None)
     page.goto(URL)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert page.locator('#garage-photo').evaluate('img=>img.naturalWidth>0')

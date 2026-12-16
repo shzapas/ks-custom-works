@@ -4,7 +4,8 @@ export const config = {
   path: '/api/booking',
   rateLimit: {windowLimit: 1, windowSize: 60, aggregateBy: ['ip', 'domain']}
 };
-const origin = 'https://kscustomworks.netlify.app';
+const staging = 'https://kscustomworks-stability.netlify.app';
+const origin = process.env.URL === staging ? staging : 'https://kscustomworks.netlify.app';
 const reply = (status, data = {delivered:false}) =>
   Response.json(data, {status, headers:{'Cache-Control':'no-store'}});
 
