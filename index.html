@@ -119,6 +119,9 @@ h2{font-size:clamp(2.5rem,5.0vw,5.2rem)}
 .form-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .form input:not([type=checkbox]),.form select,.form textarea,.order select{width:100%;min-height:46px;border:1px solid #51594d;border-radius:6px;background:#10130f;color:var(--text);padding:9px 11px;font-size:16px}
 .form textarea{resize:vertical}
+#vk-fields{margin-top:16px;scroll-margin-top:90px}
+#handoff{margin-top:16px;scroll-margin:90px}
+#booking-form{scroll-margin-top:90px}
 .form label.consent{display:flex;gap:7px;align-items:start;line-height:1.5}
 .consent input{accent-color:var(--lime);width:19px;height:19px;flex:none;margin-top:1px}
 .form-status{font-size:14px;line-height:1.45;color:var(--lime)}
@@ -151,7 +154,8 @@ button:disabled,select:disabled{opacity:.62;cursor:wait}
  .works-grid,.booking-grid{grid-template-columns:minmax(0,1fr)}
  .order{grid-template-columns:1fr}.order select{grid-column:auto;grid-row:auto}
 }
-@media(max-width:365px){.form-pair{grid-template-columns:1fr;gap:0}.hero-actions{gap:1px 9px}.hero-actions .button{padding-inline:8px;gap:5px}.hero-actions .hero-link{font-size:12px}.spot-info{grid-template-columns:1fr auto;gap:3px}.spot-info a{grid-row:2}.spot-info button{grid-column:2;grid-row:1/3}}
+@media(max-width:600px){.form-pair{grid-template-columns:1fr;gap:0}#booking-form{scroll-margin-bottom:120px;padding-bottom:90px}}
+@media(max-width:365px){.hero-actions{gap:1px 9px}.hero-actions .button{padding-inline:8px;gap:5px}.hero-actions .hero-link{font-size:12px}.spot-info{grid-template-columns:1fr auto;gap:3px}.spot-info a{grid-row:2}.spot-info button{grid-column:2;grid-row:1/3}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition:none!important}}
 .case-tabs{flex-wrap:wrap;margin-top:12px}
 .case-tabs .angle{border-color:var(--line)}
@@ -439,21 +443,21 @@ html:has(.garage-page){scroll-padding-top:0}
       </div>
     </div>
     <div class="services" id="price-carousel" tabindex="0" role="region" aria-label="Карусель услуг и цен">
-      <article id="service-body" class="service" data-price-category="body"><div class="service-icon" aria-hidden="true">⌁</div><h3>Ремонт вмятин</h3><p>Восстанавливаем форму кузовных деталей после вмятин.</p><div class="service-foot"><span>от 2 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Ремонт вмятин — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-paint" class="service" data-price-category="paint"><div class="service-icon" aria-hidden="true">◈</div><h3>Покраска элемента</h3><p>Подбираем оттенок и окрашиваем отдельную деталь кузова.</p><div class="service-foot"><span>от 15 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Покраска элемента — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-optics" class="service" data-price-category="finish"><div class="service-icon" aria-hidden="true">✦</div><h3>Полировка и восстановление оптики</h3><p>Убираем помутнение и мелкие следы износа на фарах.</p><div class="service-foot"><span>от 1 500 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Полировка и восстановление оптики — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-scratches" class="service" data-price-category="finish"><div class="service-icon" aria-hidden="true">⌁</div><h3>Удаление царапин</h3><p>Подбираем способ восстановления по глубине царапин.</p><div class="service-foot"><span>от 2 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Удаление царапин — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-geometry" class="service" data-price-category="body"><div class="service-icon" aria-hidden="true">⌗</div><h3>Восстановление геометрии кузова</h3><p>Исправляем деформации и перекосы кузова после ДТП.</p><div class="service-foot"><span>от 20 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Восстановление геометрии кузова — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-weld" class="service" data-price-category="body"><div class="service-icon" aria-hidden="true">⌗</div><h3>Сварочные работы</h3><p>Выполняем сварку кузова и меняем проржавевшие пороги.</p><div class="service-foot"><span>от 5 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Сварочные работы — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-bumper" class="service" data-price-category="paint"><div class="service-icon" aria-hidden="true">◈</div><h3>Покраска бамперов</h3><p>Окрашиваем новые и восстановленные бамперы.</p><div class="service-foot"><span>от 15 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Покраска бамперов — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-full-paint" class="service" data-price-category="paint"><div class="service-icon" aria-hidden="true">◈</div><h3>Покраска автомобиля в круг</h3><p>Готовим кузов и окрашиваем все наружные элементы.</p><div class="service-foot"><span>от 200 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Покраска автомобиля в круг — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-polish" class="service" data-price-category="finish"><div class="service-icon" aria-hidden="true">✦</div><h3>Полировка элемента</h3><p>Возвращаем блеск и убираем мелкие потёртости на детали.</p><div class="service-foot"><span>от 1 500 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Полировка элемента — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-noise-doors" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Шумоизоляция дверей</h3><p>Снижаем шум с улицы и вибрацию дверных панелей.</p><div class="service-foot"><span>от 7 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Шумоизоляция дверей — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-noise-roof" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Шумоизоляция крыши</h3><p>Уменьшаем шум дождя и вибрацию крыши.</p><div class="service-foot"><span>от 3 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Шумоизоляция крыши — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-noise-full" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Комплексная шумоизоляция</h3><p>Обрабатываем салон целиком для акустического комфорта.</p><div class="service-foot"><span>от 25 000 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Комплексная шумоизоляция — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-noise-single" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Шумоизоляция одной арки или двери</h3><p>Обрабатываем одну колесную арку или дверь.</p><div class="service-foot"><span>от 2 500 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Шумоизоляция одной арки или двери — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-noise-trunk" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Шумоизоляция багажника</h3><p>Снижаем шум и вибрации в задней части салона.</p><div class="service-foot"><span>от 6 500 ₽</span><a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener" aria-label="Шумоизоляция багажника — уточнить стоимость в VK">↗</a></div></article>
-      <article id="service-tuning" class="service" data-price-category="body"><div class="service-icon" aria-hidden="true">⇥</div><h3>Тюнинг</h3><p>Обсуждаем идею и подбираем решения под конкретный автомобиль.</p><div class="service-foot"><span>По оценке</span><a href="#booking" data-book="tuning" aria-label="Записаться на тюнинг">↗</a></div></article>
+      <article id="service-body" class="service" data-price-category="body"><div class="service-icon" aria-hidden="true">⌁</div><h3>Ремонт вмятин</h3><p>Восстанавливаем форму кузовных деталей после вмятин.</p><div class="service-foot"><span>от 2 000 ₽</span><a href="#booking-form" aria-label="Ремонт вмятин — подготовить заявку">↗</a></div></article>
+      <article id="service-paint" class="service" data-price-category="paint"><div class="service-icon" aria-hidden="true">◈</div><h3>Покраска элемента</h3><p>Подбираем оттенок и окрашиваем отдельную деталь кузова.</p><div class="service-foot"><span>от 15 000 ₽</span><a href="#booking-form" aria-label="Покраска элемента — подготовить заявку">↗</a></div></article>
+      <article id="service-optics" class="service" data-price-category="finish"><div class="service-icon" aria-hidden="true">✦</div><h3>Полировка и восстановление оптики</h3><p>Убираем помутнение и мелкие следы износа на фарах.</p><div class="service-foot"><span>от 1 500 ₽</span><a href="#booking-form" aria-label="Полировка и восстановление оптики — подготовить заявку">↗</a></div></article>
+      <article id="service-scratches" class="service" data-price-category="finish"><div class="service-icon" aria-hidden="true">⌁</div><h3>Удаление царапин</h3><p>Подбираем способ восстановления по глубине царапин.</p><div class="service-foot"><span>от 2 000 ₽</span><a href="#booking-form" aria-label="Удаление царапин — подготовить заявку">↗</a></div></article>
+      <article id="service-geometry" class="service" data-price-category="body"><div class="service-icon" aria-hidden="true">⌗</div><h3>Восстановление геометрии кузова</h3><p>Исправляем деформации и перекосы кузова после ДТП.</p><div class="service-foot"><span>от 20 000 ₽</span><a href="#booking-form" aria-label="Восстановление геометрии кузова — подготовить заявку">↗</a></div></article>
+      <article id="service-weld" class="service" data-price-category="body"><div class="service-icon" aria-hidden="true">⌗</div><h3>Сварочные работы</h3><p>Выполняем сварку кузова и меняем проржавевшие пороги.</p><div class="service-foot"><span>от 5 000 ₽</span><a href="#booking-form" aria-label="Сварочные работы — подготовить заявку">↗</a></div></article>
+      <article id="service-bumper" class="service" data-price-category="paint"><div class="service-icon" aria-hidden="true">◈</div><h3>Покраска бамперов</h3><p>Окрашиваем новые и восстановленные бамперы.</p><div class="service-foot"><span>от 15 000 ₽</span><a href="#booking-form" aria-label="Покраска бамперов — подготовить заявку">↗</a></div></article>
+      <article id="service-full-paint" class="service" data-price-category="paint"><div class="service-icon" aria-hidden="true">◈</div><h3>Покраска автомобиля в круг</h3><p>Готовим кузов и окрашиваем все наружные элементы.</p><div class="service-foot"><span>от 200 000 ₽</span><a href="#booking-form" aria-label="Покраска автомобиля в круг — подготовить заявку">↗</a></div></article>
+      <article id="service-polish" class="service" data-price-category="finish"><div class="service-icon" aria-hidden="true">✦</div><h3>Полировка элемента</h3><p>Возвращаем блеск и убираем мелкие потёртости на детали.</p><div class="service-foot"><span>от 1 500 ₽</span><a href="#booking-form" aria-label="Полировка элемента — подготовить заявку">↗</a></div></article>
+      <article id="service-noise-doors" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Шумоизоляция дверей</h3><p>Снижаем шум с улицы и вибрацию дверных панелей.</p><div class="service-foot"><span>от 7 000 ₽</span><a href="#booking-form" aria-label="Шумоизоляция дверей — подготовить заявку">↗</a></div></article>
+      <article id="service-noise-roof" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Шумоизоляция крыши</h3><p>Уменьшаем шум дождя и вибрацию крыши.</p><div class="service-foot"><span>от 3 000 ₽</span><a href="#booking-form" aria-label="Шумоизоляция крыши — подготовить заявку">↗</a></div></article>
+      <article id="service-noise-full" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Комплексная шумоизоляция</h3><p>Обрабатываем салон целиком для акустического комфорта.</p><div class="service-foot"><span>от 25 000 ₽</span><a href="#booking-form" aria-label="Комплексная шумоизоляция — подготовить заявку">↗</a></div></article>
+      <article id="service-noise-single" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Шумоизоляция одной арки или двери</h3><p>Обрабатываем одну колесную арку или дверь.</p><div class="service-foot"><span>от 2 500 ₽</span><a href="#booking-form" aria-label="Шумоизоляция одной арки или двери — подготовить заявку">↗</a></div></article>
+      <article id="service-noise-trunk" class="service" data-price-category="noise"><div class="service-icon" aria-hidden="true">≈</div><h3>Шумоизоляция багажника</h3><p>Снижаем шум и вибрации в задней части салона.</p><div class="service-foot"><span>от 6 500 ₽</span><a href="#booking-form" aria-label="Шумоизоляция багажника — подготовить заявку">↗</a></div></article>
+      <article id="service-tuning" class="service" data-price-category="body"><div class="service-icon" aria-hidden="true">⇥</div><h3>Тюнинг</h3><p>Обсуждаем идею и подбираем решения под конкретный автомобиль.</p><div class="service-foot"><span>По оценке</span><a href="#booking-form" aria-label="Записаться на тюнинг">↗</a></div></article>
     </div>
     <p class="price-note">Цены «от» указаны по карточкам мастерской. Итоговая стоимость зависит от автомобиля и объёма работ. <a href="https://vk.ru/ks_custom_works" target="_blank" rel="noopener">Услуги мастерской в VK</a></p>
   </div>
@@ -508,7 +512,7 @@ html:has(.garage-page){scroll-padding-top:0}
 </section>
 <section class="section booking-section rule" id="booking">
   <div class="shell booking-grid">
-    <div><div class="eyebrow"><span></span> Запись в мастерскую</div><h2>Запишитесь<br>на осмотр</h2><p>Расскажите, что случилось с автомобилем. Уточним детали и согласуем удобное время.</p>
+    <div><div class="eyebrow"><span></span> Запись в мастерскую</div><h2>Запишитесь<br>на осмотр</h2><p>Выберите услугу и удобное время. Точную дату согласуем по телефону или в VK.</p>
     <a class="hero-link" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener">Написать в VK <span aria-hidden="true">↗</span></a></div>
     <div class="photo-inquiry" id="photo-inquiry" tabindex="-1" aria-labelledby="photo-inquiry-title" hidden>
       <h3 id="photo-inquiry-title">Оценка повреждения по фото</h3>
@@ -521,14 +525,31 @@ html:has(.garage-page){scroll-padding-top:0}
       </div>
       <span class="inquiry-status" id="inquiry-status" role="status"></span>
     </div>
-    <form class="form" id="booking-form">
-      <div class="mode-note" id="mode-note"></div>
-      <div class="form-pair"><label>Имя<input name="name" autocomplete="name" maxlength="70" minlength="2" placeholder="Как к вам обращаться" required></label><label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+7 (___) ___-__-__" required></label></div>
-      <div class="form-pair"><label>Автомобиль<input name="vehicle" placeholder="Марка и модель" maxlength="90" minlength="2" required></label><label>Услуга<select name="service" required><option value="">Выберите услугу</option><option value="body">Кузовной ремонт</option><option value="paint">Покраска</option><option value="polish">Полировка</option><option value="weld">Сварочные работы</option><option value="tuning">Тюнинг</option><option value="other">Нужна консультация</option></select></label></div>
-      <label>Что нужно сделать <span>(по желанию)</span><textarea name="notes" rows="3" maxlength="700" placeholder="Например, вмятина на правой двери"></textarea></label>
-      <label class="consent"><input name="consent" type="checkbox" required> <span>Согласен на обработку указанных данных для связи по заявке.</span></label>
-      <button class="button button-primary" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
+    <form class="form" id="booking-form" method="post">
+      <div class="mode-note">Telegram отправит мастеру услугу, тип автомобиля и время без контактов. Для связи назовите номер заявки по телефону или в VK. ВКонтакте вы отправляете сообщение сами.</div>
+      <div class="form-pair"><label>Автомобиль<select name="vehicle" required><option value="">Выберите тип</option><option>Легковой</option><option>Внедорожник</option><option>Минивэн</option><option>Другой</option></select></label><label>Услуга<select name="service" required><option value="">Выберите услугу</option><option value="body">Кузовной ремонт</option><option value="paint">Покраска</option><option value="polish">Полировка</option><option value="weld">Сварочные работы</option><option value="tuning">Тюнинг</option><option value="other">Нужна консультация</option></select></label></div>
+      <label>Удобное время осмотра<select name="slot" required><option>В любое время</option><option>Утром</option><option>Днём</option><option>Вечером</option></select></label>
+      <div class="inquiry-actions">
+        <button class="button button-primary" type="submit">Мастеру в Telegram ↗</button>
+        <button class="button button-outline" id="choose-vk" type="button" aria-expanded="false" aria-controls="vk-fields">Через ВКонтакте</button>
+      </div>
+      <div id="vk-fields" hidden>
+        <p class="mode-note">По желанию добавьте контакты и описание. Текст создаётся на устройстве. Скопируйте его, вставьте в чат VK и отправьте. Там же можно приложить фото.</p>
+        <div class="form-pair">
+          <label>Имя<input id="vk-name" maxlength="70" autocomplete="given-name"></label>
+          <label>Телефон<input id="vk-phone" type="tel" autocomplete="tel" maxlength="24" placeholder="+7 (___) ___-__-__"></label>
+        </div>
+        <label>Что нужно сделать<textarea id="vk-notes" maxlength="700" rows="2"></textarea></label>
+      </div>
       <p class="form-status" role="status" id="booking-status"></p>
+      <div id="handoff" hidden>
+        <label>Текст для VK<textarea readonly rows="6" id="vk-draft"></textarea></label>
+        <div class="inquiry-actions">
+          <button type="button" class="button button-outline" id="copy-booking">Скопировать текст</button>
+          <a class="button button-primary" id="vk-chat" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener noreferrer">Открыть чат VK ↗</a>
+        </div>
+        <p id="copy-status" role="status"></p>
+      </div>
     </form>
   </div>
 </section>
@@ -537,7 +558,7 @@ html:has(.garage-page){scroll-padding-top:0}
   <div class="shell footer-inner">
     <a class="brand" href="#garage" aria-label="KS Custom Works, на главную"><b>KS<span>.</span></b><small>CUSTOM<br>WORKS</small></a>
     <div class="address">Братск, ГСК «Берёзка», гараж 156<br><a href="tel:+79836903746">+7 (983) 690-37-46</a></div>
-    <div class="footer-links"><a href="https://vk.ru/ks_custom_works" target="_blank" rel="noopener">Сообщество VK ↗</a><a href="https://ks-custom-works-garage.candidcity129.chatgpt.site/admin.html">Панель мастерской</a></div>
+    <div class="footer-links"><a href="https://vk.ru/ks_custom_works" target="_blank" rel="noopener">Сообщество VK ↗</a></div>
   </div>
 </footer>
 <nav class="mobile-contact" aria-label="Связаться с мастерской">
@@ -547,145 +568,123 @@ html:has(.garage-page){scroll-padding-top:0}
 <script>
 (async () => {
 'use strict';
-const backend = { url: 'https://nwyfmchdbnniedfzgwgb.supabase.co', key: 'sb_publishable_pgs6aSVGj1msWyFi2hk0zA_9fDIj_fs', preview: true };
-
-
-const services = {
-  body: 'Кузовной ремонт',
-  paint: 'Покраска',
-  polish: 'Полировка',
-  weld: 'Сварочные работы',
-  tuning: 'Тюнинг',
-  other: 'Консультация'
-};
-const statuses = { new: 'Новая', contacted: 'Связались', scheduled: 'Записан', closed: 'Закрыта' };
-
-const online = Boolean(backend.url && backend.key);
-const preview = backend.preview;
-const sessionKey = 'ks-workshop-session';
-
-async function request(path, { method = 'GET', body, token, prefer } = {}) {
-  const headers = { apikey: backend.key, 'Content-Type': 'application/json' };
-  if (token) headers.Authorization = 'Bearer ' + token;
-  if (prefer) headers.Prefer = prefer;
-  const response = await fetch(backend.url + path, {
-    method,
-    headers,
-    body: body === undefined ? undefined : JSON.stringify(body),
-    signal: AbortSignal.timeout(14000)
-  });
-  if (!response.ok) {
-    const error = new Error('Сервис вернул ошибку');
-    error.status = response.status;
-    throw error;
-  }
-  return response.status === 204 || response.headers.get('Content-Length') === '0' ? null : response.json();
-}
-
-function readSession() {
-  try {
-    return JSON.parse(sessionStorage.getItem(sessionKey));
-  } catch {
-    return null;
-  }
-}
-
-function saveSession(session) {
-  if (session) sessionStorage.setItem(sessionKey, JSON.stringify(session));
-  else sessionStorage.removeItem(sessionKey);
-}
-
-async function signedInSession(session) {
-  let active = session;
-  if (active.expires_at <= Date.now() / 1000 + 30) {
-    active = await request('/auth/v1/token?grant_type=refresh_token', {
-      method: 'POST', body: { refresh_token: active.refresh_token }
-    });
-  }
-  const user = await request('/auth/v1/user', { token: active.access_token });
-  if (user.app_metadata?.ks_role !== 'workshop_admin') throw new Error('Доступ разрешён администратору мастерской.');
-  saveSession(active);
-  return active;
-}
-
-
 const compare = document.querySelector('#compare');
 compare.addEventListener('input', () => {
   document.querySelector('#comparison').style.setProperty('--position', compare.value + '%');
 });
 
 const form = document.querySelector('#booking-form');
-const submit = form.querySelector('button[type=submit]');
 const message = document.querySelector('#booking-status');
-const modeNote = document.querySelector('#mode-note');
-const phone = form.elements.phone;
-for (const link of document.querySelectorAll('[data-book]')) {
-  link.addEventListener('click', () => { form.elements.service.value = link.dataset.book; });
-}
-phone.addEventListener('input', () => phone.setCustomValidity(''));
+const handoff = document.querySelector('#handoff');
+const vkDraft = document.querySelector('#vk-draft');
+const {vehicle, service, slot} = form.elements;
+const submit = form.querySelector('[type=submit]');
+const copyStatus = document.querySelector('#copy-status');
+const chooseVK = document.querySelector('#choose-vk');
+const vkFields = document.querySelector('#vk-fields');
+const vkName = document.querySelector('#vk-name');
+const vkPhone = document.querySelector('#vk-phone');
+const vkNotes = document.querySelector('#vk-notes');
+let pending = false;
 
-if (preview) {
-  modeNote.textContent = 'Предпросмотр. Используйте кнопку ниже, чтобы подставить тестовые данные. Для реальной записи напишите в VK или позвоните.';
-  const example = document.createElement('button');
-  example.type = 'button';
-  example.className = 'button button-outline';
-  example.textContent = 'Заполнить тестовую заявку';
-  modeNote.after(example);
-  example.style.marginBottom = '15px';
-  example.addEventListener('click', () => {
-    form.elements.name.value = 'Тест KS';
-    phone.value = '+70000000000';
-    phone.setCustomValidity('');
-    form.elements.vehicle.value = 'Учебный автомобиль';
-    form.elements.service.value = 'body';
-    form.elements.notes.value = 'Проверка формы';
-    form.elements.consent.checked = true;
+function updateVK() {
+  copyStatus.textContent = '';
+  handoff.hidden = !service.value || !vehicle.value;
+  const name = vkName.value.trim();
+  const phone = vkPhone.value.trim();
+  const notes = vkNotes.value.trim();
+  vkDraft.value = handoff.hidden ? '' : [
+    'Здравствуйте! Хочу записаться на осмотр.',
+    'Услуга: ' + service.selectedOptions[0].textContent,
+    'Автомобиль: ' + vehicle.value,
+    'Удобное время: ' + slot.value,
+    notes && 'Описание: ' + notes,
+    name && 'Имя: ' + name,
+    phone && 'Телефон: ' + phone
+  ].filter(Boolean).join('\n');
+  message.textContent = handoff.hidden ? 'Выберите автомобиль и услугу выше.' : '';
+}
+
+chooseVK.addEventListener('click', () => {
+  vkFields.hidden = false;
+  chooseVK.setAttribute('aria-expanded', 'true');
+  updateVK();
+  if (form.reportValidity()) vkFields.scrollIntoView({block:'start'});
+});
+
+// Enter in a local contact field must never submit the Telegram form.
+vkFields.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && event.target.tagName === 'INPUT') event.preventDefault();
+});
+
+function clearDraft() {
+  vkFields.hidden = true;
+  chooseVK.setAttribute('aria-expanded', 'false');
+  handoff.hidden = true;
+  vkDraft.value = '';
+  message.textContent = '';
+  copyStatus.textContent = '';
+  submit.disabled = pending;
+}
+form.addEventListener('input', event => {
+  if (vkFields.hidden) return clearDraft();
+  if (!pending && !vkFields.contains(event.target)) submit.disabled = false;
+  updateVK();
+});
+for (const card of document.querySelectorAll('.service')) {
+  const title = card.querySelector('h3').textContent;
+  service.add(new Option(title, card.id));
+  card.querySelector('.service-foot a').addEventListener('click', () => {
+    if (pending) return;
+    service.value = card.id;
+    service.dispatchEvent(new Event('input', {bubbles:true}));
   });
 }
-if (!online) submit.disabled = true;
-
 form.addEventListener('submit', async event => {
   event.preventDefault();
-  const values = new FormData(form);
-  const number = phone.value.trim().replace(/[\s()-]/g, '');
-  if (!/^\+?[0-9]{10,15}$/.test(number)) {
-    phone.setCustomValidity('Введите номер из 10–15 цифр.');
-    phone.reportValidity();
-    return;
-  }
-  if (!online || submit.disabled) return;
-  if (preview && number !== '+70000000000') {
-    message.classList.add('error');
-    message.textContent = 'В предпросмотре принимается только тестовый номер.';
-    return;
-  }
-  const appointment = preview ? {
-    name: 'Тест KS', phone: '+70000000000', vehicle: 'Учебный автомобиль',
-    service: values.get('service'), notes: 'Проверка формы', consent: true
-  } : {
-    name: values.get('name').trim(), phone: number, vehicle: values.get('vehicle').trim(),
-    service: values.get('service'), notes: values.get('notes').trim(), consent: true
-  };
-  if (appointment.name.length < 2 || appointment.vehicle.length < 2) {
-    message.classList.add('error');
-    message.textContent = 'Проверьте имя и модель автомобиля.';
-    return;
-  }
-  submit.disabled = true;
-  message.classList.remove('error');
-  message.textContent = 'Сохраняем заявку…';
+  if (!vkFields.hidden && vkFields.contains(document.activeElement) && event.submitter !== submit) return;
+  if (pending || submit.disabled || !form.reportValidity()) return;
+  clearDraft();
+  const fields = [vehicle, service, slot, submit];
+  const body = JSON.stringify({vehicle:vehicle.value, service:service.value, slot:slot.value});
+  pending = true;
+  fields.forEach(field => field.disabled = true);
+  message.textContent = 'Отправляем заявку…';
+  let sent = false;
   try {
-    await request('/rest/v1/appointments', { method: 'POST', body: appointment, prefer: 'return=minimal' });
-    form.reset();
-    message.textContent = preview ? 'Тестовая заявка сохранена.' : 'Заявка получена. Мастерская свяжется с вами по указанному номеру.';
+    const response = await fetch('https://kscustomworks-stability.netlify.app/api/booking', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body,
+      signal:AbortSignal.timeout(18000), redirect:'error', credentials:'omit'
+    });
+    const data = await response.json();
+    if (!response.ok || data.delivered !== true || !/^[A-F0-9]{10}$/.test(data.id)) throw Error();
+    sent = true;
+    message.textContent = 'Заявка успешно отправлена';
+    if (!vkFields.hidden) return;
+    vkDraft.value = 'Здравствуйте! Моя заявка №' + data.id + '. Хочу согласовать время осмотра.';
+    handoff.hidden = false;
+    handoff.scrollIntoView({block:'center'});
   } catch {
-    message.classList.add('error');
-    message.textContent = 'Не удалось сохранить заявку. Повторите попытку или напишите в VK.';
+    message.textContent = 'Доставка не подтверждена. Нажмите «Через ВКонтакте» или позвоните нам.';
   } finally {
-    submit.disabled = false;
+    pending = false;
+    fields.forEach(field => field.disabled = false);
+    submit.disabled = sent;
   }
 });
 
+document.querySelector('#copy-booking').addEventListener('click', async () => {
+  const text = vkDraft.value;
+  try {
+    await navigator.clipboard.writeText(text);
+    if (text === vkDraft.value) copyStatus.textContent = 'Текст скопирован. Вставьте его в чат VK и отправьте.';
+  } catch {
+    if (text !== vkDraft.value) return;
+    vkDraft.focus();
+    vkDraft.select();
+    copyStatus.textContent = 'Скопируйте выделенный текст вручную, вставьте в чат VK и отправьте.';
+  }
+});
 const caseButtons = [...document.querySelectorAll('[data-case]')];
 const casePanels = [...document.querySelectorAll('[data-case-panel]')];
 for (const button of caseButtons) {
@@ -700,10 +699,12 @@ const inquiry = document.querySelector('#photo-inquiry');
 const draft = document.querySelector('#inquiry-draft');
 const inquiryStatus = document.querySelector('#inquiry-status');
 let preparedDraft = '';
-let preparedNote = '';
+
 let preparedService = '';
 for (const trigger of document.querySelectorAll('[data-inquiry]')) {
   trigger.addEventListener('click', () => {
+    if (pending) return;
+    clearDraft();
     inquiry.hidden = false;
     const note = trigger.dataset.description;
     const service = trigger.dataset.service;
@@ -717,10 +718,6 @@ for (const trigger of document.querySelectorAll('[data-inquiry]')) {
     if (!fields.service.value || fields.service.value === preparedService) {
       fields.service.value = service;
       preparedService = service;
-    }
-    if (!fields.notes.value.trim() || fields.notes.value === preparedNote) {
-      fields.notes.value = note;
-      preparedNote = note;
     }
     requestAnimationFrame(() => inquiry.focus({preventScroll:true}));
   });
