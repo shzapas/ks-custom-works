@@ -530,11 +530,9 @@ html:has(.garage-page){scroll-padding-top:0}
       <div class="inquiry-actions">
         <button class="button button-primary" type="button" id="copy-contact">Скопировать текст</button>
         <a class="button button-outline" id="contact-vk" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener noreferrer">Открыть VK ↗</a>
-        <button class="button button-outline" type="button" id="contact-tg">Отправить номер заявки в Telegram</button>
       </div>
       <p class="form-status" role="status" id="booking-status"></p>
-      <p class="form-status" role="status" id="number-status"></p>
-      <p class="mode-note">В Telegram мастеру придёт только номер заявки. Для ответа напишите в VK или позвоните и назовите номер. Фотографии можно приложить в VK.</p>
+      <p class="mode-note">Фотографии можно приложить в VK.</p>
     </div>
   </div>
 </section>
@@ -562,38 +560,10 @@ const form = document.querySelector('#booking-form');
 const fields = Object.fromEntries([...form.querySelectorAll('[name]')].map(field => [field.name, field]));
 const contactText = document.querySelector('#contact-text');
 const message = document.querySelector('#booking-status');
-let receipt = '';
-const numberButton = document.querySelector('#contact-tg');
-const numberStatus = document.querySelector('#number-status');
-numberButton.addEventListener('click', async () => {
-  if (numberButton.disabled || receipt) return;
-  numberButton.disabled = true;
-  numberStatus.textContent = 'Ждём подтверждения Telegram…';
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
-  try {
-    const response = await fetch('https://kscustomworks-stability.netlify.app/api/booking', {
-      method:'POST', headers:{'Content-Type':'application/json'}, body:'{}',
-      credentials:'omit', referrerPolicy:'no-referrer', redirect:'error', signal:controller.signal
-    });
-    const data = await response.json();
-    if (!response.ok || data.delivered !== true || typeof data.id !== 'string' ||
-        !/^[A-F0-9]{10}$/.test(data.id)) throw Error();
-    receipt = 'Заявка №' + data.id;
-    compose();
-    numberStatus.textContent = receipt + '. Номер доставлен мастеру. Скопируйте обновлённый текст для VK или назовите номер по телефону.';
-  } catch {
-    numberStatus.textContent = 'Доставка номера не подтверждена. Напишите в VK или позвоните в мастерскую.';
-    numberButton.disabled = false;
-  } finally {
-    clearTimeout(timeout);
-  }
-});
 function compose() {
   const {name, phone, vehicle, service, notes} = fields;
   contactText.value = [
     'Здравствуйте! Хочу проконсультироваться по ремонту автомобиля.',
-    receipt,
     service.value && 'Услуга: ' + service.selectedOptions[0].textContent,
     vehicle.value.trim() && 'Автомобиль: ' + vehicle.value.trim(),
     notes.value.trim() && 'Описание: ' + notes.value.trim(),
