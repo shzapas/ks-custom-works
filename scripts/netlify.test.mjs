@@ -47,18 +47,31 @@ test('verify the exact group and synthetic message',async()=>{
   assert.match(posted.text,/ТЕСТ — без клиента/);
   assert.ok(posted.text.includes(data.id));
 });
-test('Pages requires opt-in and exact origin, method and headers',async()=>{
-  const pages = 'https://shzapas.github.io';
+test('Only the configured HTTPS site may preflight and submit',async()=>{
+  const pages = 'https://example-lite.gitlab.io';
   const options = (source, name='content-type') => booking(new Request(origin+'/api/booking',{
     method:'OPTIONS',headers:{Origin:source,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':name}}));
-  delete process.env.ALLOW_KS_PAGES;
+  delete process.env.KS_SITE_ORIGIN;
   assert.equal((await options(pages)).status,403);
-  process.env.ALLOW_KS_PAGES='true';
+  for (const invalid of ['null','*','https://shzapas.github.io','https://*.gitlab.io',pages+'/x','http://example.web.app']) {
+    process.env.KS_SITE_ORIGIN=invalid;
+    assert.equal((await options(invalid)).status,403);
+  }
+  process.env.KS_SITE_ORIGIN=pages;
+  assert.equal((await options('https://another.gitlab.io')).status,403);
   assert.equal((await options(pages+'.example.org')).status,403);
   assert.equal((await options(pages,'authorization')).status,403);
   const response=await options(pages);
   assert.equal(response.status,204);
   assert.equal(response.headers.get('Access-Control-Allow-Origin'),pages);
   assert.equal((await send({...input,phone:'123'},pages)).status,400);
-  delete process.env.ALLOW_KS_PAGES;
+  globalThis.fetch = async () => Response.json({ok:true,result:receipt});
+  const sent=await send(input,pages);
+  assert.equal(sent.status,200);
+  assert.equal(sent.headers.get('Access-Control-Allow-Origin'),pages);
+  assert.equal(sent.headers.has('Access-Control-Allow-Credentials'),false);
+  process.env.KS_SITE_ORIGIN='https://example.web.app';
+  assert.equal((await options(pages)).status,403);
+  assert.equal((await options(process.env.KS_SITE_ORIGIN)).status,204);
+  delete process.env.KS_SITE_ORIGIN;
 });

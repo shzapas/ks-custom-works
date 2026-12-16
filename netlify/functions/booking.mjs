@@ -5,13 +5,17 @@ export const config = {
   rateLimit: {windowLimit: 2, windowSize: 60, aggregateBy: ['ip', 'domain']}
 };
 const origin = 'https://kscustomworks-stability.netlify.app';
-const pages = 'https://shzapas.github.io';
+// One dedicated static site, configured only after the owner has claimed its hostname.
+function approvedSite(source) {
+  const site = process.env.KS_SITE_ORIGIN;
+  return !!site && source === site &&
+    /^https:\/\/[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.(?:gitlab\.io|web\.app)$/.test(site);
+}
 
 export default async function booking(request) {
   const source = request.headers.get('Origin');
   const url = new URL(request.url);
-  // Only enable a second origin after hosting approval. Origin covers ALL repositories.
-  const allowed = source === origin || (source === pages && process.env.ALLOW_KS_PAGES === 'true');
+  const allowed = source === origin || approvedSite(source);
   const headers = {'Cache-Control':'no-store', Vary:'Origin'};
   const reply = (status, data = {delivered:false}) => Response.json(data, {status, headers});
   if (request.method !== 'POST' && request.method !== 'OPTIONS') return reply(405);
