@@ -1,0 +1,27 @@
+name: Pages VK release checks
+on:
+  push:
+    branches: [feature/pages-vk-only]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: python scripts/build.py
+      - run: pip install playwright==1.55.0
+      - run: python -m playwright install --with-deps chromium webkit
+      - run: python scripts/test.py
+      - run: python scripts/test_contact.py
+      - run: |
+          cd dist
+          find . -type f -print0 | sort -z | xargs -0 sha256sum > ../SHA256SUMS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: pages-vk-verified
+          path: |
+            dist/
+            SHA256SUMS
