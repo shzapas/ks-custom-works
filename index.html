@@ -7,6 +7,20 @@
 <meta name="description" content="Кузовной ремонт, покраска, полировка, сварочные работы и тюнинг в Братске. Запишитесь на осмотр в KS Custom Works.">
 <meta name="theme-color" content="#10120f">
 <link rel="icon" href="assets/frame-1.svg">
+<script>
+// Fetch independently of the HTML parser. A stalled request never blocks window.load.
+function requestGaragePhoto(url, retry = false) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 10000);
+  const result = fetch(url, {
+    signal: controller.signal, priority: 'high', cache: retry ? 'reload' : 'default'
+  }).then(response => response.ok ? response.blob() : null)
+    .catch(() => null).finally(() => clearTimeout(timer));
+  return {url, result, cancel: () => controller.abort()};
+}
+let firstPhoto = requestGaragePhoto(matchMedia('(max-aspect-ratio: 9/10)').matches
+  ? 'assets/frame-2.webp' : 'assets/frame-3.webp');
+</script>
 <style>
 :root{color-scheme:dark;--bg:#10120f;--panel:#181c16;--line:#333a30;--text:#f2f4ea;--muted:#b3bbae;--lime:#d8ff58;--ink:#131710;--radius:14px;--gutter:clamp(16px,5vw,76px);font-family:Arial,Helvetica,sans-serif}
 *,*::before,*::after{box-sizing:border-box}
@@ -1233,7 +1247,7 @@ updatePriceNavigation();
     cancelUpgrade();
     fallback.style.visibility = '';
     const url = portrait.matches ? 'assets/frame-2.webp' : 'assets/frame-3.webp';
-    let timer, image, controller, objectURL, cancelled = false;
+    let timer, image, request, objectURL, cancelled = false;
     function release() {
       if (objectURL) URL.revokeObjectURL(objectURL);
       objectURL = null;
@@ -1241,19 +1255,18 @@ updatePriceNavigation();
     cancelUpgrade = () => {
       cancelled = true;
       clearTimeout(timer);
-      controller?.abort();
+      request?.cancel();
       image?.remove();
       release();
     };
     async function attempt(retry) {
-      controller = new AbortController();
-      const {signal} = controller;
-      timer = setTimeout(() => controller.abort(), 10000);
+      if (firstPhoto && firstPhoto.url !== url) firstPhoto.cancel();
+      request = firstPhoto?.url === url ? firstPhoto : requestGaragePhoto(url, retry);
+      firstPhoto = null;
       try {
-        const response = await fetch(url, {signal, priority:'high', cache:retry ? 'reload' : 'default'});
-        if (!response.ok) throw Error('Photo unavailable');
-        const blob = await response.blob();
+        const blob = await request.result;
         if (cancelled) return;
+        if (!blob) throw Error('Photo unavailable');
         image = new Image();
         image.alt = picture.alt;
         objectURL = URL.createObjectURL(blob);
