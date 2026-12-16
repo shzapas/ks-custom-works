@@ -26,7 +26,13 @@ def check(engine, width, deny):
     page.evaluate("document.querySelector('#comparison').scrollIntoView({behavior:'instant'})")
     page.locator('#comparison img[src]').nth(1).wait_for(state='attached',timeout=15000)
     for photo in page.locator('#comparison img').all():
-        photo.evaluate('img => img.decode()')
+        photo.evaluate('''async img => {
+                if (!img.complete) await new Promise((resolve, reject) => {
+                    img.onload = resolve;
+                    img.onerror = reject;
+                });
+                await img.decode();
+            }''')
         assert photo.evaluate('img => img.naturalWidth > 0')
     page.locator('#compare').press('ArrowRight')
     assert page.locator('#comparison').evaluate("el=>el.style.getPropertyValue('--position')") != ''

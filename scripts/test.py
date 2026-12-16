@@ -11,7 +11,13 @@ with sync_playwright() as p:
         page.evaluate("document.querySelector('#comparison').scrollIntoView({behavior:'instant'})")
         page.locator('#comparison img[src]').nth(1).wait_for(state='attached',timeout=15000)
         for image in page.locator('#comparison img').all():
-            image.evaluate('img => img.decode()')
+            image.evaluate('''async img => {
+                if (!img.complete) await new Promise((resolve, reject) => {
+                    img.onload = resolve;
+                    img.onerror = reject;
+                });
+                await img.decode();
+            }''')
             assert image.evaluate('img => img.naturalWidth > 0')
         page.evaluate("window.scrollTo({top:0,behavior:'instant'})")
         assert page.evaluate('[...document.images].every(i=>!i.complete||i.naturalWidth>0)')
