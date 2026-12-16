@@ -12,18 +12,9 @@ with sync_playwright() as pw:
             ctx = browser.new_context(viewport={'width': width, 'height': 850},
                                       reduced_motion='reduce', has_touch=width < 600)
             ctx.set_default_timeout(9000)
-            errors, opened, posts = [], [], []
+            errors, opened = [], []
             def route(r):
                 url = r.request.url
-                if url == 'https://kscustomworks-stability.netlify.app/api/booking':
-                    headers={'Access-Control-Allow-Origin':'https://shzapas.github.io',
-                             'Access-Control-Allow-Headers':'Content-Type','Access-Control-Allow-Methods':'POST'}
-                    if r.request.method=='OPTIONS':
-                        return r.fulfill(status=204, headers=headers)
-                    posts.append((r.request.method,r.request.post_data,r.request.headers.get('referer')))
-                    if len(posts)==1:
-                        return r.abort()
-                    return r.fulfill(headers=headers,json={'delivered':True,'id':'012345ABCD'})
                 if url in links.values() and r.request.method == 'GET':
                     opened.append(url)
                     return r.fulfill(body='test')
@@ -69,19 +60,13 @@ with sync_playwright() as pw:
             p.evaluate('window.deny=true')
             p.click('#copy-contact')
             assert p.locator('#contact-text').evaluate('e=>e.selectionEnd===e.value.length && !e.selectionStart')
-            assert not posts
-            p.click('#contact-tg')
-            expect(p.locator('#number-status')).to_contain_text('не подтверждена')
+            assert p.locator('#contact-tg').count() == 0
             for key in links:
                 with p.expect_popup() as popup:
                     p.click('#contact-'+key)
                 popup.value.wait_for_url(links[key])
                 popup.value.close()
-            assert opened == list(links.values()) and len(posts)==1
-            p.click('#contact-tg')
-            expect(p.locator('#number-status')).to_contain_text('012345ABCD')
-            assert '№012345ABCD' in p.input_value('#contact-text')
-            assert posts==[('POST','{}',None)]*2 and p.is_disabled('#contact-tg')
+            assert opened == list(links.values())
             assert p.evaluate('!localStorage.length && !sessionStorage.length && !document.forms.length')
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth')
             assert not errors, errors
