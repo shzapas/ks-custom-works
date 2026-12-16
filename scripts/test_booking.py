@@ -22,6 +22,14 @@ def check(engine, width, deny):
     page.goto(URL)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     assert page.locator('#garage-photo').evaluate('img=>img.naturalWidth>0')
+    assert page.locator('#comparison img[data-src]').count() == 2
+    page.evaluate("document.querySelector('#comparison').scrollIntoView({behavior:'instant'})")
+    page.locator('#comparison img[src]').nth(1).wait_for(state='attached',timeout=15000)
+    for photo in page.locator('#comparison img').all():
+        photo.evaluate('img => img.decode()')
+        assert photo.evaluate('img => img.naturalWidth > 0')
+    page.locator('#compare').press('ArrowRight')
+    assert page.locator('#comparison').evaluate("el=>el.style.getPropertyValue('--position')") != ''
     cards = page.locator('.service')
     assert cards.count() == 15
     for card in cards.all():

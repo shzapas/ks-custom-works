@@ -493,8 +493,8 @@ html:has(.garage-page){scroll-padding-top:0}
       </div>
       <div>
         <div class="comparison" id="comparison">
-          <img class="after" src="assets/frame-4.jpg" alt="Новый порог Toyota после покраски" width="640" height="480" loading="lazy">
-          <img class="before" src="assets/frame-5.jpg" alt="Проржавевший порог Toyota до ремонта" width="640" height="480" loading="lazy">
+          <img class="after" data-src="assets/frame-4.jpg" alt="Новый порог Toyota после покраски" width="640" height="480" loading="lazy">
+          <img class="before" data-src="assets/frame-5.jpg" alt="Проржавевший порог Toyota до ремонта" width="640" height="480" loading="lazy">
           <span class="compare-label left" aria-hidden="true">До</span><span class="compare-label right" aria-hidden="true">После</span>
           <div class="divider" aria-hidden="true"><span>‹ ›</span></div>
           <input id="compare" aria-label="Сравнить пороги до и после ремонта" type="range" min="0" max="100" value="50">
@@ -584,6 +584,24 @@ html:has(.garage-page){scroll-padding-top:0}
 <script>
 (async () => {
 'use strict';
+const comparison = document.querySelector('#comparison');
+function loadComparison() {
+  for (const img of comparison.querySelectorAll('img[data-src]')) {
+    img.src = img.dataset.src;
+    delete img.dataset.src;
+  }
+}
+if ('IntersectionObserver' in window) {
+  const observer = new IntersectionObserver(entries => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    loadComparison();
+  }, {rootMargin:'200px 0px'});
+  observer.observe(comparison);
+} else {
+  loadComparison();
+}
+
 const compare = document.querySelector('#compare');
 compare.addEventListener('input', () => {
   document.querySelector('#comparison').style.setProperty('--position', compare.value + '%');

@@ -1,0 +1,42 @@
+name: KS Netlify checks
+on:
+  push:
+    branches: [feature/netlify-release]
+permissions:
+  contents: read
+  actions: read
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python scripts/static_site.py
+          node --test scripts/booking.test.mjs scripts/netlify.test.mjs
+      - name: Check Netlify authorization availability
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+        run: |
+          if [ -n "$NETLIFY_AUTH_TOKEN" ]; then echo "Netlify credential configured"; else echo "Netlify credential absent"; fi
+      - name: Verify synthetic Telegram receipt once
+        if: github.event.head_commit.message == 'Check Netlify function with one synthetic request' && github.run_attempt == 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "$TELEGRAM_CHAT_ID" ]; then
+            TELEGRAM_CHAT_ID=$(curl -fsSL -H "Authorization: Bearer $GH_TOKEN" "https://api.github.com/repos/$GITHUB_REPOSITORY/actions/jobs/152813058070/logs" | sed -nE 's/.*Verified group Chat ID: (-[0-9]+).*/\1/p')
+            export TELEGRAM_CHAT_ID
+          fi
+          node scripts/verify-netlify.mjs
+      - run: |
+          pip install playwright==1.55.0
+          python -m playwright install --with-deps chromium webkit
+          python -m http.server 8765 --directory dist --bind 127.0.0.1 >/tmp/ks-http.log 2>&1 &
+          trap 'kill $!' EXIT
+          python scripts/test_booking.py

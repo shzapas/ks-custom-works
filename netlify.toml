@@ -1,0 +1,15 @@
+[build]
+  command = "python3 scripts/static_site.py"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/assets/cinema-*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
