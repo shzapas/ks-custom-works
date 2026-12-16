@@ -42,6 +42,29 @@ def check(engine, width, deny):
     submit.click()
     assert not calls
     form.locator('[name=vehicle]').select_option('Легковой')
+    draft = page.locator('#vk-draft')
+    assert not page.is_visible('#vk-fields')
+    page.click('#choose-vk')
+    assert 'Имя:' not in draft.input_value()
+    page.fill('#vk-name', 'Тест')
+    page.fill('#vk-phone', '+70000000000')
+    page.press('#vk-phone', 'Enter')
+    page.fill('#vk-notes', 'Вмятина')
+    text = draft.input_value()
+    assert all(value in text for value in ['Ремонт вмятин','Легковой','В любое время',
+                                           'Имя: Тест','Телефон: +70000000000','Описание: Вмятина'])
+    page.evaluate('v=>window.deny=v', deny)
+    page.click('#copy-booking')
+    if deny:
+        assert draft.evaluate('e=>e.selectionStart===0 && e.selectionEnd===e.value.length')
+    else:
+        assert page.evaluate('window.copied') == text
+    with page.expect_popup() as popup:
+        page.click('#vk-chat')
+    popup.value.wait_for_url(CHAT)
+    popup.value.close()
+    assert not requests and not calls
+    assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     submit.click()
     page.get_by_text('Доставка не подтверждена.', exact=False).wait_for()
     draft = page.locator('#vk-draft')
@@ -52,15 +75,7 @@ def check(engine, width, deny):
     assert calls == [dict(vehicle='Легковой',service='service-body',slot='В любое время')]*2
     text = draft.input_value()
     assert '123ABC4567' in text
-    page.evaluate('v=>window.deny=v', deny)
-    page.click('#copy-booking')
-    if deny:
-        assert draft.evaluate('e=>e.selectionStart===0 && e.selectionEnd===e.value.length')
-    else:
-        assert page.evaluate('window.copied') == text
-    with page.expect_popup() as popup:
-        page.click('#vk-chat')
-    popup.value.wait_for_url(CHAT)
+    assert not page.is_visible('#vk-fields') and 'Тест' not in text
     assert not errors and requests == [URL+'api/booking']*2, (errors, requests)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     browser.close()

@@ -119,6 +119,7 @@ h2{font-size:clamp(2.5rem,5.0vw,5.2rem)}
 .form-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .form input:not([type=checkbox]),.form select,.form textarea,.order select{width:100%;min-height:46px;border:1px solid #51594d;border-radius:6px;background:#10130f;color:var(--text);padding:9px 11px;font-size:16px}
 .form textarea{resize:vertical}
+#vk-fields{margin-top:16px;scroll-margin-top:90px}
 #handoff{margin-top:16px;scroll-margin:90px}
 #booking-form{scroll-margin-top:90px}
 .form label.consent{display:flex;gap:7px;align-items:start;line-height:1.5}
@@ -541,16 +542,27 @@ html:has(.garage-page){scroll-padding-top:0}
       <span class="inquiry-status" id="inquiry-status" role="status"></span>
     </div>
     <form class="form" id="booking-form" method="post">
-      <div class="mode-note">В группу мастерской в Telegram уйдут только услуга, тип автомобиля, удобное время и номер заявки. Контакты не отправляются. Для согласования осмотра назовите номер заявки по телефону или в VK.</div>
+      <div class="mode-note">Telegram отправит мастеру услугу, тип автомобиля и время без контактов. Для связи назовите номер заявки по телефону или в VK. ВКонтакте вы отправляете сообщение сами.</div>
       <div class="form-pair"><label>Автомобиль<select name="vehicle" required><option value="">Выберите тип</option><option>Легковой</option><option>Внедорожник</option><option>Минивэн</option><option>Другой</option></select></label><label>Услуга<select name="service" required><option value="">Выберите услугу</option><option value="body">Кузовной ремонт</option><option value="paint">Покраска</option><option value="polish">Полировка</option><option value="weld">Сварочные работы</option><option value="tuning">Тюнинг</option><option value="other">Нужна консультация</option></select></label></div>
       <label>Удобное время осмотра<select name="slot" required><option>В любое время</option><option>Утром</option><option>Днём</option><option>Вечером</option></select></label>
-      <button class="button button-primary" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
+      <div class="inquiry-actions">
+        <button class="button button-primary" type="submit">Мастеру в Telegram ↗</button>
+        <button class="button button-outline" id="choose-vk" type="button" aria-expanded="false" aria-controls="vk-fields">Через ВКонтакте</button>
+      </div>
+      <div id="vk-fields" hidden>
+        <p class="mode-note">По желанию добавьте контакты и описание. Текст создаётся на устройстве. Скопируйте его, вставьте в чат VK и отправьте. Там же можно приложить фото.</p>
+        <div class="form-pair">
+          <label>Имя<input id="vk-name" maxlength="70" autocomplete="given-name"></label>
+          <label>Телефон<input id="vk-phone" type="tel" autocomplete="tel" maxlength="24" placeholder="+7 (___) ___-__-__"></label>
+        </div>
+        <label>Что нужно сделать<textarea id="vk-notes" maxlength="700" rows="2"></textarea></label>
+      </div>
       <p class="form-status" role="status" id="booking-status"></p>
       <div id="handoff" hidden>
         <label>Текст для VK<textarea readonly rows="6" id="vk-draft"></textarea></label>
         <div class="inquiry-actions">
           <button type="button" class="button button-outline" id="copy-booking">Скопировать текст</button>
-          <a class="button button-primary" id="vk-chat" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener noreferrer">Отправить фото в VK ↗</a>
+          <a class="button button-primary" id="vk-chat" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener noreferrer">Открыть чат VK ↗</a>
         </div>
         <p id="copy-status" role="status"></p>
       </div>
@@ -584,30 +596,73 @@ const vkDraft = document.querySelector('#vk-draft');
 const {vehicle, service, slot} = form.elements;
 const submit = form.querySelector('[type=submit]');
 const copyStatus = document.querySelector('#copy-status');
+const chooseVK = document.querySelector('#choose-vk');
+const vkFields = document.querySelector('#vk-fields');
+const vkName = document.querySelector('#vk-name');
+const vkPhone = document.querySelector('#vk-phone');
+const vkNotes = document.querySelector('#vk-notes');
 let pending = false;
 
+function updateVK() {
+  copyStatus.textContent = '';
+  handoff.hidden = !service.value || !vehicle.value;
+  const name = vkName.value.trim();
+  const phone = vkPhone.value.trim();
+  const notes = vkNotes.value.trim();
+  vkDraft.value = handoff.hidden ? '' : [
+    'Здравствуйте! Хочу записаться на осмотр.',
+    'Услуга: ' + service.selectedOptions[0].textContent,
+    'Автомобиль: ' + vehicle.value,
+    'Удобное время: ' + slot.value,
+    notes && 'Описание: ' + notes,
+    name && 'Имя: ' + name,
+    phone && 'Телефон: ' + phone
+  ].filter(Boolean).join('\n');
+  message.textContent = handoff.hidden ? 'Выберите автомобиль и услугу выше.' : '';
+}
+
+chooseVK.addEventListener('click', () => {
+  if (pending) return;
+  vkFields.hidden = false;
+  chooseVK.setAttribute('aria-expanded', 'true');
+  updateVK();
+  if (form.reportValidity()) vkFields.scrollIntoView({block:'start'});
+});
+
+// Enter in a local contact field must never submit the Telegram form.
+vkFields.addEventListener('keydown', event => {
+  if (event.key === 'Enter' && event.target.tagName === 'INPUT') event.preventDefault();
+});
+
 function clearDraft() {
+  vkFields.hidden = true;
+  chooseVK.setAttribute('aria-expanded', 'false');
   handoff.hidden = true;
   vkDraft.value = '';
   message.textContent = '';
   copyStatus.textContent = '';
   submit.disabled = pending;
 }
-form.addEventListener('input', clearDraft);
+form.addEventListener('input', event => {
+  if (vkFields.hidden) return clearDraft();
+  if (!vkFields.contains(event.target)) submit.disabled = false;
+  updateVK();
+});
 for (const card of document.querySelectorAll('.service')) {
   const title = card.querySelector('h3').textContent;
   service.add(new Option(title, card.id));
   card.querySelector('.service-foot a').addEventListener('click', () => {
     if (pending) return;
-    clearDraft();
     service.value = card.id;
+    service.dispatchEvent(new Event('input', {bubbles:true}));
   });
 }
 form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (!vkFields.hidden && vkFields.contains(document.activeElement) && event.submitter !== submit) return;
   if (pending || submit.disabled || !form.reportValidity()) return;
   clearDraft();
-  const fields = [vehicle, service, slot, submit];
+  const fields = [vehicle, service, slot, submit, chooseVK];
   const body = JSON.stringify({vehicle:vehicle.value, service:service.value, slot:slot.value});
   pending = true;
   fields.forEach(field => field.disabled = true);
