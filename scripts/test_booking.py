@@ -29,22 +29,29 @@ def check(engine, width, deny):
         assert page.locator('select[name=service] option:checked').inner_text() == card.locator('h3').inner_text()
     page.locator('#service-body a').click()
     form = page.locator('#booking-form')
-    form.locator('[name=vehicle]').fill('Porsche 911')
-    form.locator('[name=notes]').fill('Дверь <test>')
-    form.locator('[name=consent]').check()
+    calls = []
+    def respond(route):
+        data = route.request.post_data_json
+        calls.append(data)
+        if len(calls) == 1:
+            route.fulfill(status=502, json={'delivered':False})
+        else:
+            route.fulfill(json={'delivered':True, 'id':'123ABC4567'})
+    page.route('**/api/booking', respond)
     submit = form.locator('[type=submit]')
     submit.click()
+    assert not calls
+    form.locator('[name=vehicle]').select_option('Легковой')
+    submit.click()
+    page.get_by_text('Доставка не подтверждена.', exact=False).wait_for()
     draft = page.locator('#vk-draft')
-    assert draft.is_visible() and 'Телефон' not in draft.input_value()
-    phone = form.locator('[name=phone]')
-    phone.fill('123')
     assert draft.is_hidden()
     submit.click()
-    assert draft.is_hidden() and phone.evaluate('el=>!el.validity.valid')
-    phone.fill('+7 (000) 000-00-00')
-    submit.click()
+    page.get_by_text('Заявка успешно отправлена', exact=True).wait_for()
+    assert submit.is_disabled() and draft.is_visible()
+    assert calls == [dict(vehicle='Легковой',service='service-body',slot='В любое время')]*2
     text = draft.input_value()
-    assert all(v in text for v in ['Ремонт вмятин', 'Porsche 911', '+70000000000', 'Дверь <test>'])
+    assert '123ABC4567' in text
     page.evaluate('v=>window.deny=v', deny)
     page.click('#copy-booking')
     if deny:
@@ -54,7 +61,7 @@ def check(engine, width, deny):
     with page.expect_popup() as popup:
         page.click('#vk-chat')
     popup.value.wait_for_url(CHAT)
-    assert not errors and not requests, (errors, requests)
+    assert not errors and requests == [URL+'api/booking']*2, (errors, requests)
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     browser.close()
     print(engine.name, width, 'manual' if deny else 'clipboard', 'OK', flush=True)

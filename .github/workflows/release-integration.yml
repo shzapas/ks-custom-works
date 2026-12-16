@@ -2,7 +2,7 @@ name: Final release integration
 on:
   push:
     branches: [feature/final-release]
-    paths: ['index.html','cinema/**','assets/**','scripts/static_site.py','scripts/test_booking.py','.github/workflows/final-preview.yml','.github/workflows/release-integration.yml']
+    paths: ['functions/**','scripts/booking*','scripts/configure_booking.py','index.html','cinema/**','assets/**','scripts/static_site.py','scripts/test_booking.py','.github/workflows/final-preview.yml','.github/workflows/release-integration.yml']
 permissions:
   contents: read
 jobs:
@@ -11,6 +11,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
+      - run: node --test scripts/booking.test.mjs
       - run: python scripts/static_site.py
       - run: pip install playwright==1.55.0
       - run: python -m playwright install --with-deps chromium webkit

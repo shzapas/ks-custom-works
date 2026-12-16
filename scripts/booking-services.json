@@ -1,0 +1,23 @@
+{
+  "body": "Кузовной ремонт",
+  "paint": "Покраска",
+  "polish": "Полировка",
+  "weld": "Сварочные работы",
+  "tuning": "Тюнинг",
+  "other": "Нужна консультация",
+  "service-body": "Ремонт вмятин",
+  "service-paint": "Покраска элемента",
+  "service-optics": "Полировка и восстановление оптики",
+  "service-scratches": "Удаление царапин",
+  "service-geometry": "Восстановление геометрии кузова",
+  "service-weld": "Сварочные работы",
+  "service-bumper": "Покраска бамперов",
+  "service-full-paint": "Покраска автомобиля в круг",
+  "service-polish": "Полировка элемента",
+  "service-noise-doors": "Шумоизоляция дверей",
+  "service-noise-roof": "Шумоизоляция крыши",
+  "service-noise-full": "Комплексная шумоизоляция",
+  "service-noise-single": "Шумоизоляция одной арки или двери",
+  "service-noise-trunk": "Шумоизоляция багажника",
+  "service-tuning": "Тюнинг"
+}

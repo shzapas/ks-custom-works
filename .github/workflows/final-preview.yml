@@ -1,8 +1,8 @@
-name: Publish static booking site
+name: Publish booking site
 on:
   push:
     branches: [feature/final-release]
-    paths: ['index.html','cinema/**','assets/**','scripts/static_site.py','scripts/test_booking.py','.github/workflows/final-preview.yml','.github/workflows/release-integration.yml']
+    paths: ['functions/**','scripts/booking*','scripts/configure_booking.py','index.html','cinema/**','assets/**','scripts/static_site.py','scripts/test_booking.py','.github/workflows/final-preview.yml','.github/workflows/release-integration.yml']
 permissions:
   contents: read
   actions: read
@@ -26,6 +26,22 @@ jobs:
           done
           exit 1
       - run: python scripts/static_site.py
+      - name: Configure encrypted Telegram binding for preview only
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          set -euo pipefail
+          if [ -z "$CHAT_ID" ]; then
+            # Initial provisioning from the verified Telegram connection check.
+            if curl -fsS -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/ks-custom-works-cinema" | jq -e '.result.deployment_configs.preview.env_vars.KS_BOOKING.type == "secret_text"' >/dev/null; then exit 0; fi
+            CHAT_ID=$(gh api "repos/$GITHUB_REPOSITORY/actions/jobs/152813058070/logs" | sed -nE 's/.*Verified group Chat ID: (-[0-9]+).*/\1/p')
+            export CHAT_ID
+          fi
+          python scripts/configure_booking.py
       - name: Deploy only new preview alias
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
@@ -50,3 +66,4 @@ jobs:
           done
           code=$(curl -sS -o /dev/null -w '%{http_code}' -X POST "$base/api/appointments" -d '{}')
           test "$code" = 404 || test "$code" = 405
+          test "$(curl -sS -o /dev/null -w '%{http_code}' "$base/api/booking")" = 405

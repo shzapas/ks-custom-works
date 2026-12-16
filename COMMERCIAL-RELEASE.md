@@ -1,6 +1,6 @@
 # Commercial release gate
 
-The public Cloudflare preview is static and must not accept customer records or administrator credentials for real systems. Both API routes remain disabled there.
+Only anonymous menu selections and a random reference are accepted at /api/booking. Contact records and administrator credentials remain prohibited. The legacy appointments and admin routes stay disabled.
 
 ## Hosting decision
 Use an existing always-on computer or server physically located in Russia, with operator permission, SQLite on local disk, encrypted local backups in Russia, and a domestic HTTPS endpoint. This avoids software subscription charges, but electricity, connectivity, domain and hardware may cost money. No verified perpetual free commercial Russian managed database is currently selected. Do not purchase or provision anything automatically.

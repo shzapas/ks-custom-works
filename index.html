@@ -527,7 +527,7 @@ html:has(.garage-page){scroll-padding-top:0}
 </section>
 <section class="section booking-section rule" id="booking">
   <div class="shell booking-grid">
-    <div><div class="eyebrow"><span></span> Запись в мастерскую</div><h2>Запишитесь<br>на осмотр</h2><p>Расскажите, что случилось с автомобилем. Уточним детали и согласуем удобное время.</p>
+    <div><div class="eyebrow"><span></span> Запись в мастерскую</div><h2>Запишитесь<br>на осмотр</h2><p>Выберите услугу и удобное время. Точную дату согласуем по телефону или в VK.</p>
     <a class="hero-link" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener">Написать в VK <span aria-hidden="true">↗</span></a></div>
     <div class="photo-inquiry" id="photo-inquiry" tabindex="-1" aria-labelledby="photo-inquiry-title" hidden>
       <h3 id="photo-inquiry-title">Оценка повреждения по фото</h3>
@@ -541,19 +541,18 @@ html:has(.garage-page){scroll-padding-top:0}
       <span class="inquiry-status" id="inquiry-status" role="status"></span>
     </div>
     <form class="form" id="booking-form" method="post">
-      <div class="mode-note" id="mode-note">Имя и телефон необязательны. Текст создаётся на устройстве. Чтобы передать его мастерской, вставьте его в чат VK и нажмите «Отправить».</div>
-      <div class="form-pair"><label>Имя<input name="name" autocomplete="name" maxlength="70" minlength="2" placeholder="Как к вам обращаться"></label><label>Телефон<input name="phone" type="tel" inputmode="tel" autocomplete="tel" maxlength="24" placeholder="+7 (___) ___-__-__"></label></div>
-      <div class="form-pair"><label>Автомобиль<input name="vehicle" placeholder="Марка и модель" maxlength="90" minlength="2" required></label><label>Услуга<select name="service" required><option value="">Выберите услугу</option><option value="body">Кузовной ремонт</option><option value="paint">Покраска</option><option value="polish">Полировка</option><option value="weld">Сварочные работы</option><option value="tuning">Тюнинг</option><option value="other">Нужна консультация</option></select></label></div>
-      <label>Что нужно сделать <span>(по желанию)</span><textarea name="notes" rows="3" maxlength="700" placeholder="Например, вмятина на правой двери"></textarea></label>
-      <label class="consent"><input name="consent" type="checkbox" required> <span>Согласен на обработку указанных данных для связи по заявке.</span></label>
-      <button class="button button-primary" type="submit">Подготовить заявку <span aria-hidden="true">↗</span></button>
+      <div class="mode-note">В группу мастерской в Telegram уйдут только услуга, тип автомобиля, удобное время и номер заявки. Контакты не отправляются. Для согласования осмотра назовите номер заявки по телефону или в VK.</div>
+      <div class="form-pair"><label>Автомобиль<select name="vehicle" required><option value="">Выберите тип</option><option>Легковой</option><option>Внедорожник</option><option>Минивэн</option><option>Другой</option></select></label><label>Услуга<select name="service" required><option value="">Выберите услугу</option><option value="body">Кузовной ремонт</option><option value="paint">Покраска</option><option value="polish">Полировка</option><option value="weld">Сварочные работы</option><option value="tuning">Тюнинг</option><option value="other">Нужна консультация</option></select></label></div>
+      <label>Удобное время осмотра<select name="slot" required><option>В любое время</option><option>Утром</option><option>Днём</option><option>Вечером</option></select></label>
+      <button class="button button-primary" type="submit">Отправить заявку <span aria-hidden="true">↗</span></button>
       <p class="form-status" role="status" id="booking-status"></p>
       <div id="handoff" hidden>
         <label>Текст для VK<textarea readonly rows="6" id="vk-draft"></textarea></label>
         <div class="inquiry-actions">
-          <button type="button" class="button button-outline" id="copy-booking">1. Скопировать текст</button>
-          <a class="button button-primary" id="vk-chat" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener noreferrer">2. Открыть чат VK ↗</a>
+          <button type="button" class="button button-outline" id="copy-booking">Скопировать текст</button>
+          <a class="button button-primary" id="vk-chat" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener noreferrer">Отправить фото в VK ↗</a>
         </div>
+        <p id="copy-status" role="status"></p>
       </div>
     </form>
   </div>
@@ -582,58 +581,69 @@ const form = document.querySelector('#booking-form');
 const message = document.querySelector('#booking-status');
 const handoff = document.querySelector('#handoff');
 const vkDraft = document.querySelector('#vk-draft');
-const {phone, vehicle, service} = form.elements;
+const {vehicle, service, slot} = form.elements;
+const submit = form.querySelector('[type=submit]');
+const copyStatus = document.querySelector('#copy-status');
+let pending = false;
 
 function clearDraft() {
   handoff.hidden = true;
   vkDraft.value = '';
   message.textContent = '';
-  phone.setCustomValidity('');
-  vehicle.setCustomValidity('');
+  copyStatus.textContent = '';
+  submit.disabled = pending;
 }
 form.addEventListener('input', clearDraft);
 for (const card of document.querySelectorAll('.service')) {
   const title = card.querySelector('h3').textContent;
   service.add(new Option(title, card.id));
   card.querySelector('.service-foot a').addEventListener('click', () => {
+    if (pending) return;
     clearDraft();
     service.value = card.id;
   });
 }
-form.addEventListener('submit', event => {
+form.addEventListener('submit', async event => {
   event.preventDefault();
+  if (pending || submit.disabled || !form.reportValidity()) return;
   clearDraft();
-  const number = phone.value.trim().replace(/[\s()-]/g, '');
-  if (phone.value.trim() && !/^\+?[0-9]{10,15}$/.test(number)) {
-    phone.setCustomValidity('Введите номер из 10–15 цифр.');
+  const fields = [vehicle, service, slot, submit];
+  const body = JSON.stringify({vehicle:vehicle.value, service:service.value, slot:slot.value});
+  pending = true;
+  fields.forEach(field => field.disabled = true);
+  message.textContent = 'Отправляем заявку…';
+  let sent = false;
+  try {
+    const response = await fetch('/api/booking', {
+      method:'POST', headers:{'Content-Type':'application/json'}, body,
+      signal:AbortSignal.timeout(18000), redirect:'error', credentials:'omit'
+    });
+    const data = await response.json();
+    if (!response.ok || data.delivered !== true || !/^[A-F0-9]{10}$/.test(data.id)) throw Error();
+    sent = true;
+    message.textContent = 'Заявка успешно отправлена';
+    vkDraft.value = 'Здравствуйте! Моя заявка №' + data.id + '. Хочу согласовать время осмотра.';
+    handoff.hidden = false;
+    handoff.scrollIntoView({block:'center'});
+  } catch {
+    message.textContent = 'Доставка не подтверждена. Позвоните нам или напишите в VK.';
+  } finally {
+    pending = false;
+    fields.forEach(field => field.disabled = false);
+    submit.disabled = sent;
   }
-  if (vehicle.value.trim().length < 2) vehicle.setCustomValidity('Укажите автомобиль.');
-  if (!form.reportValidity()) return;
-  const name = form.elements.namedItem('name').value.trim();
-  const notes = form.elements.notes.value.trim();
-  vkDraft.value = [
-    'Здравствуйте! Хочу записаться на осмотр.',
-    'Услуга: ' + service.selectedOptions[0].textContent,
-    'Автомобиль: ' + vehicle.value.trim(),
-    notes && 'Описание: ' + notes,
-    name && 'Имя: ' + name,
-    number && 'Телефон: ' + number
-  ].filter(Boolean).join('\n');
-  message.textContent = 'Заявка готова. Скопируйте текст, вставьте в чат VK и отправьте.';
-  handoff.hidden = false;
-  handoff.scrollIntoView({block:'center'});
 });
 
 document.querySelector('#copy-booking').addEventListener('click', async () => {
   const text = vkDraft.value;
   try {
     await navigator.clipboard.writeText(text);
-    if (text === vkDraft.value) message.textContent = 'Текст скопирован. Вставьте его в чат VK и отправьте.';
+    if (text === vkDraft.value) copyStatus.textContent = 'Текст скопирован. Вставьте его в чат VK и отправьте.';
   } catch {
     if (text !== vkDraft.value) return;
     vkDraft.focus();
     vkDraft.select();
-    message.textContent = 'Скопируйте выделенный текст вручную, вставьте в чат VK и отправьте.';
+    copyStatus.textContent = 'Скопируйте выделенный текст вручную, вставьте в чат VK и отправьте.';
   }
 });
 
@@ -651,10 +661,11 @@ const inquiry = document.querySelector('#photo-inquiry');
 const draft = document.querySelector('#inquiry-draft');
 const inquiryStatus = document.querySelector('#inquiry-status');
 let preparedDraft = '';
-let preparedNote = '';
+
 let preparedService = '';
 for (const trigger of document.querySelectorAll('[data-inquiry]')) {
   trigger.addEventListener('click', () => {
+    if (pending) return;
     clearDraft();
     inquiry.hidden = false;
     const note = trigger.dataset.description;
@@ -669,10 +680,6 @@ for (const trigger of document.querySelectorAll('[data-inquiry]')) {
     if (!fields.service.value || fields.service.value === preparedService) {
       fields.service.value = service;
       preparedService = service;
-    }
-    if (!fields.notes.value.trim() || fields.notes.value === preparedNote) {
-      fields.notes.value = note;
-      preparedNote = note;
     }
     requestAnimationFrame(() => inquiry.focus({preventScroll:true}));
   });
