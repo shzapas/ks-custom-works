@@ -1,4 +1,4 @@
-import {mix,ease,plate,iris,light,preload,direct} from './engine.mjs'
+import {aperture,mix,ease,plate,iris,light,preload,direct} from './engine.mjs'
 const $=s=>document.querySelector(s)
 const host=$('#film'),canvas=$('canvas'),copy=$('.copy'),caption=$('.caption')
 const stops=[0,.225,.38,.56,.755,.99]
@@ -32,17 +32,17 @@ function labels(p){
   caption.style.display=opacity?'block':'none'
   caption.style.opacity=opacity
 }
-let car,lens,bore
+let car,lens,bore,glass,steel
 function render(c,w,h,p,intro){
   labels(p)
   const m=Math.min(w,h),edge=Math.hypot(w,h)/2
   const portrait=w/h<1.2
-  const base=portrait?Math.min(w/1100,h/900):w/1740
+  const base=(portrait?Math.min(w/1100,h/900):w/1740)*(1-.05*ease(.83,1,p))
   const final=p>.6
   const approach=final?1-ease(.725,.984,p):ease(.045,.277,p)
   const [ax,ay]=final?[1176,605]:[1004,477]
   const zoom=base*(1-.045*(1-intro))*Math.pow(m/(base*(final?290:93)),approach)
-  const X=mix(w/2+(ax-(portrait?928:776))*base,w/2,approach)
+  const X=mix(w/2+(ax-(portrait?928:776-27*ease(.83,1,p)))*base,w/2,approach)
   const Y=mix(h*(portrait?.61:.54)+(ay-495)*base,h/2,approach)
   c.fillStyle='#030404'
   c.fillRect(0,0,w,h)
@@ -51,10 +51,10 @@ function render(c,w,h,p,intro){
     c.translate(X,Y)
     c.scale(zoom,zoom)
     c.translate(-ax,-ay)
-    c.globalAlpha=.35+.65*ease(0,.84,intro)
+    c.globalAlpha=.32+.56*ease(0,.84,intro)+.12*ease(.74,.97,p)
     c.drawImage(car,0,0)
     c.globalAlpha=1
-    const beam=ease(.19,.42,intro)*(1-ease(.44,.94,intro))+.21*ease(.02,.12,p)
+    const beam=ease(.19,.42,intro)*(1-ease(.44,.94,intro))+.21*ease(.02,.12,p)*(1-ease(.16,.24,p))+.32*ease(.82,.98,p)
     for(const [x,y] of [[1004,477],[526,470]])light(c,x,y,125,beam)
     const sweep=final?ease(.8,1,p):intro
     light(c,1900*sweep,476,310,.27*Math.sin(sweep*Math.PI),'205,240,229')
@@ -74,26 +74,22 @@ function render(c,w,h,p,intro){
   c.translate(w/2,h/2)
   const angle=.27*ease(.19,.56,p)-.5*ease(.56,.75,p)
   c.rotate(angle)
-  const r=m*(.09+.35*ease(.15,.31,p)+.24*ease(.29,.48,p)-.29*ease(.48,.62,p)+.37*ease(.62,.735,p))
-  function shade(){
-    const falloff=c.createRadialGradient(0,0,r*1.01,0,0,r*1.24)
-    falloff.addColorStop(0,'#03040400')
-    falloff.addColorStop(1,'#030404')
-    c.fillStyle=falloff
-    c.fillRect(-2*edge,-2*edge,4*edge,4*edge)
-  }
+  const r=m*(1+(portrait?.26:0)*ease(.18,.31,p))*(.09+.35*ease(.15,.31,p)+.24*ease(.29,.48,p)-.29*ease(.48,.62,p)+.37*ease(.62,.735,p))
   function optic(){
-    plate(c,lens,[624,604,472,475],r)
-    shade()
-    light(c,0,0,r*.96,.46*(1-ease(.29,.39,p)))
+    const focus=ease(.16,.27,p)
+    c.globalAlpha=ease(.164,.237,p)*(1-ease(.395,.43,p))
+    glass(c,r,focus,.31)
+    c.globalAlpha=1
+    light(c,0,0,r*.98,.71*ease(.15,.193,p)*(1-ease(.22,.38,p)))
   }
-  function metal(){
-    plate(c,bore,[622,606,472,486],r)
-    // Separate piston crown in perspective, cyclic stroke
-    const lift=ease(.445,.5,p)*(1-ease(.61,.67,p))*(1-Math.cos((p-.445)*55))*.116
-    iris(c,r*(.733+lift),()=>plate(c,bore,[618,630,472,486],r*(1+lift/.733)))
-    shade()
-    light(c,r*.5,-r*.51,r*.8,.25)
+  function metal(open){
+    steel(c,r,open)
+    // The moving crown stays inside the cylinder rim.
+    if(p>.445 && p<.67){
+      const lift=ease(.445,.5,p)*(1-ease(.61,.67,p))*(1-Math.cos((p-.445)*55))*.116
+      iris(c,r*(.733+lift),()=>plate(c,bore,[622-4*lift,606+24*lift,472,486],r*(1+lift/.733)))
+    }
+    light(c,r*.5,-r*.51,r*.8,.25*ease(.4,.8,open))
   }
   // Match the projected rim across both plates, sweeping out from the optical axis.
   if(p<.43){
@@ -102,17 +98,16 @@ function render(c,w,h,p,intro){
     c.translate((X-w/2)*(1-t),(Y-h/2)*(1-t))
     c.rotate(-.53*(1-t))
     c.scale(1,.72+.28*t)
-    iris(c,Math.min(r*1.24,12*zoom*ease(.15,.19,p)+edge*ease(.203,.31,p)*1.6),optic)
+    optic()
     c.restore()
   }
   if(p>.33){
     const cut=ease(.33,.43,p),exit=ease(.675,.755,p)
     const radius=cut<1?cut*r*1.25:(1-exit)*r*1.25
-    iris(c,radius,metal)
+    metal(cut*(1-exit))
     if(radius>1&&radius<edge*1.09){
       c.globalAlpha=ease(0,.1,radius/r)*(1-ease(1.02,1.24,radius/r))
-      c.strokeStyle='#e7fcff99';c.lineWidth=1.6
-      c.beginPath();c.arc(0,0,radius,0,Math.PI*2);c.stroke()
+      light(c,-.707*radius,.707*radius,m*.21,.32,'120,240,200')
       light(c,.707*radius,-.707*radius,m*.38,.7)
     }
   }
@@ -128,5 +123,8 @@ preload('car.webp').then(async image=>{
   car=image
   director.request()
   ;[lens,bore]=await Promise.all(['lens','bore'].map(key=>preload(key+'.webp')))
+  glass=aperture(lens,[624,604,472,475])
+  steel=aperture(bore,[622,606,472,486])
+  lens=null
   director.request()
 }).catch(()=>{director.dispose();host.className="fallback";canvas.hidden=true})

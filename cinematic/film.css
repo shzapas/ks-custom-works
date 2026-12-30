@@ -68,3 +68,8 @@ nav{font-size:12px}
 .caption a:after,.ks-service [data-book] i:after{content:'';display:inline-block;width:.62em;height:.62em;margin-left:.45em;background:currentColor;clip-path:polygon(0 90%,75% 15%,17% 15%,17% 0,100% 0,100% 83%,85% 83%,85% 25%,10% 100%)}
 .caption{text-shadow:0 2px 6px black,0 1px 14px black}
 @media(min-aspect-ratio:6/5){.copy{top:47%}h1{font-size:min(7.5vw,15vh)}}
+@media(pointer:coarse),(max-width:620px){
+.down svg{display:none}
+.down:before{content:'';width:8px;height:8px;border:solid var(--red);border-width:0 2px 2px 0;transform:translateY(-2px) rotate(45deg)}
+.controls{font-size:10px;letter-spacing:.08em}
+}
