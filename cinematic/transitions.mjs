@@ -41,3 +41,31 @@ export function register(c,img,r,aspect=1,roll=0,sourceRadius=.4){
   c.save();c.rotate(roll);c.scale(aspect,1)
   c.drawImage(img,-half,-half,2*half,2*half);c.restore()
 }
+
+// Driver for coaxial products. The next surface advances behind a travelling reflection.
+export const tracks=[
+  {kind:'lamp',start:.133,end:.351,count:9},
+  {kind:'piston',start:.273,end:.552,count:33},
+  {kind:'turbo',start:.489,end:.693,count:24},
+  {kind:'brake',start:.635,end:.838,count:20}
+]
+export function compose(p,timeline=tracks){
+  return timeline.flatMap(({kind,start,end,count},index)=>{
+    if(p<start||p>end)return []
+    const prev=timeline[index-1],next=timeline[index+1]
+    return [{kind,count,t:clamp((p-start)/(end-start)),
+      enter:prev?ease(start,prev.end,p):ease(start,start+.109,p),
+      exit:next?ease(next.start,end,p):ease(end-.102,end,p)}]
+  })
+}
+// Multiplication of alpha replaces a global scene fade with a travelling aperture.
+export function mask(ctx,open,feather=.2){
+  const half=ctx.canvas.width/2
+  const outer=Math.max(.001,open)*half*(1+feather)*1.44
+  const g=ctx.createRadialGradient(half,half,outer*(1-feather),half,half,outer)
+  g.addColorStop(0,'black');g.addColorStop(.5,'#0008');g.addColorStop(1,'#0000')
+  ctx.save()
+  ctx.globalCompositeOperation='destination-in'
+  ctx.fillStyle=g;ctx.fillRect(0,0,half*2,half*2)
+  ctx.restore()
+}
