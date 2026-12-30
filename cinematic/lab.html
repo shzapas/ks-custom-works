@@ -1,0 +1,14 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>KS · Оптическая лаборатория</title>
+<style>body{background:#030404;color:white;text-align:center;font:16px sans-serif}canvas{width:min(90vw,80vh);display:block;margin:auto}input{width:50vw}button{padding:.75em}</style>
+<canvas></canvas><select aria-label="Объект"><option>lamp</option><option>piston</option><option>turbo</option><option>brake</option></select>
+<input type="range" min="0" max="1" step=".001" value=".4" aria-label="Время"><button>Макро</button>
+<script type="module">
+import {machine} from './scene.mjs'
+import {preload} from './engine.mjs'
+const params=new URLSearchParams(location.search),q=s=>document.querySelector(s)
+const rig=machine(q('canvas'),await preload('lens.webp'),params.has('high'),Number(params.get('size'))||768)
+const draw=()=>rig.draw(q('select').value,+q('input').value)
+q('select').oninput=q('input').oninput=draw
+q('button').onclick=()=>q('canvas').style.width=q('canvas').style.width?'':'155vw'
+draw();window.rig=rig
+</script></html>
