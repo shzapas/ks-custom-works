@@ -18,6 +18,7 @@ export function reflection(c,r,t,power=1){
   c.save()
   c.rotate(-.64)
   const x=mix(-r,r,t)
+  c.beginPath();c.arc(0,0,r,0,Math.PI*2);c.clip()
   const g=c.createLinearGradient(x-r*.28,0,x+r*.28,0)
   ;['#bdeaff00','#a1dfff35','#e5fbffbe','#a1dfff25','#bdeaff00'].forEach((v,i)=>g.addColorStop(i/4,v))
   c.globalAlpha=power*Math.sin(t*Math.PI)

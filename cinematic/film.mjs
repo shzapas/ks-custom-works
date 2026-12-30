@@ -57,7 +57,7 @@ function render(c,w,h,p,intro){
   const X=mix(w/2+(ax-(portrait?928:776-27*ease(.83,1,p)))*base,w/2,approach)
   const Y=mix(h*(portrait?.61:.54)+(ay-495)*base,h/2,approach)
   const veil=final?1-ease(.742,.837,p):ease(.173,.252,p)
-  c.fillStyle='#030404';c.fillRect(0,0,w,h)
+  c.fillStyle='#000';c.fillRect(0,0,w,h)
   if(veil<1){
     c.save();c.translate(X,Y);c.scale(zoom,zoom);c.translate(-ax,-ay)
     c.globalAlpha=(.28+.64*ease(0,.84,intro)+.08*ease(.74,.97,p))*(1-veil)
@@ -76,7 +76,7 @@ function render(c,w,h,p,intro){
   const layers=compose(p)
   if(!layers.length)return
   player.begin(layers)
-  const rad=m*(portrait?1.18:1)*(.055+.352*ease(.134,.261,p)+.162*ease(.249,.358,p)-.156*ease(.36,.44,p)+.099*ease(.444,.516,p)-.097*ease(.526,.608,p)+.109*ease(.62,.67,p)-.128*ease(.68,.75,p))
+  const rad=m*(portrait?1.18:1)*(.055+.352*ease(.157,.263,p)+.162*ease(.249,.358,p)-.156*ease(.36,.44,p)+.099*ease(.444,.516,p)-.097*ease(.526,.608,p)+.109*ease(.62,.67,p)-.128*ease(.68,.75,p))
   c.save()
   c.translate(X,Y)
   // The lens and bore share a projected radius. Both stay on the same axis during the reveal.
@@ -101,6 +101,12 @@ function render(c,w,h,p,intro){
       reflection(c,rad,enter,.39)
       glass(c,rad*enter*1.65,enter)
     }
+  }
+  // One moving strip reflection across the shared axis, outside both source rectangles.
+  if(veil>0){
+    const haze=.16*veil
+    light(c,m*(.52-.07*Math.sin(p*15)),-m*.31,m*.89,haze,'123,164,186')
+    light(c,-m*.48,m*.19,m*.68,haze,'36,141,114')
   }
   air(c,rad,p)
   c.restore()

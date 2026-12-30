@@ -29,7 +29,7 @@ export function sequence(atlas,request,timeline=tracks,columns=10){
           const img=await preload('frames/'+file+'.webp')
           if(closed||next!==key)return
           cache.set(file,img)
-          if(cache.size>12)cache.delete(cache.keys().next().value)
+          if(cache.size>12)cache.delete([...cache.keys()].find(k=>!files.includes(k)))
         }catch{/* An atlas tile is already available. */}
       }))
       if(!closed&&key===next)request()
@@ -74,7 +74,9 @@ export function probe(canvas){
   const cost=(performance.now()-then)/2
   gl.useProgram(null);gl.deleteProgram(program)
   canvas.dataset.ms=cost.toFixed(2)
-  return cost>12?'lite':cost>3?'balanced':'ultra'
+  const info=gl.getExtension('WEBGL_debug_renderer_info')
+  const software=info&&/swiftshader|llvmpipe|software renderer/i.test(gl.getParameter(info.UNMASKED_RENDERER_WEBGL))
+  return software||cost>5?'lite':cost>1.8?'balanced':'ultra'
 }
 
 export async function adaptive(host,atlas,request,mode='auto'){
@@ -112,7 +114,7 @@ export async function adaptive(host,atlas,request,mode='auto'){
   function checkBudget(){
     const now=performance.now(),dt=now-prior
     prior=now
-    if(!live||lost||dt>900||dt<4)return
+    if(!live||lost||dt<4||dt>3000)return
     samples.push(dt)
     if(samples.length<10)return
     const median=samples.sort((a,b)=>a-b)[5];samples=[]
