@@ -56,7 +56,7 @@ function render(c,w,h,p,intro){
   const zoom=macro(base*(1-.045*(1-intro)),m/(final?285:104),approach)
   const X=mix(w/2+(ax-(portrait?928:776-27*ease(.83,1,p)))*base,w/2,approach)
   const Y=mix(h*(portrait?.61:.54)+(ay-495)*base,h/2,approach)
-  const veil=final?1-ease(.742,.837,p):ease(.173,.252,p)
+  const veil=final?1-ease(.746,.827,p):ease(.164,.236,p)
   c.fillStyle='#000';c.fillRect(0,0,w,h)
   if(veil<1){
     c.save();c.translate(X,Y);c.scale(zoom,zoom);c.translate(-ax,-ay)
@@ -76,25 +76,29 @@ function render(c,w,h,p,intro){
   const layers=compose(p)
   if(!layers.length)return
   player.begin(layers)
-  const rad=m*(portrait?1.18:1)*(.055+.352*ease(.157,.263,p)+.162*ease(.249,.358,p)-.156*ease(.36,.44,p)+.099*ease(.444,.516,p)-.097*ease(.526,.608,p)+.109*ease(.62,.67,p)-.128*ease(.68,.75,p))
+  const margin=ease(.35,.404,p)*(1-ease(.49,.53,p))+.56*ease(.675,.727,p)*(1-ease(.755,.82,p))
+  const rad=m*(portrait?1.18-.26*margin:1)*(.055+.352*ease(.157,.263,p)+.162*ease(.249,.358,p)-.156*ease(.36,.44,p)+.099*ease(.444,.516,p)-.097*ease(.526,.608,p)+.109*ease(.62,.67,p)-.128*ease(.68,.75,p))
   c.save()
   c.translate(X,Y)
   // The lens and bore share a projected radius. Both stay on the same axis during the reveal.
   for(const {kind,enter,exit,t,count} of layers){
     const lens=kind==='lamp',wheel=kind==='brake'
-    const open=wheel?Math.min(enter,1-exit):enter
+    const focus=ease(.196,.258,p)
+    const open=wheel?Math.min(enter,1-ease(.736,.815,p)):lens?.24*enter+.76*focus:enter
     const img=player.sample({kind,t,count},open)
     c.save()
     if(lens){
-      c.rotate(-.53*(1-enter));c.scale(1,morph(.67,enter))
-      c.globalAlpha=ease(.138,.212,p)
+      c.rotate(-.59*(1-focus));c.scale(1,morph(.62,focus))
+      c.globalAlpha=ease(.158,.217,p)
     }
-    const ratio=wheel?1-.30*ease(.735,.83,p):1
+    const ratio=wheel?1-.29*ease(.71,.804,p):1
+    if(wheel)c.rotate(.13*exit)
     if(veil<1)c.globalCompositeOperation='screen'
     register(c,img,rad,ratio,.12*ease(.22,.48,p)-.12*ease(.62,.8,p))
     if(lens){
-      glass(c,rad,enter)
-      light(c,0,0,rad*.86,.64*ease(.142,.18,p)*(1-ease(.195,.29,p)))
+      glass(c,rad,focus)
+      light(c,0,0,rad*1.14,.91*ease(.155,.205,p)*(1-ease(.21,.272,p)))
+      reflection(c,rad*.91,focus,.6)
     }
     c.restore()
     if(!lens&&enter<1){
@@ -107,6 +111,11 @@ function render(c,w,h,p,intro){
     const haze=.16*veil
     light(c,m*(.52-.07*Math.sin(p*15)),-m*.31,m*.89,haze,'123,164,186')
     light(c,-m*.48,m*.19,m*.68,haze,'36,141,114')
+  }
+  if(veil>0){
+    // Cool spill behind the open housing, warm rim on the returning brake.
+    const sweep=ease(.30,.75,p)
+    light(c,m*(.51-.95*sweep),-.43*m,.55*m,.12*veil,'165,190,202')
   }
   air(c,rad,p)
   c.restore()

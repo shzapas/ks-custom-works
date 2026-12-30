@@ -87,3 +87,13 @@ nav{font-size:12px}
 }
 @media(max-height:500px){.mode{top:auto;bottom:15%}.caption{bottom:15%}}
 @media(prefers-reduced-motion:reduce){.play .mode{display:none}}
+
+header{background:linear-gradient(180deg,#000d,#0006 57%,transparent)}
+@media(max-width:620px){
+  .chapter{font-size:11px;letter-spacing:.055em}
+  .chapter strong{font-weight:600}
+  .mode{top:11.5%}
+  .mode select{background:#090909c9}
+}
+@media(max-width:360px){.down{font-size:9px}.chapter{font-size:10px}}
+@media(max-height:500px){.mode{top:auto}}
