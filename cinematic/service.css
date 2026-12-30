@@ -1,0 +1,99 @@
+.ks-service {
+  position: relative;
+  color: #f7f7f7;
+  background: #080808;
+  font: 400 16px/1.45 Helvetica, Arial, sans-serif;
+  color-scheme: dark;
+  padding-inline: 5vw;
+}
+.ks-service *, .ks-service *::before { box-sizing: border-box; min-width: 0 }
+.ks-service [hidden] { display: none !important }
+.ks-service section {
+  max-width: 1360px;
+  margin: auto;
+  padding-block: clamp(56px, 8vw, 125px);
+  border-top: 1px solid #333;
+  scroll-margin-top: 84px;
+}
+.ks-service h2 {
+  font: 500 clamp(40px, 5.3vw, 84px)/1.01 Helvetica, Arial, sans-serif;
+  letter-spacing: -.055em;
+  margin: 0;
+}
+.ks-service p { max-width: 43ch; margin: 24px 0 0; color: #b7b7b7 }
+.ks-service a { color: inherit; text-decoration: none }
+.ks-service button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+  border: none;
+  background: none;
+  min-height: 44px;
+  padding: 0;
+}
+.ks-service :focus-visible { outline: 2px solid #ff574f; outline-offset: 3px }
+.ks-service .ks-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 clamp(16px, 3vw, 48px);
+  margin: clamp(24px, 4vw, 64px) 0 16px;
+}
+.ks-service .ks-filters button { color: #b7b7b7; border-bottom: 2px solid transparent }
+.ks-service .ks-filters button:is(:hover, [aria-pressed=true]) { color: white; border-color: #ff392f }
+.ks-service .ks-prices { list-style: none; padding: 0; margin: 0; border-bottom: 1px solid #333 }
+.ks-service .ks-prices a {
+  display: grid;
+  grid-template-columns: 1fr 1fr max(18%, 135px) 24px;
+  gap: 2vw;
+  align-items: center;
+  font-size: clamp(18px, 1.65vw, 26px);
+  line-height: 1.18;
+  padding: 24px 0;
+  border-top: 1px solid #333;
+}
+.ks-service .ks-prices :is(strong,b) { font-weight: 400; letter-spacing: -.025em }
+.ks-service .ks-prices b { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums }
+.ks-service .ks-prices span { color: #b7b7b7; font-size: 15px; line-height: 1.4; max-width: 38ch }
+.ks-service .ks-prices i { color: #ff392f; font-style: normal }
+.ks-service a:hover { color: #ff625a }
+.ks-service :is(#booking, #contacts) { display: grid; grid-template-columns: 1fr 1fr; gap: 5vw }
+.ks-service :is(#booking-form, .ks-links) { display: grid; gap: 22px; align-content: start }
+.ks-service .ks-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 20px }
+.ks-service label { font-size: 14px; color: #c5c5c5 }
+.ks-service :is(input, select, textarea) {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  padding: 11px 12px;
+  font: 16px/1.4 Helvetica, Arial, sans-serif;
+  background: #161616;
+  color: #fff;
+  border-radius: 0;
+  border: 1px solid #545454;
+  resize: vertical;
+}
+.ks-service ::placeholder { color: #aaa }
+.ks-service #copy-contact {
+  background: #ff392f;
+  color: #080808;
+  padding: 16px 24px;
+  justify-self: start;
+  font-weight: 600;
+}
+.ks-service #copy-contact:hover { background: white }
+.ks-service #booking-status { min-height: 1.5em }
+.ks-service .ks-links { gap: 4px; justify-items: start }
+.ks-service .ks-links a { display: flex; align-items: center; min-height: 44px }
+.ks-service .ks-links a:first-child { font-size: clamp(26px, 3.2vw, 54px); letter-spacing: -.042em; margin-bottom: 12px }
+@media (max-width: 800px) {
+  .ks-service :is(#booking, #contacts) { grid-template-columns: 1fr; gap: 32px }
+  .ks-service .ks-prices a { grid-template-columns: 1fr auto 18px; gap: 10px; align-items: baseline }
+  .ks-service .ks-prices span { grid-row: 2; grid-column: 1 / -1; max-width: 54ch; font-size: 14px }
+  .ks-service .ks-prices b { font-size: 16px }
+}
+@media (max-width: 480px) {
+  .ks-service .ks-pair { grid-template-columns: 1fr }
+  .ks-service .ks-prices a { grid-template-columns: 1fr 18px; padding: 20px 0; gap: 8px }
+  .ks-service .ks-prices b { grid-row: 3; text-align: left; font-size: 18px }
+  .ks-service .ks-prices i { grid-row: 1; grid-column: 2 }
+}

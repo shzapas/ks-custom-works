@@ -1,0 +1,70 @@
+@font-face{font-family:Anton;src:url(anton.ttf);font-display:swap}
+*{box-sizing:border-box}
+:root{--pad:5vw;--red:#ff392f;color-scheme:dark}
+body{margin:0;background:#060707;color:white;font:16px Arial,Helvetica,sans-serif}
+a,button{color:inherit;text-decoration:none}
+button{font:inherit;background:none;border:0;cursor:pointer;padding:0}
+a:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:4px}
+header,.brand,nav,.book,.label,.controls,.down,.chapter,.track{display:flex;align-items:center}
+header{height:100px;padding:0 var(--pad);position:fixed;inset:0 0 auto;z-index:5;justify-content:space-between;font-size:15px;background:linear-gradient(#0009,transparent)}
+body.past header{background:#090a0af7;border-bottom:1px solid #ffffff24;height:74px}
+.brand{gap:9px;font-weight:1000;font-style:italic;letter-spacing:-.03em;font-size:12px;line-height:.96}
+nav{gap:3vw}
+nav a:hover,.down:hover,.caption a:hover{color:var(--red)}
+.book{border:1px solid #ffffff80;border-radius:32px;padding:14px 23px;gap:20px;background:#0005}
+.book svg{color:var(--red)}
+.book:hover{background:#fff;color:black}
+#film.play{height:650vh}
+.screen{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#050505 url(car.webp) 50% 50%/cover no-repeat}
+canvas,.shade{position:absolute;inset:0;width:100%;height:100%}
+.shade{background:linear-gradient(180deg,#0009,transparent 22%,transparent 73%,#000e)}
+.copy,.caption{position:absolute;left:var(--pad);top:49%;transform:translateY(-50%);text-shadow:0 2px 24px #0007}
+.label,.controls{text-transform:uppercase;font-size:11px;font-weight:600;letter-spacing:.16em}
+.label{gap:12px}
+.label:before{content:'';width:38px;height:2px;background:var(--red)}
+.label span{color:#aaa}
+h1{font:normal min(8.15vw,15vh)/1.01 Anton,Impact,sans-serif;letter-spacing:-.025em;margin:.23em 0;transform:skew(-7deg);transform-origin:left bottom}
+.copy p{font-size:clamp(16px,1.42vw,25px);margin:0;color:#ededed}
+.caption{top:auto;bottom:18%;transform:none;display:none}
+.caption a{display:block;font-size:clamp(23px,3vw,54px);margin-top:12px;font-weight:600;letter-spacing:-.04em}
+.controls{position:absolute;inset:auto var(--pad) 4.5%;display:none;justify-content:space-between}
+.play .controls{display:flex}
+.down{gap:14px;text-transform:inherit;font:inherit;letter-spacing:inherit;min-height:44px}
+.track{position:absolute;left:50%;transform:translateX(-50%);width:29vw}
+.track button{flex:1;padding:20px 3px}
+.track button:after{content:'';display:block;height:2px;background:#ffffff59}
+.track button:hover:after,.track [aria-current=true]:after{background:var(--red)}
+.chapter{gap:10px}
+.chapter b{color:var(--red);font-size:15px}
+.chapter span{color:#bbb}
+.chapter strong{margin-left:10px}
+@media(max-aspect-ratio:6/5){
+.screen{background-size:140% auto;background-position:85% 63%}
+.copy{top:16%;transform:none}
+h1{font-size:min(14vw,10svh);margin:.21em 0}
+.copy p{font-size:16px}
+.caption{bottom:19%}
+}
+@media(max-width:850px){
+header{height:76px;font-size:13px}
+.brand svg{width:55px}.brand{font-size:9px;gap:5px}
+.book{gap:9px;padding:11px 15px}
+.label,.controls{font-size:9px}
+.track{top:-31px;width:101%}
+nav{gap:14px}
+}
+@media(max-width:620px){
+nav a+a{display:none}
+nav{font-size:12px}
+.label{gap:8px}.label:before{width:26px}
+.down{gap:7px}.chapter{gap:6px}.chapter strong{margin-left:2px}
+.controls{bottom:2.5%}
+.copy{top:15%}
+}
+@media(max-width:365px){.brand span{display:none}.book{padding:9px}.chapter strong{letter-spacing:.04em}}
+@media(max-height:500px){header{height:54px}.controls{bottom:0}.label{display:none}.copy{top:46%;transform:translateY(-50%)}.track{display:none}.copy p{font-size:13px}}
+@media(prefers-reduced-motion:reduce){#film.play{height:auto}.play .controls{display:none}}
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference){#film:not(.fallback){height:650vh}}
+.caption a:after,.ks-service [data-book] i:after{content:'';display:inline-block;width:.62em;height:.62em;margin-left:.45em;background:currentColor;clip-path:polygon(0 90%,75% 15%,17% 15%,17% 0,100% 0,100% 83%,85% 83%,85% 25%,10% 100%)}
+.caption{text-shadow:0 2px 6px black,0 1px 14px black}
+@media(min-aspect-ratio:6/5){.copy{top:47%}h1{font-size:min(7.5vw,15vh)}}

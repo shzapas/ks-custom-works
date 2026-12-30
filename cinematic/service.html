@@ -1,0 +1,109 @@
+<div class="ks-service">
+  <section id="services" aria-labelledby="ks-prices">
+    <h2 id="ks-prices">Услуги и цены</h2>
+    <div class="ks-filters" role="group" aria-label="Категории услуг" hidden>
+      <button type="button" data-price-filter="all" aria-pressed="true">Все</button>
+      <button type="button" data-price-filter="body" aria-pressed="false">Кузов</button>
+      <button type="button" data-price-filter="paint" aria-pressed="false">Покраска</button>
+      <button type="button" data-price-filter="finish" aria-pressed="false">Полировка и оптика</button>
+      <button type="button" data-price-filter="noise" aria-pressed="false">Шумоизоляция</button>
+    </div>
+    <ul class="ks-prices">
+      <li id="service-body" data-price-category="body">
+        <a href="#booking" data-book="body"><strong>Ремонт вмятин</strong><span>Восстанавливаем форму кузовных деталей после вмятин.</span><b>от 2 000 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-paint" data-price-category="paint">
+        <a href="#booking" data-book="paint"><strong>Покраска элемента</strong><span>Подбираем оттенок и окрашиваем отдельную деталь кузова.</span><b>от 15 000 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-optics" data-price-category="finish">
+        <a href="#booking" data-book="optics"><strong>Полировка и восстановление оптики</strong><span>Убираем помутнение и мелкие следы износа на фарах.</span><b>от 1 500 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-scratches" data-price-category="finish">
+        <a href="#booking" data-book="scratches"><strong>Удаление царапин</strong><span>Подбираем способ восстановления по глубине царапин.</span><b>от 2 000 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-geometry" data-price-category="body">
+        <a href="#booking" data-book="geometry"><strong>Восстановление геометрии кузова</strong><span>Исправляем деформации и перекосы кузова после ДТП.</span><b>от 20 000 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-weld" data-price-category="body">
+        <a href="#booking" data-book="weld"><strong>Сварочные работы</strong><span>Выполняем сварку кузова и меняем проржавевшие пороги.</span><b>от 5 000 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-bumper" data-price-category="paint">
+        <a href="#booking" data-book="bumper"><strong>Покраска бамперов</strong><span>Окрашиваем новые и восстановленные бамперы.</span><b>от 15 000 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-full-paint" data-price-category="paint">
+        <a href="#booking" data-book="full-paint"><strong>Покраска автомобиля в круг</strong><span>Готовим кузов и окрашиваем все наружные элементы.</span><b>от 200 000 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-polish" data-price-category="finish">
+        <a href="#booking" data-book="polish"><strong>Полировка элемента</strong><span>Возвращаем блеск и убираем мелкие потёртости на детали.</span><b>от 1 500 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-noise-doors" data-price-category="noise">
+        <a href="#booking" data-book="noise-doors"><strong>Шумоизоляция дверей</strong><span>Снижаем шум с улицы и вибрацию дверных панелей.</span><b>от 7 000 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-noise-roof" data-price-category="noise">
+        <a href="#booking" data-book="noise-roof"><strong>Шумоизоляция крыши</strong><span>Уменьшаем шум дождя и вибрацию крыши.</span><b>от 3 000 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-noise-full" data-price-category="noise">
+        <a href="#booking" data-book="noise-full"><strong>Комплексная шумоизоляция</strong><span>Обрабатываем салон целиком для акустического комфорта.</span><b>от 25 000 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-noise-single" data-price-category="noise">
+        <a href="#booking" data-book="noise-single"><strong>Шумоизоляция одной арки или двери</strong><span>Обрабатываем одну колесную арку или дверь.</span><b>от 2 500 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-noise-trunk" data-price-category="noise">
+        <a href="#booking" data-book="noise-trunk"><strong>Шумоизоляция багажника</strong><span>Снижаем шум и вибрации в задней части салона.</span><b>от 6 500 ₽</b><i aria-hidden="true"></i></a>
+      </li>
+      <li id="service-tuning" data-price-category="body">
+        <a href="#booking" data-book="tuning"><strong>Тюнинг</strong><span>Обсуждаем идею и подбираем решения под конкретный автомобиль.</span><b>По оценке</b><i aria-hidden="true"></i></a>
+      </li>
+    </ul>
+    <p>Итоговая стоимость зависит от автомобиля и объёма работ.</p>
+  </section>
+  <section id="booking" aria-labelledby="ks-request">
+    <div>
+      <h2 id="ks-request">Запись<br>в мастерскую</h2>
+      <p>Демоверсия. Здесь можно составить черновик. Сайт не отправляет заявки и не сохраняет данные.</p>
+    </div>
+    <div id="booking-form" role="group" aria-label="Черновик обращения" hidden>
+      <div class="ks-pair">
+        <label>Имя (по желанию)<input name="name" autocomplete="off" maxlength="70"></label>
+        <label>Телефон (по желанию)<input name="phone" type="tel" autocomplete="off" maxlength="24"></label>
+      </div>
+      <label>Автомобиль<input name="vehicle" placeholder="Марка и модель" maxlength="90" autocomplete="off"></label>
+      <label>Услуга
+        <select name="service">
+          <option value="other">Нужна консультация</option>
+            <option value="body">Ремонт вмятин</option>
+            <option value="paint">Покраска элемента</option>
+            <option value="optics">Полировка и восстановление оптики</option>
+            <option value="scratches">Удаление царапин</option>
+            <option value="geometry">Восстановление геометрии кузова</option>
+            <option value="weld">Сварочные работы</option>
+            <option value="bumper">Покраска бамперов</option>
+            <option value="full-paint">Покраска автомобиля в круг</option>
+            <option value="polish">Полировка элемента</option>
+            <option value="noise-doors">Шумоизоляция дверей</option>
+            <option value="noise-roof">Шумоизоляция крыши</option>
+            <option value="noise-full">Комплексная шумоизоляция</option>
+            <option value="noise-single">Шумоизоляция одной арки или двери</option>
+            <option value="noise-trunk">Шумоизоляция багажника</option>
+            <option value="tuning">Тюнинг</option>
+        </select>
+      </label>
+      <label>Что нужно сделать (по желанию)<textarea name="notes" rows="2" maxlength="700" placeholder="Например, вмятина на правой двери"></textarea></label>
+      <label>Текст обращения<textarea id="contact-text" rows="4" readonly></textarea></label>
+      <button type="button" id="copy-contact">Скопировать текст</button>
+      <span role="status" id="booking-status"></span>
+    </div>
+    <noscript>Связаться с мастерской можно по телефону или через VK.</noscript>
+  </section>
+  <section id="contacts" aria-labelledby="ks-address">
+    <div>
+      <h2 id="ks-address">Контакты</h2>
+      <p>Братск, ГСК «Берёзка», гараж 156</p>
+    </div>
+    <div class="ks-links">
+      <a href="tel:+79836903746">+7 (983) 690-37-46</a>
+      <a href="https://vk.me/ks_custom_works" target="_blank" rel="noopener noreferrer">Чат мастерской в VK</a>
+      <a href="https://vk.ru/ks_custom_works" target="_blank" rel="noopener noreferrer">Сообщество VK</a>
+    </div>
+  </section>
+</div>
