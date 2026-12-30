@@ -84,17 +84,21 @@ function render(c,w,h,p,intro){
   for(const {kind,enter,exit,t,count} of layers){
     const lens=kind==='lamp',wheel=kind==='brake'
     const focus=ease(.196,.258,p)
-    const open=wheel?Math.min(enter,1-ease(.736,.815,p)):lens?.24*enter+.76*focus:enter
+    const open=wheel?Math.min(ease(.635,.679,p),1-ease(.752,.813,p)):lens?.24*enter+.76*focus:enter
     const img=player.sample({kind,t,count},open)
     c.save()
     if(lens){
       c.rotate(-.59*(1-focus));c.scale(1,morph(.62,focus))
       c.globalAlpha=ease(.158,.217,p)
     }
-    const ratio=wheel?1-.29*ease(.71,.804,p):1
-    if(wheel)c.rotate(.13*exit)
+    // The photographed caliper is 40 source pixels right of the hub.
+    const dock=ease(.716,.781,p)
+    const ratio=wheel?1-.33*dock:1
+    if(wheel)c.rotate(-.07*dock)
+    if(kind==='turbo'&&p>.655)c.globalAlpha=1-ease(.655,.682,p)
     if(veil<1)c.globalCompositeOperation='screen'
-    register(c,img,rad,ratio,.12*ease(.22,.48,p)-.12*ease(.62,.8,p))
+    const projected=wheel?mix(rad,zoom*79,dock):rad
+    register(c,img,projected,ratio,.12*ease(.22,.48,p)-.12*ease(.62,.8,p))
     if(lens){
       glass(c,rad,focus)
       light(c,0,0,rad*1.14,.91*ease(.155,.205,p)*(1-ease(.21,.272,p)))
@@ -102,7 +106,7 @@ function render(c,w,h,p,intro){
     }
     c.restore()
     if(!lens&&enter<1){
-      reflection(c,rad,enter,.39)
+      reflection(c,rad,wheel?ease(.642,.683,p):enter,wheel?.58:.39)
       glass(c,rad*enter*1.65,enter)
     }
   }
@@ -114,6 +118,15 @@ function render(c,w,h,p,intro){
   }
   if(veil>0){
     // Cool spill behind the open housing, warm rim on the returning brake.
+    const cutaway=ease(.373,.42,p)*(1-ease(.462,.51,p))
+    if(cutaway){
+      // A soft contact shadow and rim track the crank as the camera passes the cutaway.
+      const x=.29*rad,y=-.21*rad
+      const shade=c.createRadialGradient(x,y,0,x,y,rad*.66)
+      shade.addColorStop(0,'rgba(1,8,11,'+.46*cutaway+')');shade.addColorStop(1,'rgba(0,0,0,0)')
+      c.fillStyle=shade;c.fillRect(x-rad,y-rad,rad*2,rad*2)
+      light(c,.58*rad,-.86*rad,.58*rad,.20*cutaway,'213,231,236')
+    }
     const sweep=ease(.30,.75,p)
     light(c,m*(.51-.95*sweep),-.43*m,.55*m,.12*veil,'165,190,202')
   }

@@ -47,7 +47,11 @@ export function sequence(atlas,request,timeline=tracks,columns=10){
     if(x>first){ctx.globalAlpha=x-first;frame(first+1);ctx.globalAlpha=1}
     return full
   }
-  return {draw,prepare,dispose(){closed=true;clearTimeout(timer);cache.clear()}}
+  function sharp({kind,t,count}){
+    const x=t*(count-1)
+    return cache.has(kind+Math.floor(x))&&cache.has(kind+Math.ceil(x))
+  }
+  return {draw,prepare,sharp,dispose(){closed=true;clearTimeout(timer);cache.clear()}}
 }
 // A real shader workload and readback measure render cost before loading Three.
 export function probe(canvas){
@@ -84,7 +88,7 @@ export async function adaptive(host,atlas,request,mode='auto'){
   const canvas=document.createElement('canvas')
   canvas.width=canvas.height=320
   canvas.className='gpu';canvas.hidden=true;host.append(canvas)
-  const layer=surface(704)
+  const fullLayer=surface(704),previewLayer=surface(288)
   let live=null,lost=false,disposed=false,samples=[],resolution=768,prior=0
   host.dataset.quality='lite'
   const quality=()=>lost||!live?'lite':live.high?'ultra':'balanced'
@@ -130,6 +134,7 @@ export async function adaptive(host,atlas,request,mode='auto'){
     host.dataset.detail='full'
   }
   function sample(track,open){
+    const layer=(live&&!lost)||fallback.sharp(track)?fullLayer:previewLayer
     const side=layer.canvas.width
     let done=false
     if(live&&!lost){
@@ -144,5 +149,5 @@ export async function adaptive(host,atlas,request,mode='auto'){
     if(open<1)mask(layer,open,.25)
     return layer.canvas
   }
-  return {begin,sample,task,dispose(){disposed=true;live?.dispose();fallback.dispose();canvas.remove();layer.canvas.width=1}}
+  return {begin,sample,task,dispose(){disposed=true;live?.dispose();fallback.dispose();canvas.remove();fullLayer.canvas.width=previewLayer.canvas.width=1}}
 }

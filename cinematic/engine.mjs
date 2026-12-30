@@ -21,15 +21,25 @@ export function iris(ctx,r,draw){
   draw()
   ctx.restore()
 }
+// Cache only a bounded set of radial falloffs. Intensity remains dynamic.
+const lights=new Map()
 export function light(ctx,x,y,r,power,color='206,232,255'){
-  if(power<=0)return
-  const g=ctx.createRadialGradient(x,y,0,x,y,r)
-  for(const [a,b] of [[0,1],[.12,.52],[.35,.17],[1,0]])
-    g.addColorStop(a,'rgba('+color+','+power*b+')')
+  if(power<.001||r<=0)return
+  if(!lights.has(color)){
+    const map=document.createElement('canvas')
+    map.width=map.height=192
+    const c=map.getContext('2d')
+    const gradient=c.createRadialGradient(96,96,0,96,96,96)
+    for(const [a,b] of [[0,1],[.12,.52],[.35,.17],[1,0]])
+      gradient.addColorStop(a,'rgba('+color+','+b+')')
+    c.fillStyle=gradient;c.fillRect(0,0,192,192)
+    if(lights.size>=12)lights.delete(lights.keys().next().value)
+    lights.set(color,map)
+  }
   ctx.save()
   ctx.globalCompositeOperation='lighter'
-  ctx.fillStyle=g
-  ctx.fillRect(x-r,y-r,2*r,2*r)
+  ctx.globalAlpha*=Math.min(power,1)
+  ctx.drawImage(lights.get(color),x-r,y-r,2*r,2*r)
   ctx.restore()
 }
 export async function preload(src){
