@@ -17,7 +17,7 @@ export function portal(x,y,r,width,height,t){
 export function pass(c,w,h,t,left,right,tilt=.12){
   if(t<=0)return left()
   if(t>=1)return right()
-  const b=.10*w,s=tilt*h,x=mix(-s-b,w+s+b,ease(0,1,t))
+  const b=.10*w,s=tilt*h,x=mix(-Math.abs(s)-b,w+Math.abs(s)+b,ease(0,1,t))
   left()
   c.save();c.beginPath();c.moveTo(0,0);c.lineTo(x+s,0);c.lineTo(x,h);c.lineTo(0,h);c.clip();right();c.restore()
   c.save();c.transform(1,0,-tilt,1,x+s,0)
