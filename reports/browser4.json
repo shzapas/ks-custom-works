@@ -1,0 +1,1261 @@
+{
+  "results": [
+    {
+      "id": "chromium-390-film",
+      "version": "161.0.8219.4",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [
+          {
+            "round": 1,
+            "settleMs": [
+              309.7,
+              447.9
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 258,
+            "misses": 92,
+            "failures": 0
+          },
+          {
+            "round": 2,
+            "settleMs": [
+              220.3,
+              303.2
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 481,
+            "misses": 109,
+            "failures": 0
+          },
+          {
+            "round": 3,
+            "settleMs": [
+              385.3,
+              175.3
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 706,
+            "misses": 121,
+            "failures": 0
+          },
+          {
+            "round": 4,
+            "settleMs": [
+              404.2,
+              397
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 931,
+            "misses": 135,
+            "failures": 0
+          },
+          {
+            "round": 5,
+            "settleMs": [
+              314.1,
+              550.5
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 1157,
+            "misses": 145,
+            "failures": 0
+          },
+          {
+            "round": 6,
+            "settleMs": [
+              256.5,
+              243.4
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 1385,
+            "misses": 156,
+            "failures": 0
+          },
+          {
+            "round": 7,
+            "settleMs": [
+              204.1,
+              561.3
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 1612,
+            "misses": 168,
+            "failures": 0
+          },
+          {
+            "round": 8,
+            "settleMs": [
+              154.7,
+              368.5
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 1839,
+            "misses": 181,
+            "failures": 0
+          },
+          {
+            "round": 9,
+            "settleMs": [
+              363.8,
+              407.9
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 2064,
+            "misses": 195,
+            "failures": 0
+          },
+          {
+            "round": 10,
+            "settleMs": [
+              310.7,
+              371.7
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 2292,
+            "misses": 209,
+            "failures": 0
+          }
+        ],
+        "stopsMs": [
+          250,
+          331.9,
+          320.2,
+          403,
+          361.2,
+          380.2,
+          224,
+          189.9,
+          580.5
+        ],
+        "uniqueFrameIndices": 33,
+        "sampled": 101,
+        "minPeak": 222,
+        "minMean": 16.993272569444443,
+        "maxBuffer": 14,
+        "maxMAE": 0.6063368055555556,
+        "repeats": 27,
+        "failures": 0,
+        "skipped": 3181,
+        "misses": 231
+      },
+      "orientation": [
+        {
+          "width": 844,
+          "height": 390,
+          "progress": "0.5001021",
+          "frame": "0.5000000",
+          "buffer": "14",
+          "capacity": "14"
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "progress": "0.5001021",
+          "frame": "0.5000000",
+          "buffer": "14",
+          "capacity": "14"
+        }
+      ],
+      "booking": true
+    },
+    {
+      "id": "chromium-1440-film",
+      "version": "161.0.8219.4",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "ultra",
+        "cycles": [],
+        "stopsMs": [
+          350.1,
+          609.4,
+          456.9,
+          400.4,
+          310.1,
+          311.7,
+          518.5,
+          564.4
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 247,
+        "minMean": 27.79839409722222,
+        "maxBuffer": 22,
+        "maxMAE": 0.9483506944444444,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 220,
+        "misses": 16
+      },
+      "booking": true
+    },
+    {
+      "id": "chromium-320-film",
+      "version": "161.0.8219.4",
+      "width": 320,
+      "height": 568,
+      "dpr": 2,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          241,
+          149.9,
+          353.7,
+          159.2,
+          237.6,
+          225.5,
+          133.5,
+          280.6
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 248,
+        "minMean": 19.79470486111111,
+        "maxBuffer": 14,
+        "maxMAE": 0.9474826388888888,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 213,
+        "misses": 20
+      },
+      "booking": true
+    },
+    {
+      "id": "chromium-375-film",
+      "version": "161.0.8219.4",
+      "width": 375,
+      "height": 667,
+      "dpr": 2,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          303.5,
+          202.2,
+          207.4,
+          207.8,
+          180.2,
+          265.6,
+          201.1,
+          200.3
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 249,
+        "minMean": 19.680772569444443,
+        "maxBuffer": 14,
+        "maxMAE": 0.5473090277777778,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 214,
+        "misses": 24
+      }
+    },
+    {
+      "id": "chromium-428-film",
+      "version": "161.0.8219.4",
+      "width": 428,
+      "height": 926,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          345.2,
+          163.1,
+          201,
+          368.2,
+          405.9,
+          398.4,
+          322.3,
+          627.6
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 229,
+        "minMean": 16.981119791666668,
+        "maxBuffer": 14,
+        "maxMAE": 0.5349392361111112,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 214,
+        "misses": 20
+      }
+    },
+    {
+      "id": "chromium-430-film",
+      "version": "161.0.8219.4",
+      "width": 430,
+      "height": 932,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          580.9,
+          339.8,
+          298.8,
+          303.4,
+          285,
+          314.2,
+          372.6,
+          736.3
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 229,
+        "minMean": 16.95659722222222,
+        "maxBuffer": 14,
+        "maxMAE": 0.4592013888888889,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 215,
+        "misses": 16
+      }
+    },
+    {
+      "id": "chromium-360-film",
+      "version": "161.0.8219.4",
+      "width": 360,
+      "height": 800,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          555.7,
+          277.1,
+          182.9,
+          421.8,
+          352.5,
+          606,
+          312.5,
+          522.6
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 229,
+        "minMean": 16.55316840277778,
+        "maxBuffer": 14,
+        "maxMAE": 0.4069010416666667,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 212,
+        "misses": 18
+      }
+    },
+    {
+      "id": "chromium-390-noGL",
+      "version": "161.0.8219.4",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          289.9,
+          297.6,
+          214.8,
+          322.9,
+          317.8,
+          482.4,
+          351.7,
+          349.2
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 229,
+        "minMean": 16.993272569444443,
+        "maxBuffer": 14,
+        "maxMAE": 0.478515625,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 215,
+        "misses": 16
+      },
+      "blockedGL": 0,
+      "booking": true
+    },
+    {
+      "id": "chromium-390-reduced",
+      "version": "161.0.8219.4",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "travel": 0,
+      "booking": true
+    },
+    {
+      "id": "webkit-390-film",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [
+          {
+            "round": 1,
+            "settleMs": [
+              993,
+              372
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 212,
+            "misses": 52,
+            "failures": 0
+          },
+          {
+            "round": 2,
+            "settleMs": [
+              465,
+              399
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 435,
+            "misses": 66,
+            "failures": 0
+          },
+          {
+            "round": 3,
+            "settleMs": [
+              352,
+              449
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 659,
+            "misses": 80,
+            "failures": 0
+          },
+          {
+            "round": 4,
+            "settleMs": [
+              338,
+              318
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 883,
+            "misses": 94,
+            "failures": 0
+          },
+          {
+            "round": 5,
+            "settleMs": [
+              322,
+              716
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 1107,
+            "misses": 108,
+            "failures": 0
+          },
+          {
+            "round": 6,
+            "settleMs": [
+              526,
+              479
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 1331,
+            "misses": 122,
+            "failures": 0
+          },
+          {
+            "round": 7,
+            "settleMs": [
+              449,
+              259
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 1555,
+            "misses": 136,
+            "failures": 0
+          },
+          {
+            "round": 8,
+            "settleMs": [
+              442,
+              395
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 1779,
+            "misses": 150,
+            "failures": 0
+          },
+          {
+            "round": 9,
+            "settleMs": [
+              483,
+              559
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 2003,
+            "misses": 164,
+            "failures": 0
+          },
+          {
+            "round": 10,
+            "settleMs": [
+              358,
+              215
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 2227,
+            "misses": 178,
+            "failures": 0
+          }
+        ],
+        "stopsMs": [
+          718,
+          343,
+          480,
+          497,
+          309,
+          374,
+          386,
+          434,
+          622
+        ],
+        "uniqueFrameIndices": 26,
+        "sampled": 101,
+        "minPeak": 206,
+        "minMean": 17.143446180555557,
+        "maxBuffer": 14,
+        "maxMAE": 0.4409722222222222,
+        "repeats": 27,
+        "failures": 0,
+        "skipped": 2645,
+        "misses": 194
+      },
+      "orientation": [
+        {
+          "width": 844,
+          "height": 390,
+          "progress": "0.4998979",
+          "frame": "0.5000000",
+          "buffer": "14",
+          "capacity": "14"
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "progress": "0.4998979",
+          "frame": "0.5000000",
+          "buffer": "14",
+          "capacity": "14"
+        }
+      ],
+      "booking": true
+    },
+    {
+      "id": "webkit-1440-film",
+      "version": "27.2",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "ultra",
+        "cycles": [],
+        "stopsMs": [
+          446,
+          337,
+          690,
+          446,
+          439,
+          242,
+          360,
+          636
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 248,
+        "minMean": 28.25173611111111,
+        "maxBuffer": 22,
+        "maxMAE": 0.8587239583333334,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 221,
+        "misses": 9
+      },
+      "booking": true
+    },
+    {
+      "id": "webkit-320-film",
+      "version": "27.2",
+      "width": 320,
+      "height": 568,
+      "dpr": 2,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          306,
+          244,
+          322,
+          233,
+          216,
+          192,
+          149,
+          543
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 241,
+        "minMean": 19.96636284722222,
+        "maxBuffer": 14,
+        "maxMAE": 0.5844184027777778,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 220,
+        "misses": 10
+      },
+      "booking": true
+    },
+    {
+      "id": "webkit-375-film",
+      "version": "27.2",
+      "width": 375,
+      "height": 667,
+      "dpr": 2,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          528,
+          457,
+          970,
+          344,
+          461,
+          243,
+          267,
+          520
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 247,
+        "minMean": 19.899088541666668,
+        "maxBuffer": 14,
+        "maxMAE": 0.818359375,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 221,
+        "misses": 8
+      }
+    },
+    {
+      "id": "webkit-428-film",
+      "version": "27.2",
+      "width": 428,
+      "height": 926,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          1695,
+          1514,
+          1402,
+          840,
+          896,
+          957,
+          1063,
+          1525
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 230,
+        "minMean": 17.14040798611111,
+        "maxBuffer": 14,
+        "maxMAE": 0.4431423611111111,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 222,
+        "misses": 9
+      }
+    },
+    {
+      "id": "webkit-430-film",
+      "version": "27.2",
+      "width": 430,
+      "height": 932,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          1002,
+          876,
+          1118,
+          902,
+          905,
+          782,
+          818,
+          1005
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 229,
+        "minMean": 17.104817708333332,
+        "maxBuffer": 14,
+        "maxMAE": 0.7306857638888888,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 222,
+        "misses": 9
+      }
+    },
+    {
+      "id": "webkit-360-film",
+      "version": "27.2",
+      "width": 360,
+      "height": 800,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          1120,
+          882,
+          722,
+          503,
+          522,
+          696,
+          456,
+          603
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 230,
+        "minMean": 16.70941840277778,
+        "maxBuffer": 14,
+        "maxMAE": 0.7367621527777778,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 222,
+        "misses": 8
+      }
+    },
+    {
+      "id": "webkit-390-noGL",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          876,
+          887,
+          644,
+          541,
+          583,
+          461,
+          435,
+          887
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 230,
+        "minMean": 17.143446180555557,
+        "maxBuffer": 14,
+        "maxMAE": 0.4409722222222222,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 222,
+        "misses": 9
+      },
+      "blockedGL": 0,
+      "booking": true
+    },
+    {
+      "id": "webkit-390-reduced",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "travel": 0,
+      "booking": true
+    },
+    {
+      "id": "firefox-390-film",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [
+          {
+            "round": 1,
+            "settleMs": [
+              164,
+              142
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 249,
+            "misses": 82,
+            "failures": 0
+          },
+          {
+            "round": 2,
+            "settleMs": [
+              169,
+              97
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 472,
+            "misses": 99,
+            "failures": 0
+          },
+          {
+            "round": 3,
+            "settleMs": [
+              116,
+              101
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 700,
+            "misses": 115,
+            "failures": 0
+          },
+          {
+            "round": 4,
+            "settleMs": [
+              144,
+              168
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 923,
+            "misses": 132,
+            "failures": 0
+          },
+          {
+            "round": 5,
+            "settleMs": [
+              159,
+              127
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 1146,
+            "misses": 145,
+            "failures": 0
+          },
+          {
+            "round": 6,
+            "settleMs": [
+              161,
+              192
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 1369,
+            "misses": 163,
+            "failures": 0
+          },
+          {
+            "round": 7,
+            "settleMs": [
+              163,
+              160
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 1593,
+            "misses": 180,
+            "failures": 0
+          },
+          {
+            "round": 8,
+            "settleMs": [
+              162,
+              115
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 1815,
+            "misses": 196,
+            "failures": 0
+          },
+          {
+            "round": 9,
+            "settleMs": [
+              193,
+              134
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 2041,
+            "misses": 213,
+            "failures": 0
+          },
+          {
+            "round": 10,
+            "settleMs": [
+              198,
+              114
+            ],
+            "buffer": 14,
+            "capacity": 14,
+            "skipped": 2265,
+            "misses": 232,
+            "failures": 0
+          }
+        ],
+        "stopsMs": [
+          99,
+          158,
+          206,
+          249,
+          215,
+          190,
+          159,
+          145,
+          182
+        ],
+        "uniqueFrameIndices": 44,
+        "sampled": 101,
+        "minPeak": 217,
+        "minMean": 17.03862847222222,
+        "maxBuffer": 14,
+        "maxMAE": 0.7799479166666666,
+        "repeats": 27,
+        "failures": 0,
+        "skipped": 3420,
+        "misses": 255
+      },
+      "orientation": [
+        {
+          "width": 844,
+          "height": 390,
+          "progress": "0.5000000",
+          "frame": "0.5000000",
+          "buffer": "14",
+          "capacity": "14"
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "progress": "0.5000000",
+          "frame": "0.5000000",
+          "buffer": "14",
+          "capacity": "14"
+        }
+      ],
+      "booking": true
+    },
+    {
+      "id": "firefox-1440-film",
+      "version": "162.0.1",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "ultra",
+        "cycles": [],
+        "stopsMs": [
+          389,
+          237,
+          209,
+          241,
+          215,
+          145,
+          196,
+          253
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 247,
+        "minMean": 28.16254340277778,
+        "maxBuffer": 22,
+        "maxMAE": 0.7003038194444444,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 219,
+        "misses": 14
+      },
+      "booking": true
+    },
+    {
+      "id": "firefox-320-film",
+      "version": "162.0.1",
+      "width": 320,
+      "height": 568,
+      "dpr": 2,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          214,
+          166,
+          201,
+          218,
+          173,
+          226,
+          177,
+          203
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 249,
+        "minMean": 19.83832465277778,
+        "maxBuffer": 14,
+        "maxMAE": 0.7339409722222222,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 212,
+        "misses": 26
+      },
+      "booking": true
+    },
+    {
+      "id": "firefox-375-film",
+      "version": "162.0.1",
+      "width": 375,
+      "height": 667,
+      "dpr": 2,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          202,
+          170,
+          220,
+          248,
+          206,
+          267,
+          136,
+          208
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 248,
+        "minMean": 19.73198784722222,
+        "maxBuffer": 14,
+        "maxMAE": 0.8318142361111112,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 215,
+        "misses": 18
+      }
+    },
+    {
+      "id": "firefox-428-film",
+      "version": "162.0.1",
+      "width": 428,
+      "height": 926,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          243,
+          191,
+          185,
+          178,
+          214,
+          203,
+          160,
+          170
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 229,
+        "minMean": 17.028645833333332,
+        "maxBuffer": 14,
+        "maxMAE": 0.8266059027777778,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 214,
+        "misses": 21
+      }
+    },
+    {
+      "id": "firefox-430-film",
+      "version": "162.0.1",
+      "width": 430,
+      "height": 932,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          261,
+          471,
+          244,
+          275,
+          507,
+          280,
+          300,
+          519
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 229,
+        "minMean": 17.013020833333332,
+        "maxBuffer": 14,
+        "maxMAE": 0.7834201388888888,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 222,
+        "misses": 13
+      }
+    },
+    {
+      "id": "firefox-360-film",
+      "version": "162.0.1",
+      "width": 360,
+      "height": 800,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          222,
+          200,
+          191,
+          301,
+          165,
+          190,
+          175,
+          243
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 228,
+        "minMean": 16.606553819444443,
+        "maxBuffer": 14,
+        "maxMAE": 0.7198350694444444,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 219,
+        "misses": 19
+      }
+    },
+    {
+      "id": "firefox-390-noGL",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "trace": {
+        "frames": 121,
+        "mode": "balanced",
+        "cycles": [],
+        "stopsMs": [
+          201,
+          175,
+          208,
+          143,
+          194,
+          189,
+          175,
+          198
+        ],
+        "uniqueFrameIndices": 5,
+        "sampled": 9,
+        "minPeak": 228,
+        "minMean": 17.03862847222222,
+        "maxBuffer": 14,
+        "maxMAE": 0.8851996527777778,
+        "repeats": 4,
+        "failures": 0,
+        "skipped": 207,
+        "misses": 25
+      },
+      "blockedGL": 0,
+      "booking": true
+    },
+    {
+      "id": "firefox-390-reduced",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "travel": 0,
+      "booking": true
+    }
+  ]
+}

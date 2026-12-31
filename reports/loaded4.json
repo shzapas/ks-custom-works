@@ -1,0 +1,60 @@
+[
+  {
+    "state": {
+      "seen": 113,
+      "count": "121",
+      "mode": "ultra",
+      "buffer": "22",
+      "pending": "0",
+      "capacity": "22",
+      "skipped": "7",
+      "misses": "1",
+      "failures": "0",
+      "progress": "0.9957575",
+      "frame": "0.9916667",
+      "ready": "true"
+    },
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1,
+    "seconds": 10.008813,
+    "counts": {
+      "beginMovie": 1,
+      "DrawFrame": 340,
+      "Display::DrawAndSwap": 340,
+      "DroppedFrame": 259,
+      "DirectRenderer::DrawFrame": 340,
+      "EndActivateToSubmitCompositorFrame": 679
+    },
+    "swapsPerSecond": 33.97006218419707
+  },
+  {
+    "state": {
+      "seen": 115,
+      "count": "121",
+      "mode": "balanced",
+      "buffer": "14",
+      "pending": "0",
+      "capacity": "14",
+      "skipped": "6",
+      "misses": "1",
+      "failures": "0",
+      "progress": "0.9964628",
+      "frame": "1.0000000",
+      "ready": "true"
+    },
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 3,
+    "seconds": 10.007397,
+    "counts": {
+      "beginMovie": 1,
+      "DroppedFrame": 367,
+      "DrawFrame": 234,
+      "Display::DrawAndSwap": 233,
+      "DirectRenderer::DrawFrame": 233,
+      "EndActivateToSubmitCompositorFrame": 466
+    },
+    "swapsPerSecond": 23.28277772931363
+  }
+]
