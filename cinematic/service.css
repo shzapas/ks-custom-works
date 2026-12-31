@@ -97,3 +97,35 @@
   .ks-service .ks-prices b { grid-row: 3; text-align: left; font-size: 18px }
   .ks-service .ks-prices i { grid-row: 1; grid-column: 2 }
 }
+
+/* Local catalogue and draft */
+.ks-service{padding-inline:var(--pad);background:#090b0b;padding-bottom:env(safe-area-inset-bottom)}
+.ks-service section{border-color:#ffffff30}
+.ks-service .label{margin-bottom:24px;color:#d9dedb;font-size:11px}
+.ks-service .label span{color:white;letter-spacing:.06em}
+.ks-service .ks-filters{margin-top:30px}
+.ks-service .ks-filters button{font-size:15px}
+.ks-service .ks-prices li{scroll-margin-top:125px}
+.ks-service .ks-prices li:target,.ks-service .ks-prices li:focus-within{background:#151c1a;box-shadow:0 0 0 10px #151c1a}
+.ks-service .ks-prices li:hover{background:#101615}
+.ks-service .ks-prices a{padding-block:clamp(20px,2vw,34px)}
+.ks-service .ks-prices strong{font-weight:500}
+.ks-service .ks-prices i{transition:transform .18s}
+.ks-service a:hover i{transform:translate(2px,-2px)}
+.ks-service :is(input, select, textarea){background:#101313;border-color:#404545;border-radius:4px}
+.ks-service :is(input, select, textarea):focus{outline:1px solid white;outline-offset:1px}
+.ks-service #copy-contact{border-radius:30px;color:white;background:#bf291f}
+.ks-service #copy-contact:hover{background:white;color:#101313}
+.ks-service .chat{width:max-content;border-bottom:1px solid #777;padding-bottom:5px}
+.ks-service #booking-status:empty{display:none}
+.ks-service .ks-links a:not(:first-child){color:#e2e7e5;border-top:1px solid #333;width:100%;padding-block:17px;justify-content:space-between}
+.ks-service .ks-links a:not(:first-child):after{content:'';color:var(--red);font-size:21px}
+#contacts{padding-bottom:max(90px,12vw)}
+@media(max-width:600px){
+ .ks-service .label{font-size:9px;margin-bottom:16px}
+ .ks-service .ks-filters{gap:4px 17px}
+ .ks-service .ks-prices span{font-size:14px}
+ .ks-service .ks-prices b{font-size:16px;color:#d2dad6}
+}
+@media(prefers-reduced-motion:reduce){.ks-service .ks-prices i{transition:none}}
+.ks-service .ks-links a:not(:first-child):after{background:var(--red)}

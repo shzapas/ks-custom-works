@@ -1,6 +1,6 @@
 <div class="ks-service">
   <section id="services" aria-labelledby="ks-prices">
-    <h2 id="ks-prices">Услуги и цены</h2>
+    <div class="label"><span>01</span> Кузовной ремонт и уход</div><h2 id="ks-prices">Услуги и цены</h2>
     <div class="ks-filters" role="group" aria-label="Категории услуг" hidden>
       <button type="button" data-price-filter="all" aria-pressed="true">Все</button>
       <button type="button" data-price-filter="body" aria-pressed="false">Кузов</button>
@@ -59,8 +59,8 @@
   </section>
   <section id="booking" aria-labelledby="ks-request">
     <div>
-      <h2 id="ks-request">Запись<br>в мастерскую</h2>
-      <p>Демоверсия. Здесь можно составить черновик. Сайт не отправляет заявки и не сохраняет данные.</p>
+      <div class="label"><span>02</span> Ваша очередь</div><h2 id="ks-request">Запись<br>в мастерскую</h2>
+      <p>Демоверсия. Составьте обращение, скопируйте его и отправьте мастеру в VK. Сайт не отправляет заявки и не сохраняет данные.</p>
     </div>
     <div id="booking-form" role="group" aria-label="Черновик обращения" hidden>
       <div class="ks-pair">
@@ -91,13 +91,14 @@
       <label>Что нужно сделать (по желанию)<textarea name="notes" rows="2" maxlength="700" placeholder="Например, вмятина на правой двери"></textarea></label>
       <label>Текст обращения<textarea id="contact-text" rows="4" readonly></textarea></label>
       <button type="button" id="copy-contact">Скопировать текст</button>
+      <a class="chat" href="https://vk.me/ks_custom_works" target="_blank" rel="noopener noreferrer">Открыть чат в VK</a>
       <span role="status" id="booking-status"></span>
     </div>
     <noscript>Связаться с мастерской можно по телефону или через VK.</noscript>
   </section>
   <section id="contacts" aria-labelledby="ks-address">
     <div>
-      <h2 id="ks-address">Контакты</h2>
+      <div class="label"><span>03</span> Братск</div><h2 id="ks-address">Контакты</h2>
       <p>Братск, ГСК «Берёзка», гараж 156</p>
     </div>
     <div class="ks-links">
