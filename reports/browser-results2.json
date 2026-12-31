@@ -1,0 +1,3546 @@
+{
+  "signature": {
+    "index.html": "7986d6461c9d2180ead149063df60091824fe82731e2c642c764fa804c13c7ca",
+    "film.css": "d8c5adf3088821bc77f8379d7e579a3b7b9f68e053a2876c8f1dfd03816e5482",
+    "engine.mjs": "d22bf20bb98406c0abbd0987587a13ab40e9b70d2d18ef2b513ea97cefbba1d7",
+    "runtime.mjs": "f845041bba9bdd68380a94b3f2a3ef251d169e57a5cc88b99092725af762dc80",
+    "film.mjs": "5543dcddc2db2ed4228ae3ef9e0ba6a6b6d569aa69a845d6fd0a2b529cf24320",
+    "transitions.mjs": "4c3ecb91418cafe0acef759f64cd2ec94034e3c8b85bd0f28c3b403204147f7d",
+    "atlas.webp": "00fe56824178cb643f8225a0d74ea93ac163f6acc2acee4106a4513dc4d42799"
+  },
+  "points": [
+    0,
+    0.21,
+    0.27,
+    0.32,
+    0.38,
+    0.43,
+    0.53,
+    0.59,
+    0.62,
+    0.73,
+    0.85,
+    1
+  ],
+  "results": [
+    {
+      "id": "chromium-1440-film",
+      "version": "161.0.8219.4",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 233,
+          "mean": 20.66,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 21.86,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 26.08,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 233,
+          "detail": "full",
+          "mean": 27.51,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 69.11,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 231,
+          "detail": "full",
+          "mean": 61.27,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 230,
+          "detail": "full",
+          "mean": 18.98,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 65.09,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 247,
+          "detail": "full",
+          "mean": 39.03,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 232,
+          "detail": "full",
+          "mean": 37.7,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 247,
+          "detail": "full",
+          "mean": 23.85,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 250,
+          "detail": "full",
+          "mean": 30.61,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.444,
+        0.487,
+        0.552,
+        0.239,
+        0.403,
+        0.529,
+        0.557,
+        0.224
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "full",
+        "mean": 69.09,
+        "mae": 0.529,
+        "chapter": "03"
+      },
+      "resume": {
+        "held": true,
+        "peak": 255,
+        "detail": "full",
+        "mean": 65.09,
+        "mae": 0.642,
+        "chapter": "05"
+      },
+      "navigation": true,
+      "reloadMAE": 0.617
+    },
+    {
+      "id": "chromium-390-film",
+      "version": "161.0.8219.4",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 239,
+          "mean": 9.46,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 12.27,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 23.06,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 231,
+          "detail": "full",
+          "mean": 24.82,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 60.72,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 219,
+          "detail": "full",
+          "mean": 46.93,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 232,
+          "detail": "full",
+          "mean": 12.56,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 60.01,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 237,
+          "detail": "full",
+          "mean": 37.76,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 236,
+          "detail": "full",
+          "mean": 36.84,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 243,
+          "detail": "full",
+          "mean": 17.53,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 245,
+          "detail": "full",
+          "mean": 34.65,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.162,
+        0.872,
+        0.354
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "full",
+        "mean": 60.77,
+        "mae": 1.162,
+        "chapter": "03"
+      },
+      "resume": {
+        "held": true,
+        "peak": 255,
+        "detail": "full",
+        "mean": 60,
+        "mae": 0.662,
+        "chapter": "05"
+      },
+      "orientation": [
+        {
+          "peak": 231,
+          "detail": "full",
+          "mean": 28.34,
+          "mae": 38.49,
+          "chapter": "05"
+        },
+        {
+          "peak": 255,
+          "detail": "full",
+          "mean": 60.75,
+          "mae": 1.978,
+          "chapter": "03"
+        }
+      ],
+      "reloadMAE": 0.699
+    },
+    {
+      "id": "chromium-375-film",
+      "version": "161.0.8219.4",
+      "width": 375,
+      "height": 667,
+      "dpr": 2,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 237,
+          "mean": 11.26,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 15.19,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 26.48,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 247,
+          "detail": "atlas",
+          "mean": 30.94,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 73.28,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 216,
+          "detail": "atlas",
+          "mean": 56.5,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 244,
+          "detail": "atlas",
+          "mean": 14.76,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 72.2,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 238,
+          "detail": "atlas",
+          "mean": 45.74,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 242,
+          "detail": "atlas",
+          "mean": 44.1,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 229,
+          "detail": "atlas",
+          "mean": 21.24,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 250,
+          "detail": "atlas",
+          "mean": 32.04,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.269,
+        0.354,
+        0.377,
+        0.468,
+        0.191,
+        0.867,
+        1.295,
+        1.798,
+        0.7
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 73.34,
+        "mae": 1.295,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "chromium-428-film",
+      "version": "161.0.8219.4",
+      "width": 428,
+      "height": 926,
+      "dpr": 3,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 113,
+          "mean": 5.51,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 12.35,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 23.21,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 24.88,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 253,
+          "detail": "atlas",
+          "mean": 60.73,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 217,
+          "detail": "atlas",
+          "mean": 46.97,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 12.46,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 60.02,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 37.75,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 241,
+          "detail": "atlas",
+          "mean": 36.82,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 224,
+          "detail": "atlas",
+          "mean": 17.52,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 245,
+          "detail": "atlas",
+          "mean": 34.66,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0,
+        0,
+        0.532,
+        0.228,
+        0.346,
+        0.458,
+        0.583,
+        0.347
+      ],
+      "burst": {
+        "peak": 253,
+        "detail": "atlas",
+        "mean": 60.72,
+        "mae": 0.458,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "chromium-360-film",
+      "version": "161.0.8219.4",
+      "width": 360,
+      "height": 800,
+      "dpr": 3,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 141,
+          "mean": 6.11,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 12.2,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 21.73,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 246,
+          "detail": "atlas",
+          "mean": 24.7,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 59.92,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 217,
+          "detail": "atlas",
+          "mean": 44.9,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 233,
+          "detail": "atlas",
+          "mean": 12.11,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 58.83,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 36.94,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 242,
+          "detail": "atlas",
+          "mean": 35.62,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 17,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 249,
+          "detail": "atlas",
+          "mean": 32.88,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.051,
+        0.221,
+        0.223,
+        0.298,
+        0.114,
+        0.184,
+        0.264,
+        0.342,
+        0.197
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 59.92,
+        "mae": 0.264,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "chromium-412-film",
+      "version": "161.0.8219.4",
+      "width": 412,
+      "height": 915,
+      "dpr": 2.625,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 101,
+          "mean": 4.82,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 12.13,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 21.77,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 246,
+          "detail": "atlas",
+          "mean": 24.69,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 60.04,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 217,
+          "detail": "atlas",
+          "mean": 44.86,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 234,
+          "detail": "atlas",
+          "mean": 12.13,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 58.86,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 36.91,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 242,
+          "detail": "atlas",
+          "mean": 35.64,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 16.97,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 248,
+          "detail": "atlas",
+          "mean": 33.16,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.045,
+        0,
+        0,
+        0.652,
+        0.248,
+        0.425,
+        0.559,
+        0.819,
+        0.274
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 60.03,
+        "mae": 0.416,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "chromium-768-film",
+      "version": "161.0.8219.4",
+      "width": 768,
+      "height": 1024,
+      "dpr": 2,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 157,
+          "mean": 9.33,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 251,
+          "detail": "atlas",
+          "mean": 19.52,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 31.52,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 242,
+          "detail": "atlas",
+          "mean": 39.88,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 98.05,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 74.6,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 19.04,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 94.47,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 240,
+          "detail": "atlas",
+          "mean": 60.42,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 58.1,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 221,
+          "detail": "atlas",
+          "mean": 27.51,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 251,
+          "detail": "atlas",
+          "mean": 27.21,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.21,
+        0.438,
+        0.601,
+        0.852,
+        0.313
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 98.07,
+        "mae": 0.601,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "chromium-320-film",
+      "version": "161.0.8219.4",
+      "width": 320,
+      "height": 568,
+      "dpr": 2,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 255,
+          "mean": 12.07,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 15.18,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 26.62,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 246,
+          "detail": "atlas",
+          "mean": 31.05,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 73.34,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 217,
+          "detail": "atlas",
+          "mean": 56.38,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 14.8,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 72.44,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 45.75,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 240,
+          "detail": "atlas",
+          "mean": 44.14,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 228,
+          "detail": "atlas",
+          "mean": 21.33,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 249,
+          "detail": "atlas",
+          "mean": 32.07,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.15,
+        0.479
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 73.34,
+        "mae": 0,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "chromium-844-film",
+      "version": "161.0.8219.4",
+      "width": 844,
+      "height": 390,
+      "dpr": 3,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 255,
+          "mean": 21.67,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 28.27,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 21.63,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 240,
+          "detail": "atlas",
+          "mean": 20.91,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 51,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 230,
+          "detail": "atlas",
+          "mean": 46.01,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 14.75,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 48.31,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 247,
+          "detail": "atlas",
+          "mean": 29.2,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 234,
+          "detail": "atlas",
+          "mean": 28.2,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 240,
+          "detail": "atlas",
+          "mean": 17.88,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 251,
+          "detail": "atlas",
+          "mean": 27.08,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        0.985,
+        0,
+        0.287,
+        0.391,
+        0.186,
+        0.269,
+        0.33,
+        0.432,
+        0.269
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 51.07,
+        "mae": 0.58,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "chromium-390-reduced",
+      "version": "161.0.8219.4",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "travel": 0
+    },
+    {
+      "id": "chromium-1440-noGL",
+      "version": "161.0.8219.4",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 240,
+          "mean": 13.71,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 21.86,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 26.09,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 27.36,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 69.07,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 230,
+          "detail": "atlas",
+          "mean": 61.34,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 19.12,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 64.96,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 243,
+          "detail": "atlas",
+          "mean": 39,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 234,
+          "detail": "atlas",
+          "mean": 37.7,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 239,
+          "detail": "atlas",
+          "mean": 23.75,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 250,
+          "detail": "atlas",
+          "mean": 30.61,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.51,
+        0,
+        0,
+        0.23,
+        0.123,
+        0.229,
+        0.306,
+        0.34,
+        0.214
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 69.05,
+        "mae": 0.306,
+        "chapter": "03"
+      },
+      "blocked": 1
+    },
+    {
+      "id": "chromium-390-noJS",
+      "version": "161.0.8219.4",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": []
+    },
+    {
+      "id": "webkit-1440-film",
+      "version": "27.2",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 248,
+          "mean": 16.15,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 22.31,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 25.51,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 232,
+          "detail": "full",
+          "mean": 26.67,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 68.87,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 229,
+          "detail": "full",
+          "mean": 60.91,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 231,
+          "detail": "full",
+          "mean": 18.4,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 64.86,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 246,
+          "detail": "full",
+          "mean": 38.57,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 232,
+          "detail": "full",
+          "mean": 37.29,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 246,
+          "detail": "full",
+          "mean": 23.44,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 250,
+          "detail": "full",
+          "mean": 31.85,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0.494,
+        0.31,
+        0.286,
+        0.29,
+        0.342,
+        0.151,
+        0.251,
+        0.352,
+        0.434,
+        0.182
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "full",
+        "mean": 68.86,
+        "mae": 0.423,
+        "chapter": "03"
+      },
+      "resume": {
+        "held": true,
+        "peak": 255,
+        "detail": "full",
+        "mean": 64.81,
+        "mae": 0.529,
+        "chapter": "05"
+      },
+      "navigation": true,
+      "reloadMAE": 0.526
+    },
+    {
+      "id": "webkit-390-film",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 71,
+          "mean": 3.75,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 12.73,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 22.59,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 231,
+          "detail": "full",
+          "mean": 24.15,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 60.5,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 218,
+          "detail": "full",
+          "mean": 46.6,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 231,
+          "detail": "full",
+          "mean": 11.94,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 59.83,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 236,
+          "detail": "full",
+          "mean": 37.48,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 235,
+          "detail": "full",
+          "mean": 36.44,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 247,
+          "detail": "full",
+          "mean": 17.22,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 246,
+          "detail": "full",
+          "mean": 35.88,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "full",
+        "mean": 60.5,
+        "mae": 0,
+        "chapter": "03"
+      },
+      "resume": {
+        "held": true,
+        "peak": 255,
+        "detail": "full",
+        "mean": 59.83,
+        "mae": 0,
+        "chapter": "05"
+      },
+      "orientation": [
+        {
+          "peak": 231,
+          "detail": "full",
+          "mean": 27.94,
+          "mae": 38.564,
+          "chapter": "05"
+        },
+        {
+          "peak": 255,
+          "detail": "full",
+          "mean": 60.5,
+          "mae": 0,
+          "chapter": "03"
+        }
+      ],
+      "reloadMAE": 0
+    },
+    {
+      "id": "webkit-375-film",
+      "version": "27.2",
+      "width": 375,
+      "height": 667,
+      "dpr": 2,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 70,
+          "mean": 4.39,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 15.87,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 25.94,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 235,
+          "detail": "full",
+          "mean": 29.94,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 73.24,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 219,
+          "detail": "full",
+          "mean": 56.25,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 245,
+          "detail": "atlas",
+          "mean": 14.27,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 72.21,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 240,
+          "detail": "full",
+          "mean": 45.63,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 239,
+          "detail": "atlas",
+          "mean": 43.8,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 245,
+          "detail": "full",
+          "mean": 20.92,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 249,
+          "detail": "full",
+          "mean": 33.75,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        0,
+        2.137,
+        0,
+        2.828,
+        0.765,
+        0,
+        2.919,
+        0,
+        0.082
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "full",
+        "mean": 73.17,
+        "mae": 2.919,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "webkit-428-film",
+      "version": "27.2",
+      "width": 428,
+      "height": 926,
+      "dpr": 3,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 89,
+          "mean": 4.71,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 12.79,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 22.66,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 24.35,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 254,
+          "detail": "atlas",
+          "mean": 60.68,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 217,
+          "detail": "atlas",
+          "mean": 46.64,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 11.98,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 59.91,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 37.47,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 238,
+          "detail": "atlas",
+          "mean": 36.48,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 227,
+          "detail": "atlas",
+          "mean": 17.29,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 246,
+          "detail": "full",
+          "mean": 35.89,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.161,
+        0,
+        0,
+        0,
+        0.601,
+        1.898,
+        2.24,
+        2.66,
+        0.048
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "full",
+        "mean": 60.54,
+        "mae": 2.24,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "webkit-360-film",
+      "version": "27.2",
+      "width": 360,
+      "height": 800,
+      "dpr": 3,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 71,
+          "mean": 3.46,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 12.47,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 21.34,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 244,
+          "detail": "atlas",
+          "mean": 24.19,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 59.9,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 217,
+          "detail": "atlas",
+          "mean": 44.59,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 233,
+          "detail": "atlas",
+          "mean": 11.65,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 58.74,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 36.67,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 242,
+          "detail": "atlas",
+          "mean": 35.35,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 16.76,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 249,
+          "detail": "atlas",
+          "mean": 33.98,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.053,
+        1.628,
+        0.239,
+        2.27,
+        0.582,
+        0.21,
+        0.265,
+        0.721,
+        0.267
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 59.88,
+        "mae": 0.48,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "webkit-412-film",
+      "version": "27.2",
+      "width": 412,
+      "height": 915,
+      "dpr": 2.625,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 71,
+          "mean": 3.46,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 12.44,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 21.3,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 232,
+          "detail": "full",
+          "mean": 23.89,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 59.82,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 221,
+          "detail": "full",
+          "mean": 45.07,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 230,
+          "detail": "full",
+          "mean": 11.59,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 58.8,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 238,
+          "detail": "full",
+          "mean": 36.66,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 237,
+          "detail": "full",
+          "mean": 35.17,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 16.78,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 249,
+          "detail": "atlas",
+          "mean": 34.04,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.095,
+        0,
+        0,
+        2.308,
+        0,
+        0,
+        2.235,
+        2.737,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "full",
+        "mean": 59.92,
+        "mae": 2.235,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "webkit-768-film",
+      "version": "27.2",
+      "width": 768,
+      "height": 1024,
+      "dpr": 2,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 97,
+          "mean": 7.6,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 250,
+          "detail": "atlas",
+          "mean": 19.84,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 30.98,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 237,
+          "detail": "full",
+          "mean": 38.56,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 97.98,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 74.75,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 18.45,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 94.44,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 60.16,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 57.83,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 219,
+          "detail": "atlas",
+          "mean": 27.34,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 250,
+          "detail": "atlas",
+          "mean": 28.57,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        2.039,
+        3.013,
+        3.253,
+        3.8,
+        0,
+        0,
+        4.002,
+        4.784,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "full",
+        "mean": 97.89,
+        "mae": 4.002,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "webkit-320-film",
+      "version": "27.2",
+      "width": 320,
+      "height": 568,
+      "dpr": 2,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 81,
+          "mean": 4.89,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 254,
+          "detail": "atlas",
+          "mean": 15.43,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 26.11,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 245,
+          "detail": "atlas",
+          "mean": 30.3,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 73.37,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 216,
+          "detail": "atlas",
+          "mean": 56.82,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 14.35,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 72.41,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 240,
+          "detail": "atlas",
+          "mean": 45.45,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 239,
+          "detail": "atlas",
+          "mean": 43.83,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 229,
+          "detail": "atlas",
+          "mean": 21.04,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 249,
+          "detail": "atlas",
+          "mean": 33.76,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.358,
+        0.665,
+        0.682,
+        0.8,
+        0.293,
+        0.793,
+        1.179,
+        1.714,
+        0.693
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 73.34,
+        "mae": 1.179,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "webkit-844-film",
+      "version": "27.2",
+      "width": 844,
+      "height": 390,
+      "dpr": 3,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 71,
+          "mean": 8.45,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 28.9,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 20.94,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 238,
+          "detail": "atlas",
+          "mean": 20.23,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 50.49,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 228,
+          "detail": "atlas",
+          "mean": 45.62,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 14.34,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 48.17,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 246,
+          "detail": "atlas",
+          "mean": 28.86,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 232,
+          "detail": "atlas",
+          "mean": 27.8,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 247,
+          "detail": "atlas",
+          "mean": 17.76,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 251,
+          "detail": "atlas",
+          "mean": 28.38,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.117,
+        0.278,
+        0.297,
+        0.364,
+        0.72,
+        0.275,
+        0.317,
+        1.974,
+        0.258
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "full",
+        "mean": 50.36,
+        "mae": 1.705,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "webkit-390-reduced",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "travel": 0
+    },
+    {
+      "id": "webkit-1440-noGL",
+      "version": "27.2",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 95,
+          "mean": 9.14,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 22.3,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 25.53,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 26.65,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 68.92,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 228,
+          "detail": "atlas",
+          "mean": 60.98,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 18.58,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 64.79,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 244,
+          "detail": "atlas",
+          "mean": 38.63,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 234,
+          "detail": "atlas",
+          "mean": 37.3,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 239,
+          "detail": "atlas",
+          "mean": 23.4,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 250,
+          "detail": "atlas",
+          "mean": 31.8,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.541,
+        0,
+        0.152,
+        0.225,
+        0.094,
+        2.156,
+        2.198,
+        0.207,
+        0.173
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 68.83,
+        "mae": 2.163,
+        "chapter": "03"
+      },
+      "blocked": 1
+    },
+    {
+      "id": "webkit-390-noJS",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": []
+    },
+    {
+      "id": "firefox-1440-film",
+      "version": "162.0.1",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 239,
+          "mean": 20.41,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 21.98,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 26.12,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 233,
+          "detail": "full",
+          "mean": 27.52,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 69.44,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 231,
+          "detail": "full",
+          "mean": 61.23,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 231,
+          "detail": "full",
+          "mean": 19.04,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 65.47,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 247,
+          "detail": "full",
+          "mean": 39.04,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 232,
+          "detail": "full",
+          "mean": 37.76,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 247,
+          "detail": "full",
+          "mean": 23.89,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 250,
+          "detail": "full",
+          "mean": 30.61,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        0.301,
+        0.276,
+        0.275,
+        0.324,
+        0.144,
+        0.396,
+        0.508,
+        0.552,
+        0.218
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "full",
+        "mean": 69.42,
+        "mae": 0.6,
+        "chapter": "03"
+      },
+      "resume": {
+        "held": true,
+        "peak": 255,
+        "detail": "full",
+        "mean": 65.44,
+        "mae": 0.599,
+        "chapter": "05"
+      },
+      "navigation": true,
+      "reloadMAE": 0.6
+    },
+    {
+      "id": "firefox-390-film",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 164,
+          "mean": 7.21,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 12.43,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 23.27,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 232,
+          "detail": "full",
+          "mean": 24.83,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 60.98,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 219,
+          "detail": "full",
+          "mean": 46.88,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 229,
+          "detail": "full",
+          "mean": 12.49,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "full",
+          "mean": 60.35,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 237,
+          "detail": "full",
+          "mean": 37.78,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 236,
+          "detail": "full",
+          "mean": 36.85,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 244,
+          "detail": "full",
+          "mean": 17.55,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 245,
+          "detail": "full",
+          "mean": 34.77,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.325,
+        0.593,
+        0.733,
+        0.873,
+        0.354
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "full",
+        "mean": 61.06,
+        "mae": 0.733,
+        "chapter": "03"
+      },
+      "resume": {
+        "held": true,
+        "peak": 255,
+        "detail": "full",
+        "mean": 60.35,
+        "mae": 0.642,
+        "chapter": "05"
+      },
+      "orientation": [
+        {
+          "peak": 231,
+          "detail": "full",
+          "mean": 28.34,
+          "mae": 38.483,
+          "chapter": "05"
+        },
+        {
+          "peak": 255,
+          "detail": "full",
+          "mean": 61.04,
+          "mae": 1.967,
+          "chapter": "03"
+        }
+      ],
+      "reloadMAE": 0.683
+    },
+    {
+      "id": "firefox-375-film",
+      "version": "162.0.1",
+      "width": 375,
+      "height": 667,
+      "dpr": 2,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 120,
+          "mean": 6.75,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 15.65,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 26.62,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 247,
+          "detail": "atlas",
+          "mean": 30.94,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 73.69,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 215,
+          "detail": "atlas",
+          "mean": 56.37,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 245,
+          "detail": "atlas",
+          "mean": 14.82,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 72.67,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 239,
+          "detail": "atlas",
+          "mean": 45.75,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 242,
+          "detail": "atlas",
+          "mean": 44.12,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 227,
+          "detail": "atlas",
+          "mean": 21.23,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 250,
+          "detail": "atlas",
+          "mean": 32.24,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.39,
+        0.354,
+        0.376,
+        0.444,
+        0.183,
+        0.321,
+        0.422,
+        0.663,
+        0.331
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 73.66,
+        "mae": 0.422,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "firefox-428-film",
+      "version": "162.0.1",
+      "width": 428,
+      "height": 926,
+      "dpr": 3,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 116,
+          "mean": 5.65,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 12.61,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 23.3,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 24.89,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 61.07,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 217,
+          "detail": "atlas",
+          "mean": 46.91,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 12.5,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 60.36,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 37.75,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 240,
+          "detail": "atlas",
+          "mean": 36.77,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 229,
+          "detail": "atlas",
+          "mean": 17.52,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 246,
+          "detail": "atlas",
+          "mean": 34.81,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        1.234,
+        1.125,
+        0.395,
+        0.481,
+        0.506,
+        0.225,
+        0.341,
+        0.418,
+        0.586,
+        0.318
+      ],
+      "burst": {
+        "peak": 253,
+        "detail": "atlas",
+        "mean": 61.06,
+        "mae": 0.418,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "firefox-360-film",
+      "version": "162.0.1",
+      "width": 360,
+      "height": 800,
+      "dpr": 3,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 178,
+          "mean": 7.87,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 12.23,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 21.78,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 246,
+          "detail": "atlas",
+          "mean": 24.71,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 60.24,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 216,
+          "detail": "atlas",
+          "mean": 44.88,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 234,
+          "detail": "atlas",
+          "mean": 12.15,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 59.17,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 36.97,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 242,
+          "detail": "atlas",
+          "mean": 35.63,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 17.01,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 249,
+          "detail": "atlas",
+          "mean": 32.94,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.032,
+        0,
+        0,
+        0.262,
+        0.107,
+        0.178,
+        0.24,
+        0.338,
+        0.191
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 60.23,
+        "mae": 0.24,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "firefox-412-film",
+      "version": "162.0.1",
+      "width": 412,
+      "height": 915,
+      "dpr": 2.625,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 242,
+          "mean": 11.63,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 12.24,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 21.82,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 245,
+          "detail": "atlas",
+          "mean": 24.71,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 60.25,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 215,
+          "detail": "atlas",
+          "mean": 44.95,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 234,
+          "detail": "atlas",
+          "mean": 12.15,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 59.21,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 36.92,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 242,
+          "detail": "atlas",
+          "mean": 35.66,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 17.02,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 249,
+          "detail": "atlas",
+          "mean": 33.17,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.035,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 60.25,
+        "mae": 0,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "firefox-768-film",
+      "version": "162.0.1",
+      "width": 768,
+      "height": 1024,
+      "dpr": 2,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 224,
+          "mean": 12.36,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 251,
+          "detail": "atlas",
+          "mean": 19.6,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 31.66,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 242,
+          "detail": "atlas",
+          "mean": 39.91,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 98.6,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 74.67,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 19.11,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 95.03,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 60.43,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 58.12,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 222,
+          "detail": "atlas",
+          "mean": 27.57,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 251,
+          "detail": "atlas",
+          "mean": 27.31,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0.535,
+        2.002,
+        0.249,
+        0.269,
+        0.32,
+        0.108,
+        0.224,
+        0.309,
+        0.844,
+        0.317
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "full",
+        "mean": 98.47,
+        "mae": 3.825,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "firefox-320-film",
+      "version": "162.0.1",
+      "width": 320,
+      "height": 568,
+      "dpr": 2,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 141,
+          "mean": 7.56,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 15.21,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 26.66,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 246,
+          "detail": "atlas",
+          "mean": 31.03,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 73.95,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 216,
+          "detail": "atlas",
+          "mean": 56.6,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 14.91,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 72.94,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 45.76,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 240,
+          "detail": "atlas",
+          "mean": 44.15,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 231,
+          "detail": "atlas",
+          "mean": 21.29,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 249,
+          "detail": "atlas",
+          "mean": 32.34,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.289,
+        0,
+        0,
+        0.771,
+        0.291,
+        0.562,
+        0.763,
+        1.712,
+        0.679
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 73.84,
+        "mae": 1.182,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "firefox-844-film",
+      "version": "162.0.1",
+      "width": 844,
+      "height": 390,
+      "dpr": 3,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 244,
+          "mean": 17,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 28.36,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 21.73,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 240,
+          "detail": "atlas",
+          "mean": 20.93,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 51.17,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 229,
+          "detail": "atlas",
+          "mean": 45.78,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 235,
+          "detail": "atlas",
+          "mean": 14.8,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 48.6,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 238,
+          "detail": "atlas",
+          "mean": 29.22,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 233,
+          "detail": "atlas",
+          "mean": 28.2,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 241,
+          "detail": "atlas",
+          "mean": 17.92,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 251,
+          "detail": "atlas",
+          "mean": 27.28,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        0.997,
+        0,
+        0,
+        0.359,
+        0.17,
+        0.27,
+        0.304,
+        0.425,
+        0.261
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 51.15,
+        "mae": 0.304,
+        "chapter": "03"
+      }
+    },
+    {
+      "id": "firefox-390-reduced",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "travel": 0
+    },
+    {
+      "id": "firefox-1440-noGL",
+      "version": "162.0.1",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "frames": {
+        "0": {
+          "peak": 181,
+          "mean": 11.51,
+          "mae": null,
+          "chapter": "01"
+        },
+        "1": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 21.98,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.21": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 26.13,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.27": {
+          "peak": 236,
+          "detail": "atlas",
+          "mean": 27.37,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.32": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 69.43,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.38": {
+          "peak": 230,
+          "detail": "atlas",
+          "mean": 61.31,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.43": {
+          "peak": 237,
+          "detail": "atlas",
+          "mean": 19.18,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.53": {
+          "peak": 255,
+          "detail": "atlas",
+          "mean": 65.34,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.59": {
+          "peak": 245,
+          "detail": "atlas",
+          "mean": 39.03,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.62": {
+          "peak": 234,
+          "detail": "atlas",
+          "mean": 37.73,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.73": {
+          "peak": 239,
+          "detail": "atlas",
+          "mean": 23.75,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.85": {
+          "peak": 250,
+          "detail": "atlas",
+          "mean": 30.61,
+          "mae": null,
+          "chapter": "07"
+        }
+      },
+      "reverseMAE": [
+        0,
+        1.51,
+        0.129,
+        0.131,
+        0.199,
+        0.119,
+        0.225,
+        0.277,
+        0.337,
+        0.208
+      ],
+      "burst": {
+        "peak": 255,
+        "detail": "atlas",
+        "mean": 69.4,
+        "mae": 0.277,
+        "chapter": "03"
+      },
+      "blocked": 1
+    },
+    {
+      "id": "firefox-390-noJS",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": []
+    }
+  ]
+}
