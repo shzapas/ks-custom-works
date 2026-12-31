@@ -1,0 +1,264 @@
+[
+  {
+    "url": "http://127.0.0.1:3811/",
+    "version": "161.0.8219.4",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 3,
+    "errors": [],
+    "memory": [
+      {
+        "cycles": 0,
+        "sample": {
+          "count": 0,
+          "blanks": 0,
+          "minPeak": 255,
+          "minMean": 255,
+          "maxBuffer": 0
+        },
+        "js": 1411204,
+        "documents": 1,
+        "nodes": 624,
+        "jsEventListeners": 60,
+        "info": {
+          "elements": 226,
+          "buffer": "0",
+          "pending": "0",
+          "index": "-1",
+          "capacity": "10",
+          "misses": "0",
+          "failures": "0",
+          "ready": "true",
+          "context": "active",
+          "target": "0.0000000",
+          "progress": "0.0000000",
+          "frames": "70"
+        }
+      },
+      {
+        "cycles": 5,
+        "sample": {
+          "count": 90,
+          "blanks": 0,
+          "minPeak": 73,
+          "minMean": 5.598958333333333,
+          "maxBuffer": 4
+        },
+        "js": 1610972,
+        "documents": 1,
+        "nodes": 672,
+        "jsEventListeners": 64,
+        "info": {
+          "elements": 226,
+          "buffer": "0",
+          "pending": "0",
+          "index": "-1",
+          "capacity": "10",
+          "misses": "48",
+          "failures": "0",
+          "ready": "true",
+          "context": "active",
+          "target": "0.0000000",
+          "progress": "0.0000000",
+          "frames": "258"
+        }
+      },
+      {
+        "cycles": 10,
+        "sample": {
+          "count": 180,
+          "blanks": 0,
+          "minPeak": 72,
+          "minMean": 5.503255208333333,
+          "maxBuffer": 8
+        },
+        "js": 1616052,
+        "documents": 1,
+        "nodes": 696,
+        "jsEventListeners": 64,
+        "info": {
+          "elements": 226,
+          "buffer": "0",
+          "pending": "0",
+          "index": "-1",
+          "capacity": "10",
+          "misses": "96",
+          "failures": "0",
+          "ready": "true",
+          "context": "active",
+          "target": "0.0000000",
+          "progress": "0.0000000",
+          "frames": "445"
+        }
+      },
+      {
+        "cycles": 15,
+        "sample": {
+          "count": 270,
+          "blanks": 0,
+          "minPeak": 72,
+          "minMean": 5.503255208333333,
+          "maxBuffer": 8
+        },
+        "js": 1733080,
+        "documents": 1,
+        "nodes": 696,
+        "jsEventListeners": 64,
+        "info": {
+          "elements": 226,
+          "buffer": "0",
+          "pending": "0",
+          "index": "-1",
+          "capacity": "10",
+          "misses": "149",
+          "failures": "0",
+          "ready": "true",
+          "context": "active",
+          "target": "0.0000000",
+          "progress": "0.0000000",
+          "frames": "644"
+        }
+      },
+      {
+        "cycles": 20,
+        "sample": {
+          "count": 360,
+          "blanks": 0,
+          "minPeak": 72,
+          "minMean": 5.503255208333333,
+          "maxBuffer": 8
+        },
+        "js": 1769900,
+        "documents": 1,
+        "nodes": 696,
+        "jsEventListeners": 64,
+        "info": {
+          "elements": 226,
+          "buffer": "0",
+          "pending": "0",
+          "index": "-1",
+          "capacity": "10",
+          "misses": "197",
+          "failures": "0",
+          "ready": "true",
+          "context": "active",
+          "target": "0.0000000",
+          "progress": "0.0000000",
+          "frames": "839"
+        }
+      },
+      {
+        "cycles": 25,
+        "sample": {
+          "count": 450,
+          "blanks": 0,
+          "minPeak": 72,
+          "minMean": 5.503255208333333,
+          "maxBuffer": 8
+        },
+        "js": 1773688,
+        "documents": 1,
+        "nodes": 696,
+        "jsEventListeners": 64,
+        "info": {
+          "elements": 226,
+          "buffer": "0",
+          "pending": "0",
+          "index": "-1",
+          "capacity": "10",
+          "misses": "249",
+          "failures": "0",
+          "ready": "true",
+          "context": "active",
+          "target": "0.0000000",
+          "progress": "0.0000000",
+          "frames": "1032"
+        }
+      },
+      {
+        "cycles": 30,
+        "sample": {
+          "count": 540,
+          "blanks": 0,
+          "minPeak": 72,
+          "minMean": 5.503255208333333,
+          "maxBuffer": 8
+        },
+        "js": 1777768,
+        "documents": 1,
+        "nodes": 696,
+        "jsEventListeners": 64,
+        "info": {
+          "elements": 226,
+          "buffer": "0",
+          "pending": "0",
+          "index": "-1",
+          "capacity": "10",
+          "misses": "299",
+          "failures": "0",
+          "ready": "true",
+          "context": "active",
+          "target": "0.0000000",
+          "progress": "0.0000000",
+          "frames": "1223"
+        }
+      },
+      {
+        "cycles": 35,
+        "sample": {
+          "count": 630,
+          "blanks": 0,
+          "minPeak": 72,
+          "minMean": 5.503255208333333,
+          "maxBuffer": 8
+        },
+        "js": 1824396,
+        "documents": 1,
+        "nodes": 696,
+        "jsEventListeners": 64,
+        "info": {
+          "elements": 226,
+          "buffer": "0",
+          "pending": "0",
+          "index": "-1",
+          "capacity": "10",
+          "misses": "352",
+          "failures": "0",
+          "ready": "true",
+          "context": "active",
+          "target": "0.0000000",
+          "progress": "0.0000000",
+          "frames": "1419"
+        }
+      },
+      {
+        "cycles": 40,
+        "sample": {
+          "count": 720,
+          "blanks": 0,
+          "minPeak": 72,
+          "minMean": 5.503255208333333,
+          "maxBuffer": 8
+        },
+        "js": 1824504,
+        "documents": 1,
+        "nodes": 696,
+        "jsEventListeners": 64,
+        "info": {
+          "elements": 226,
+          "buffer": "0",
+          "pending": "0",
+          "index": "-1",
+          "capacity": "10",
+          "misses": "405",
+          "failures": "0",
+          "ready": "true",
+          "context": "active",
+          "target": "0.0000000",
+          "progress": "0.0000000",
+          "frames": "1616"
+        }
+      }
+    ]
+  }
+]

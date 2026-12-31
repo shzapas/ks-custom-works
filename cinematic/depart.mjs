@@ -67,7 +67,7 @@ const red='255,18,6'
 export async function loadDeparture(){
   const [car,bay]=await Promise.all(['depart-rear.webp','depart-bay.webp'].map(preload))
   let door=shutter(),mirror=reflection(car),shade=silhouette(car)
-  return function depart(c,w,h,t){
+  function depart(c,w,h,t){
     if(door.getContext('2d').isContextLost?.())door=shutter()
     if(mirror.getContext('2d').isContextLost?.())mirror=reflection(car)
     if(shade.getContext('2d').isContextLost?.())shade=silhouette(car)
@@ -141,4 +141,24 @@ export async function loadDeparture(){
     if(contact<threshold)drawDoor()
     c.restore()
   }
+
+  // Move past the real left jamb of the same bay. At the camera switch
+  // its opaque core covers the whole viewport, including the wet floor.
+  depart.jamb=(c,w,h,u)=>{
+    const span=w*1.04, x=(w*1.18+span)*u-span-w*.09
+    const scale=Math.max(span/388,h/456)
+    const sw=span/scale, sh=h/scale
+    c.save()
+    c.drawImage(bay,388-sw,320-sh/2,sw,sh,x,0,span,h)
+    const edge=gradient(c,x,0,x+span,0,[[0,'#000e'],[.3,'#02080a22'],[.86,'#00141633'],[1,'#000d']])
+    c.fillStyle=edge
+    c.fillRect(x,0,span,h)
+    for(const dir of [-1,1]){
+      const a=x+(dir===1?span:0)
+      c.fillStyle=gradient(c,a,0,a+dir*w*.086,0,[[0,'#030508fa'],[1,'#0000']])
+      c.fillRect(a,0,dir*w*.086,h)
+    }
+    c.restore()
+  }
+  return depart
 }

@@ -1,0 +1,444 @@
+[
+  {
+    "url": "http://127.0.0.1:3910/",
+    "version": "161.0.8219.4",
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1,
+    "errors": [],
+    "compositor": {
+      "state": {
+        "seen": 103,
+        "progress": "0.98970"
+      },
+      "seconds": 8.02693,
+      "counts": {
+        "beginMovie": 1,
+        "Display::DrawAndSwap": 102,
+        "DroppedFrame": 379
+      },
+      "swapsPerSecond": 12.707224306179324
+    },
+    "latency": {
+      "times": [
+        {
+          "p": 0.9,
+          "commandToDraw": 20.6,
+          "eventToDraw": 2,
+          "settle": 70.6
+        },
+        {
+          "p": 0.82,
+          "commandToDraw": 216.6,
+          "eventToDraw": 0.4,
+          "settle": 216.6
+        },
+        {
+          "p": 0.74,
+          "commandToDraw": 283,
+          "eventToDraw": 116.5,
+          "settle": 283.1
+        },
+        {
+          "p": 0.66,
+          "commandToDraw": 95,
+          "eventToDraw": 0.5,
+          "settle": 95
+        },
+        {
+          "p": 0.58,
+          "commandToDraw": 6.3,
+          "eventToDraw": 0.4,
+          "settle": 6.3
+        },
+        {
+          "p": 0.5,
+          "commandToDraw": 102.2,
+          "eventToDraw": 2.7,
+          "settle": 102.5
+        },
+        {
+          "p": 0.42,
+          "commandToDraw": 469.8,
+          "eventToDraw": 355.9,
+          "settle": 469.8
+        },
+        {
+          "p": 0.34,
+          "commandToDraw": 38.9,
+          "eventToDraw": 20.7,
+          "settle": 38.9
+        },
+        {
+          "p": 0.26,
+          "commandToDraw": 124,
+          "eventToDraw": 108.5,
+          "settle": 124
+        },
+        {
+          "p": 0.18,
+          "commandToDraw": 111.1,
+          "eventToDraw": 104.9,
+          "settle": 111.1
+        },
+        {
+          "p": 0.1,
+          "commandToDraw": 91.2,
+          "eventToDraw": 0.4,
+          "settle": 91.2
+        },
+        {
+          "p": 0,
+          "commandToDraw": 15,
+          "eventToDraw": 0.6,
+          "settle": 15.1
+        },
+        {
+          "p": 0.1,
+          "commandToDraw": 77.9,
+          "eventToDraw": 0.3,
+          "settle": 77.9
+        },
+        {
+          "p": 0.2,
+          "commandToDraw": 185.6,
+          "eventToDraw": 78,
+          "settle": 185.6
+        },
+        {
+          "p": 0.3,
+          "commandToDraw": 21.1,
+          "eventToDraw": 5.9,
+          "settle": 21.1
+        },
+        {
+          "p": 0.4,
+          "commandToDraw": 122.4,
+          "eventToDraw": 119.7,
+          "settle": 122.5
+        },
+        {
+          "p": 0.5,
+          "commandToDraw": 7,
+          "eventToDraw": 0.4,
+          "settle": 7
+        },
+        {
+          "p": 0.6,
+          "commandToDraw": 55.8,
+          "eventToDraw": 1.6,
+          "settle": 55.8
+        },
+        {
+          "p": 0.7,
+          "commandToDraw": 145.4,
+          "eventToDraw": 138.6,
+          "settle": 145.4
+        },
+        {
+          "p": 0.8,
+          "commandToDraw": 47.9,
+          "eventToDraw": 0.5,
+          "settle": 47.9
+        },
+        {
+          "p": 0.9,
+          "commandToDraw": 69.9,
+          "eventToDraw": 0.5,
+          "settle": 70.5
+        },
+        {
+          "p": 1,
+          "commandToDraw": 115.7,
+          "eventToDraw": 0.4,
+          "settle": 115.7
+        }
+      ],
+      "commandToDraw": {
+        "n": 22,
+        "median": 95,
+        "p95": 283,
+        "max": 469.8
+      },
+      "eventToDraw": {
+        "n": 22,
+        "median": 2,
+        "p95": 138.6,
+        "max": 355.9
+      },
+      "settle": {
+        "n": 22,
+        "median": 95,
+        "p95": 283.1,
+        "max": 469.8
+      }
+    }
+  },
+  {
+    "url": "http://127.0.0.1:3910/",
+    "version": "161.0.8219.4",
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 3,
+    "errors": [],
+    "compositor": {
+      "state": {
+        "seen": 184,
+        "progress": "0.99828"
+      },
+      "seconds": 8.023879,
+      "counts": {
+        "beginMovie": 1,
+        "DroppedFrame": 297,
+        "Display::DrawAndSwap": 183
+      },
+      "swapsPerSecond": 22.806924182181707
+    },
+    "latency": {
+      "times": [
+        {
+          "p": 0.9,
+          "commandToDraw": 17.6,
+          "eventToDraw": 0.8,
+          "settle": 17.7
+        },
+        {
+          "p": 0.82,
+          "commandToDraw": 13.7,
+          "eventToDraw": 0.4,
+          "settle": 13.7
+        },
+        {
+          "p": 0.74,
+          "commandToDraw": 47.4,
+          "eventToDraw": 33.4,
+          "settle": 47.5
+        },
+        {
+          "p": 0.66,
+          "commandToDraw": 8.4,
+          "eventToDraw": 0.6,
+          "settle": 8.5
+        },
+        {
+          "p": 0.58,
+          "commandToDraw": 17.1,
+          "eventToDraw": 0.4,
+          "settle": 17.1
+        },
+        {
+          "p": 0.5,
+          "commandToDraw": 2.1,
+          "eventToDraw": 0.3,
+          "settle": 2.1
+        },
+        {
+          "p": 0.42,
+          "commandToDraw": 33.7,
+          "eventToDraw": 20.3,
+          "settle": 33.7
+        },
+        {
+          "p": 0.34,
+          "commandToDraw": 28.9,
+          "eventToDraw": 27,
+          "settle": 28.9
+        },
+        {
+          "p": 0.26,
+          "commandToDraw": 67.4,
+          "eventToDraw": 55.5,
+          "settle": 67.4
+        },
+        {
+          "p": 0.18,
+          "commandToDraw": 297,
+          "eventToDraw": 294.2,
+          "settle": 301.4
+        },
+        {
+          "p": 0.1,
+          "commandToDraw": 23.6,
+          "eventToDraw": 7.7,
+          "settle": 23.6
+        },
+        {
+          "p": 0,
+          "commandToDraw": 16.2,
+          "eventToDraw": 0.3,
+          "settle": 16.2
+        },
+        {
+          "p": 0.1,
+          "commandToDraw": 23.9,
+          "eventToDraw": 0.3,
+          "settle": 23.9
+        },
+        {
+          "p": 0.2,
+          "commandToDraw": 37.4,
+          "eventToDraw": 26.3,
+          "settle": 37.4
+        },
+        {
+          "p": 0.3,
+          "commandToDraw": 11.2,
+          "eventToDraw": 0.8,
+          "settle": 11.2
+        },
+        {
+          "p": 0.4,
+          "commandToDraw": 38.5,
+          "eventToDraw": 21.9,
+          "settle": 38.6
+        },
+        {
+          "p": 0.5,
+          "commandToDraw": 13.4,
+          "eventToDraw": 0.6,
+          "settle": 13.4
+        },
+        {
+          "p": 0.6,
+          "commandToDraw": 18.6,
+          "eventToDraw": 3.7,
+          "settle": 18.8
+        },
+        {
+          "p": 0.7,
+          "commandToDraw": 28,
+          "eventToDraw": 20.8,
+          "settle": 28
+        },
+        {
+          "p": 0.8,
+          "commandToDraw": 11.5,
+          "eventToDraw": 0.7,
+          "settle": 11.5
+        },
+        {
+          "p": 0.9,
+          "commandToDraw": 20.2,
+          "eventToDraw": 0.4,
+          "settle": 20.2
+        },
+        {
+          "p": 1,
+          "commandToDraw": 11.3,
+          "eventToDraw": 0.6,
+          "settle": 11.4
+        }
+      ],
+      "commandToDraw": {
+        "n": 22,
+        "median": 20.2,
+        "p95": 67.4,
+        "max": 297
+      },
+      "eventToDraw": {
+        "n": 22,
+        "median": 0.8,
+        "p95": 55.5,
+        "max": 294.2
+      },
+      "settle": {
+        "n": 22,
+        "median": 20.2,
+        "p95": 67.4,
+        "max": 301.4
+      }
+    },
+    "memory": [
+      {
+        "cycles": 0,
+        "sample": {
+          "count": 0,
+          "blanks": 0,
+          "minPeak": 255,
+          "minMean": 255,
+          "maxBuffer": 0
+        },
+        "js": 1465556,
+        "documents": 1,
+        "nodes": 569,
+        "jsEventListeners": 51,
+        "info": {
+          "elements": 205,
+          "progress": "0.00000"
+        }
+      },
+      {
+        "cycles": 5,
+        "sample": {
+          "count": 90,
+          "blanks": 0,
+          "minPeak": 214,
+          "minMean": 14.514756944444445,
+          "maxBuffer": 0
+        },
+        "js": 1472328,
+        "documents": 1,
+        "nodes": 569,
+        "jsEventListeners": 51,
+        "info": {
+          "elements": 205,
+          "progress": "0.00000"
+        }
+      },
+      {
+        "cycles": 10,
+        "sample": {
+          "count": 180,
+          "blanks": 0,
+          "minPeak": 214,
+          "minMean": 14.514756944444445,
+          "maxBuffer": 0
+        },
+        "js": 1536924,
+        "documents": 1,
+        "nodes": 569,
+        "jsEventListeners": 51,
+        "info": {
+          "elements": 205,
+          "progress": "0.00000"
+        }
+      },
+      {
+        "cycles": 15,
+        "sample": {
+          "count": 270,
+          "blanks": 0,
+          "minPeak": 214,
+          "minMean": 14.514756944444445,
+          "maxBuffer": 0
+        },
+        "js": 1550788,
+        "documents": 1,
+        "nodes": 569,
+        "jsEventListeners": 51,
+        "info": {
+          "elements": 205,
+          "progress": "0.00000"
+        }
+      },
+      {
+        "cycles": 20,
+        "sample": {
+          "count": 360,
+          "blanks": 0,
+          "minPeak": 214,
+          "minMean": 14.514756944444445,
+          "maxBuffer": 0
+        },
+        "js": 1554476,
+        "documents": 1,
+        "nodes": 569,
+        "jsEventListeners": 51,
+        "info": {
+          "elements": 205,
+          "progress": "0.00000"
+        }
+      }
+    ]
+  }
+]

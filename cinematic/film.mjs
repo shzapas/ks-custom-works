@@ -98,17 +98,9 @@ function render(c,w,h,path,intro){
     c.restore()
   }
   if(path>.738&&depart){
-    // A passing workshop pillar conceals the change to the rear camera.
-    const u=ease(.738,.806,path),x=(w+m*.48)*u-m*.24
-    c.save()
-    c.beginPath();c.rect(0,0,Math.max(0,x),h);c.clip()
-    depart(c,w,h,clamp((path-.785)/.177))
-    c.restore()
-    if(u<1){
-      const g=c.createLinearGradient(x-m*.24,0,x+m*.24,0)
-      for(const [a,b] of [[0,'#04070600'],[.38,'#050807'],[.48,'#121b1a'],[.5,'#030505'],[.64,'#020403'],[1,'#02040300']])g.addColorStop(a,b)
-      c.fillStyle=g;c.fillRect(x-m*.24,0,m*.48,h)
-    }
+    const u=ease(.744,.8,path)
+    if(u>=.5)depart(c,w,h,clamp((path-.785)/.177))
+    if(u>0&&u<1)depart.jamb(c,w,h,u)
     c.fillStyle='rgba(1,4,4,'+.72*ease(.921,.988,path)+')'
     c.fillRect(0,0,w,h)
   }

@@ -1,0 +1,104 @@
+[
+  {
+    "url": "http://127.0.0.1:3811/",
+    "n": 1,
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1,
+    "version": "161.0.8219.4",
+    "initial": {
+      "lcp": 900,
+      "cls": 0.0022856561856995886,
+      "events": [],
+      "element": "H1",
+      "firstDraw": 1475,
+      "bytes": 1072338
+    },
+    "errors": []
+  },
+  {
+    "url": "http://127.0.0.1:3811/",
+    "n": 1,
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 3,
+    "version": "161.0.8219.4",
+    "initial": {
+      "lcp": 1520,
+      "cls": 0.0030598855970590654,
+      "events": [],
+      "element": "DIV",
+      "firstDraw": 1509,
+      "bytes": 1072338
+    },
+    "errors": []
+  },
+  {
+    "url": "http://127.0.0.1:3811/",
+    "n": 2,
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1,
+    "version": "161.0.8219.4",
+    "initial": {
+      "lcp": 956,
+      "cls": 0.0022856561856995886,
+      "events": [],
+      "element": "H1",
+      "firstDraw": 1552,
+      "bytes": 1072338
+    },
+    "errors": []
+  },
+  {
+    "url": "http://127.0.0.1:3811/",
+    "n": 2,
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 3,
+    "version": "161.0.8219.4",
+    "initial": {
+      "lcp": 1320,
+      "cls": 0,
+      "events": [],
+      "element": "DIV",
+      "firstDraw": 1315,
+      "bytes": 1072338
+    },
+    "errors": []
+  },
+  {
+    "url": "http://127.0.0.1:3811/",
+    "n": 3,
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1,
+    "version": "161.0.8219.4",
+    "initial": {
+      "lcp": 652,
+      "cls": 0.0022856561856995886,
+      "events": [],
+      "element": "H1",
+      "firstDraw": 1286,
+      "bytes": 1072338
+    },
+    "errors": []
+  },
+  {
+    "url": "http://127.0.0.1:3811/",
+    "n": 3,
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 3,
+    "version": "161.0.8219.4",
+    "initial": {
+      "lcp": 1332,
+      "cls": 0,
+      "events": [],
+      "element": "DIV",
+      "firstDraw": 1323,
+      "bytes": 1072338
+    },
+    "errors": []
+  }
+]

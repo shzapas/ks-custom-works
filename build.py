@@ -5,7 +5,7 @@ base=Path(__file__).parent
 src=base/'cinematic'
 out=base/'dist'
 assets=('engine.mjs depart.mjs side.webp depart-bay.webp depart-rear.webp '
-        'film.mjs service.js service.css film.css car.webp lens.webp bore.webp anton.ttf OFL.txt').split()
+        'film.mjs service.js service.css film.css car.webp lens.webp bore.webp anton.ttf ks.svg OFL.txt').split()
 assets += [f'heart/{i}.webp' for i in range(48)]
 missing=[name for name in assets if not (src/name).is_file()]
 if missing:

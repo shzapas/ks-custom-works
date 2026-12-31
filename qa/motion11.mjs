@@ -114,6 +114,7 @@ for(const engine of ['chromium','webkit','firefox']){
     await page.emulateMedia({reducedMotion:'reduce'})
     await page.waitForFunction(()=>+h.dataset.progress===0&&+h.dataset.buffer===0&&+h.dataset.pending===0)
     await page.emulateMedia({reducedMotion:'no-preference'})
+    await page.waitForFunction(()=>!matchMedia('(prefers-reduced-motion: reduce)').matches&&h.offsetHeight===innerHeight*8)
     await seek(.1)
     const result=await page.evaluate(()=>{
       const stats={...h.dataset,created}

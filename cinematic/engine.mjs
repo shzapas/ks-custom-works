@@ -192,6 +192,7 @@ export function frameBank({count,url,request,host,limit=10,megabytes=28}){
   function release(s){
     s.pending=s.ready=false
     ++s.ticket
+    s.cancel?.()
     s.index=-1
     s.img.removeAttribute('src')
   }
@@ -201,7 +202,19 @@ export function frameBank({count,url,request,host,limit=10,megabytes=28}){
     s.pending=true
     const ticket=++s.ticket
     try{
-      s.img.src=url(i)
+      // A reused Image in Firefox can resolve decode() for the previous
+      // request. Require the new URL's load event before publishing a slot.
+      await new Promise((resolve,reject)=>{
+        const done=fn=>{
+          s.cancel=s.img.onload=s.img.onerror=null
+          fn()
+        }
+        s.cancel=()=>done(reject)
+        s.img.onload=()=>{if(s.img.complete&&s.img.currentSrc===s.img.src)done(resolve)}
+        s.img.onerror=()=>{if(s.img.complete&&!s.img.naturalWidth)done(reject)}
+        s.img.src=url(i)
+      })
+      if(ticket!==s.ticket)return
       await s.img.decode()
       if(ticket!==s.ticket)return
       const bytes=s.img.naturalWidth*s.img.naturalHeight*4

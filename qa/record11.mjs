@@ -15,6 +15,11 @@ for(const [width,height,name] of [[1152,648,'desktop'],[390,844,'mobile']]){
   await page.waitForSelector('#film[data-ready=true]')
   await page.evaluate(()=>document.fonts.ready)
   await page.waitForTimeout(1700)
+  if(existsSync(root+'/0000.jpg')){
+    await page.evaluate(()=>window.seekFilm(.72))
+    await page.waitForLoadState('networkidle')
+    await page.waitForTimeout(500)
+  }
   // 20 seconds at 24 fps. Start on the title and end on the catalogue.
   const path=[[0,0],[20,0],[64,.11],[108,.23],[158,.35],[166,.36],[213,.56],[266,.684],[308,.738],[339,.806],[425,.962],[439,1],[453,1],[479,1]]
   for(let i=0;i<480;i++){
