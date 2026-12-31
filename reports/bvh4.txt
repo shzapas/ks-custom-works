@@ -1,0 +1,34 @@
+COLLIDE 93 AR window.001 Optics / left and right <Vector (0.6504, -1.9232, 0.6823)>
+0 911 / Malachite 5.66
+10 911 / Malachite 5.171
+20 AR window.001 3.657
+30 AR window.001 2.791
+40 AR window.001 1.985
+50 AR window.001 1.306
+60 AR window.001 0.768
+70 AR window.001 0.419
+80 AR window.001 0.201
+89 AR window.001 0.055
+90 AR window.001 0.042
+91 AR window.001 0.03
+92 AR window.001 0.017
+93 AR window.001 0.004
+100 Form.194 0.739
+110 Form.194 0.668
+120 Form.200 0.8
+130 Form.167 0.936
+140 Line.001 1.6
+150 911 / Malachite 3.066
+160 911 / Malachite 2.646
+170 911 / Malachite 2.225
+180 911 / Black chrome 1.776
+190 911 / Black chrome 1.358
+200 911 / Malachite 1.164
+210 Turned surface.821 0.411
+220 Turned surface.821 0.338
+230 Turned surface.821 0.283
+240 Housing.066 0.284
+Blender 4.3.2
+Read blend: "/workspace/ks/one/world.blend"
+
+Blender quit
