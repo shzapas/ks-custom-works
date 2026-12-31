@@ -60,7 +60,8 @@ function display(c,w,h,p,img,frame,{neighbor,weight}){
   const fade=[0,ease(.16,.21,t)-ease(.31,.39,t),ease(.46,.52,t)-ease(.70,.784,t),ease(.86,.95,t)][part]
   $('.notes').style.opacity=fade
   $('.notes a').inert=fade<.2
-  $('time').textContent='00:'+String(Math.floor(10*t+.0001)).padStart(2,'0')
+  const code='00:'+String(Math.floor(10*t+.0001)).padStart(2,'0')
+  if ($('time').textContent!==code) $('time').firstChild.data=code
   range.value=Math.round(t*120);range.style.setProperty('--at',t*100+'%')
   if(diagnostic){
     const d=host.dataset

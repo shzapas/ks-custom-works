@@ -13,15 +13,18 @@ try{
   const events=[]
   client.on('Tracing.dataCollected',({value})=>{for(const e of value)if(/DrawFrame$|SubmitCompositorFrame$|FramePresented$|Display::DrawAndSwap$|DroppedFrame$|^beginMovie$|^endMovie$/.test(e.name))events.push(e)})
   await client.send('Tracing.start',{categories:'blink.user_timing,cc,viz,benchmark,disabled-by-default-devtools.timeline.frame',transferMode:'ReportEvents'})
-  await page.evaluate(async()=>{
+  const state=await page.evaluate(async()=>{
     const dy=document.querySelector('#film').offsetHeight-innerHeight
-    const t0=performance.now()
+    const t0=performance.now(), seen=new Set()
+    const host=document.querySelector('#film')
     performance.mark('beginMovie')
     while(performance.now()-t0<10000){
       const time=await new Promise(r=>requestAnimationFrame(r))
+      seen.add(host.dataset.frame)
       scrollTo(0,dy*Math.min(1,(time-t0)/10000))
     }
     performance.mark('endMovie')
+    return {seen:seen.size,...host.dataset}
   })
   const finished=once(client,'Tracing.tracingComplete')
   await client.send('Tracing.end')
@@ -32,7 +35,7 @@ try{
     counts[e.name]=(counts[e.name]||0)+1
   }
   const seconds=(end-start)/1e6
-  results.push({width,height,deviceScaleFactor,seconds,counts,swapsPerSecond:(counts['Display::DrawAndSwap']||0)/seconds})
+  results.push({state,width,height,deviceScaleFactor,seconds,counts,swapsPerSecond:(counts['Display::DrawAndSwap']||0)/seconds})
   console.log(results.at(-1))
   await page.close()
  }

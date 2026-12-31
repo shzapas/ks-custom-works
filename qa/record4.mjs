@@ -7,6 +7,7 @@ mkdirSync('artifacts/v4',{recursive:true})
 const browser=await chromium.launch()
 try{
 for(const [width,height,name,reverse] of [[1152,648,'desktop',false],[390,844,'mobile',false],[960,540,'return',true]]){
+ if(process.argv[2]&&process.argv[2]!==name)continue
  const page=await browser.newPage({viewport:{width,height},deviceScaleFactor:width<500?1.5:1})
  await page.route('http://ks.test/**',r=>r.fulfill({path:resolve('../dist4/'+(new URL(r.request().url()).pathname.slice(1)||'index.html'))}))
  const out=spawn('ffmpeg',['-loglevel','error','-y','-f','image2pipe','-vcodec','mjpeg','-framerate','24','-i','-','-vf','pad=ceil(iw/2)*2:ceil(ih/2)*2','-pix_fmt','yuv420p','-preset','veryfast','-threads','2','-crf','16','-movflags','+faststart',resolve('artifacts/v4/'+name+'.mp4')],{stdio:['pipe','ignore','inherit']})

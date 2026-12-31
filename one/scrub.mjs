@@ -42,10 +42,16 @@ export function scrub(host, canvas, render) {
   function request() {
     if (!closed && !document.hidden && !raf) raf = requestAnimationFrame(update)
   }
+  // Pool decoder elements only after the pending decode has settled.
+  const pool = []
+  function recycle(img) {
+    img.removeAttribute('src')
+    if (!closed && pool.length < 6) pool.push(img)
+  }
   function drop(index) {
     const img = bank.get(index)
     img.close?.()
-    if (img instanceof HTMLImageElement) img.removeAttribute('src')
+    if (img instanceof HTMLImageElement) recycle(img)
     bank.delete(index)
   }
   function trim(want) {
@@ -65,7 +71,8 @@ export function scrub(host, canvas, render) {
     limit = reduced.matches ? 1 : Math.max(2, Math.min(mode.limit, cap))
   }
   async function load(index) {
-    const img = new Image()
+    const img = pool.pop() || new Image()
+    let retained = false
     pending.set(index, img)
     img.decoding = 'async'
     img.src = base + '/' + String(index).padStart(3, '0') + '.webp'
@@ -79,6 +86,7 @@ export function scrub(host, canvas, render) {
       if (pending.get(index) !== img) { surface.close?.(); return }
       frameBytes = Math.max(frameBytes, surface.width * surface.height * 4)
       config()
+      retained = surface === img
       bank.set(index, surface)
       if (reduced.matches || pin < 0) pin = index
       trim(lastWanted)
@@ -88,6 +96,7 @@ export function scrub(host, canvas, render) {
       failures.set(index, (failures.get(index) || 0) + 1)
       stats.failures++
     } finally {
+      if (!retained) recycle(img)
       if (pending.get(index) === img) {
         pending.delete(index)
         request()
@@ -215,7 +224,7 @@ export function scrub(host, canvas, render) {
     scrollTo({top: scrollY + host.getBoundingClientRect().top + forced * travel, behavior:'instant'})
     invalidate()
   }, dispose() {
-    closed = true; events.abort(); cancelAnimationFrame(raf); observer.disconnect(); resize.disconnect()
+    closed = true; pool.length = 0; events.abort(); cancelAnimationFrame(raf); observer.disconnect(); resize.disconnect()
     for (const i of pending.keys()) cancel(i)
     for (const i of bank.keys()) drop(i)
     report()

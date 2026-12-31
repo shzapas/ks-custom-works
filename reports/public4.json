@@ -1,0 +1,71 @@
+{
+  "url": "https://ks-one-shot-proof-40.candidcity129.chatgpt.site/",
+  "initial": {
+    "count": "121",
+    "mode": "balanced",
+    "buffer": "7",
+    "pending": "3",
+    "capacity": "14",
+    "skipped": "0",
+    "misses": "1",
+    "failures": "0",
+    "progress": "0.0000000",
+    "frame": "0.0000000",
+    "ready": "true"
+  },
+  "held": {
+    "count": "121",
+    "mode": "balanced",
+    "buffer": "14",
+    "pending": "3",
+    "capacity": "14",
+    "skipped": "4",
+    "misses": "3",
+    "failures": "0",
+    "progress": "0.2152900",
+    "frame": "0.2083333",
+    "ready": "true"
+  },
+  "probes": [
+    {
+      "count": "121",
+      "mode": "ultra",
+      "buffer": "19",
+      "pending": "4",
+      "capacity": "22",
+      "skipped": "7",
+      "misses": "3",
+      "failures": "0",
+      "progress": "0.2500000",
+      "frame": "0.2500000",
+      "ready": "true"
+    },
+    {
+      "count": "121",
+      "mode": "balanced",
+      "buffer": "14",
+      "pending": "3",
+      "capacity": "14",
+      "skipped": "45",
+      "misses": "4",
+      "failures": "0",
+      "progress": "0.5833333",
+      "frame": "0.5833333",
+      "ready": "true"
+    },
+    {
+      "count": "121",
+      "mode": "lite",
+      "buffer": "8",
+      "pending": "2",
+      "capacity": "8",
+      "skipped": "92",
+      "misses": "5",
+      "failures": "0",
+      "progress": "1.0000000",
+      "frame": "1.0000000",
+      "ready": "true"
+    }
+  ],
+  "errors": []
+}
