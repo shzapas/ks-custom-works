@@ -1,0 +1,178 @@
+[
+  {
+    "version": "161.0.8219.4",
+    "profile": [
+      1440,
+      900,
+      1
+    ],
+    "slow": false,
+    "errors": [],
+    "initial": {
+      "lcp": 384,
+      "cls": 0,
+      "events": [],
+      "firstDraw": 481,
+      "element": "H1",
+      "load": 258,
+      "bytes": 2461688
+    },
+    "mode": "lite",
+    "motion": {
+      "ms": 6016,
+      "callbacks": 289,
+      "positions": 288,
+      "rafHz": 48,
+      "p95ms": 33.4,
+      "buffer": [
+        936,
+        585
+      ]
+    },
+    "memory": [
+      {
+        "js": 2518168,
+        "documents": 1,
+        "nodes": 663,
+        "jsEventListeners": 75
+      },
+      {
+        "js": 2526496,
+        "documents": 1,
+        "nodes": 663,
+        "jsEventListeners": 75
+      },
+      {
+        "js": 2563176,
+        "documents": 1,
+        "nodes": 666,
+        "jsEventListeners": 75
+      },
+      {
+        "js": 2566808,
+        "documents": 1,
+        "nodes": 663,
+        "jsEventListeners": 75
+      }
+    ],
+    "end": {
+      "lcp": 384,
+      "cls": 0.015336726787551427,
+      "events": [
+        32,
+        32,
+        32,
+        24,
+        24,
+        24
+      ],
+      "firstDraw": 481,
+      "element": "H1"
+    }
+  },
+  {
+    "version": "161.0.8219.4",
+    "profile": [
+      390,
+      844,
+      3
+    ],
+    "slow": false,
+    "errors": [],
+    "initial": {
+      "lcp": 432,
+      "cls": 0,
+      "events": [],
+      "element": "DIV",
+      "firstDraw": 591,
+      "load": 381,
+      "bytes": 2461688
+    },
+    "mode": "lite",
+    "motion": {
+      "ms": 6017,
+      "callbacks": 335,
+      "positions": 287,
+      "rafHz": 55.7,
+      "p95ms": 33.3,
+      "buffer": [
+        578,
+        1250
+      ]
+    },
+    "memory": [
+      {
+        "js": 2523988,
+        "documents": 1,
+        "nodes": 664,
+        "jsEventListeners": 75
+      },
+      {
+        "js": 2537460,
+        "documents": 1,
+        "nodes": 664,
+        "jsEventListeners": 75
+      },
+      {
+        "js": 2567608,
+        "documents": 1,
+        "nodes": 664,
+        "jsEventListeners": 75
+      },
+      {
+        "js": 2575656,
+        "documents": 1,
+        "nodes": 664,
+        "jsEventListeners": 75
+      }
+    ],
+    "end": {
+      "lcp": 432,
+      "cls": 0.10014022244670343,
+      "events": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "element": "DIV",
+      "firstDraw": 591
+    }
+  },
+  {
+    "version": "161.0.8219.4",
+    "profile": [
+      390,
+      844,
+      3
+    ],
+    "slow": true,
+    "errors": [],
+    "initial": {
+      "lcp": 1292,
+      "cls": 0,
+      "events": [],
+      "element": "DIV",
+      "firstDraw": 1287,
+      "load": 1210,
+      "bytes": 1188504
+    },
+    "mode": "lite",
+    "end": {
+      "lcp": 1292,
+      "cls": 0.0002343201290704646,
+      "events": [
+        32,
+        32,
+        32,
+        32,
+        32,
+        32
+      ],
+      "element": "DIV",
+      "firstDraw": 1287
+    }
+  }
+]

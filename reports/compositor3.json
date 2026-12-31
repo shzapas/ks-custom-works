@@ -1,0 +1,32 @@
+[
+  {
+    "width": 1440,
+    "height": 900,
+    "deviceScaleFactor": 1,
+    "seconds": 6.022025,
+    "counts": {
+      "beginMovie": 1,
+      "DrawFrame": 224,
+      "Display::DrawAndSwap": 224,
+      "DirectRenderer::DrawFrame": 224,
+      "DroppedFrame": 134,
+      "EndActivateToSubmitCompositorFrame": 445
+    },
+    "swapsPerSecond": 37.196790116281484
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "deviceScaleFactor": 3,
+    "seconds": 6.004778,
+    "counts": {
+      "beginMovie": 1,
+      "DrawFrame": 278,
+      "Display::DrawAndSwap": 277,
+      "DirectRenderer::DrawFrame": 277,
+      "DroppedFrame": 83,
+      "EndActivateToSubmitCompositorFrame": 545
+    },
+    "swapsPerSecond": 46.129931864258765
+  }
+]

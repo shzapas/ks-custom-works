@@ -1,0 +1,124 @@
+[
+  {
+    "quality": "auto",
+    "start": {
+      "progress": "0.00000",
+      "detail": "full",
+      "quality": "lite",
+      "probe": "12.40",
+      "ready": "true",
+      "settled": "true"
+    },
+    "samples": [
+      {
+        "t": 0.23,
+        "mean": 35.83425925925926
+      }
+    ],
+    "errors": [],
+    "end": {
+      "progress": "0.22995",
+      "detail": "full",
+      "quality": "lite",
+      "probe": "12.40",
+      "ready": "true",
+      "settled": "true"
+    }
+  },
+  {
+    "quality": "balanced",
+    "start": {
+      "progress": "0.00000",
+      "detail": "full",
+      "quality": "balanced",
+      "probe": "manual",
+      "ready": "true",
+      "settled": "true"
+    },
+    "samples": [
+      {
+        "t": 0.22,
+        "mean": 29.913483796296298
+      },
+      {
+        "t": 0.23,
+        "mean": 35.894386574074076
+      },
+      {
+        "t": 0.54,
+        "mean": 28.26388888888889
+      },
+      {
+        "t": 0.53,
+        "mean": 49.66631944444445
+      },
+      {
+        "t": 0.78,
+        "mean": 40.30515046296296
+      },
+      {
+        "t": 0.23,
+        "mean": 35.894386574074076
+      }
+    ],
+    "errors": [],
+    "lost": 16.288657407407406,
+    "restored": 49.66631944444445,
+    "end": {
+      "progress": "0.52995",
+      "detail": "full",
+      "quality": "balanced",
+      "probe": "manual",
+      "ready": "true",
+      "settled": "true"
+    }
+  },
+  {
+    "quality": "ultra",
+    "start": {
+      "progress": "0.00000",
+      "detail": "full",
+      "quality": "ultra",
+      "probe": "manual",
+      "ready": "true",
+      "settled": "true"
+    },
+    "samples": [
+      {
+        "t": 0.22,
+        "mean": 29.47517361111111
+      },
+      {
+        "t": 0.23,
+        "mean": 35.48431712962963
+      },
+      {
+        "t": 0.54,
+        "mean": 28.87644675925926
+      },
+      {
+        "t": 0.53,
+        "mean": 50.66545138888889
+      },
+      {
+        "t": 0.78,
+        "mean": 40.55596064814815
+      },
+      {
+        "t": 0.23,
+        "mean": 35.48431712962963
+      }
+    ],
+    "errors": [],
+    "lost": 16.288657407407406,
+    "restored": 50.66545138888889,
+    "end": {
+      "progress": "0.52995",
+      "detail": "full",
+      "quality": "ultra",
+      "probe": "manual",
+      "ready": "true",
+      "settled": "true"
+    }
+  }
+]

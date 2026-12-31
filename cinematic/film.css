@@ -120,3 +120,9 @@ header{background:linear-gradient(180deg,#000d,#0006 57%,transparent)}
 .endmark a{pointer-events:auto}
 .play .mode select{appearance:none;padding-right:25px}
 .mode:after{content:'';position:absolute;right:11px;width:5px;height:5px;transform:translateY(-2px) rotate(45deg);border:solid white;border-width:0 1px 1px 0;pointer-events:none}
+/* Reserve the longest chapter name so the counter stays on a fixed axis. */
+.chapter b{width:1.55em;font-variant-numeric:tabular-nums}
+.chapter strong{width:18em;text-align:right}
+@media(max-width:850px){.chapter strong{width:16em}}
+@media(max-width:620px){.chapter strong{width:14em;font-size:10px}.chapter{gap:5px}}
+@media(max-width:420px){.down{font-size:0}}
