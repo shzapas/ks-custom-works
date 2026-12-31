@@ -1,0 +1,7694 @@
+{
+  "signature": "3020d9a1142ba7184cc0e67374b946df6b3e10fa91f4ed60fee902ad8701cacb",
+  "points": [
+    0.041666666666666664,
+    0.125,
+    0.20833333333333334,
+    0.2916666666666667,
+    0.375,
+    0.4583333333333333,
+    0.5416666666666666,
+    0.625,
+    0.7083333333333334,
+    0.7916666666666666,
+    0.875,
+    0.9583333333333334
+  ],
+  "cuts": [
+    0.08333333333333333,
+    0.16666666666666666,
+    0.25,
+    0.3333333333333333,
+    0.4166666666666667,
+    0.5,
+    0.5833333333333334,
+    0.6666666666666666,
+    0.75,
+    0.8333333333333334,
+    0.9166666666666666
+  ],
+  "results": [
+    {
+      "id": "chromium-1440-film",
+      "version": "161.0.8219.4",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "start": {
+        "peak": 232,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 23.09,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 242,
+          "change": 2.158,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 23.6,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 41.833,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.66,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 39.749,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.27,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 248,
+          "change": 53.148,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.21,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 251,
+          "change": 47.99,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 53.95,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 255,
+          "change": 61.722,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 80.15,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 238,
+          "change": 70.916,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 27.31,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 82.511,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 79.52,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 69.771,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.15,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 42.84,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 40.58,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 255,
+          "change": 44.578,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 31.9,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 252,
+          "change": 49.226,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 54.23,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 34,
+        "change": 46.725,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 7.62,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0.263,
+        0.749,
+        1.027,
+        1.227,
+        0.504,
+        0.887,
+        1.358
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 37.87,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 25.32,
+        "mae": 0.504,
+        "chapter": "03"
+      },
+      "cuts": [
+        [
+          {
+            "peak": 255,
+            "change": 17.138,
+            "at": 0.07935,
+            "overflow": false,
+            "detail": "full",
+            "mean": 27.27,
+            "mae": null,
+            "chapter": "01"
+          },
+          {
+            "peak": 255,
+            "change": 13.772,
+            "at": 0.08333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 28.05,
+            "mae": null,
+            "chapter": "02"
+          },
+          {
+            "peak": 255,
+            "change": 15.081,
+            "at": 0.08731,
+            "overflow": false,
+            "detail": "full",
+            "mean": 30.11,
+            "mae": null,
+            "chapter": "02"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 58.857,
+            "at": 0.16269,
+            "overflow": false,
+            "detail": "full",
+            "mean": 74.28,
+            "mae": null,
+            "chapter": "02"
+          },
+          {
+            "peak": 255,
+            "change": 35.992,
+            "at": 0.16667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 79.47,
+            "mae": null,
+            "chapter": "03"
+          },
+          {
+            "peak": 255,
+            "change": 37.904,
+            "at": 0.17065,
+            "overflow": false,
+            "detail": "full",
+            "mean": 79.93,
+            "mae": null,
+            "chapter": "03"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 36.736,
+            "at": 0.24602,
+            "overflow": false,
+            "detail": "full",
+            "mean": 44.43,
+            "mae": null,
+            "chapter": "03"
+          },
+          {
+            "peak": 252,
+            "change": 20.399,
+            "at": 0.25,
+            "overflow": false,
+            "detail": "full",
+            "mean": 43.9,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 253,
+            "change": 20.882,
+            "at": 0.25398,
+            "overflow": false,
+            "detail": "full",
+            "mean": 45.09,
+            "mae": null,
+            "chapter": "04"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 48.448,
+            "at": 0.32935,
+            "overflow": false,
+            "detail": "full",
+            "mean": 52.19,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 255,
+            "change": 17.174,
+            "at": 0.33333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 52.25,
+            "mae": null,
+            "chapter": "05"
+          },
+          {
+            "peak": 255,
+            "change": 18.437,
+            "at": 0.33731,
+            "overflow": false,
+            "detail": "full",
+            "mean": 53.29,
+            "mae": null,
+            "chapter": "05"
+          }
+        ],
+        [
+          {
+            "peak": 252,
+            "change": 58.851,
+            "at": 0.41269,
+            "overflow": false,
+            "detail": "full",
+            "mean": 68.16,
+            "mae": null,
+            "chapter": "05"
+          },
+          {
+            "peak": 249,
+            "change": 27.279,
+            "at": 0.41667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 69.89,
+            "mae": null,
+            "chapter": "06"
+          },
+          {
+            "peak": 246,
+            "change": 22.008,
+            "at": 0.42065,
+            "overflow": false,
+            "detail": "full",
+            "mean": 73.65,
+            "mae": null,
+            "chapter": "06"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 60.663,
+            "at": 0.49602,
+            "overflow": false,
+            "detail": "full",
+            "mean": 75.59,
+            "mae": null,
+            "chapter": "06"
+          },
+          {
+            "peak": 255,
+            "change": 51.291,
+            "at": 0.5,
+            "overflow": false,
+            "detail": "full",
+            "mean": 57.45,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 255,
+            "change": 47.335,
+            "at": 0.50398,
+            "overflow": false,
+            "detail": "full",
+            "mean": 38.34,
+            "mae": null,
+            "chapter": "07"
+          }
+        ],
+        [
+          {
+            "peak": 251,
+            "change": 41.332,
+            "at": 0.57935,
+            "overflow": false,
+            "detail": "full",
+            "mean": 58.35,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 250,
+            "change": 26.076,
+            "at": 0.58333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 67.91,
+            "mae": null,
+            "chapter": "08"
+          },
+          {
+            "peak": 250,
+            "change": 35.535,
+            "at": 0.58731,
+            "overflow": false,
+            "detail": "full",
+            "mean": 63.65,
+            "mae": null,
+            "chapter": "08"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 67.257,
+            "at": 0.66269,
+            "overflow": false,
+            "detail": "full",
+            "mean": 61.14,
+            "mae": null,
+            "chapter": "08"
+          },
+          {
+            "peak": 255,
+            "change": 39.539,
+            "at": 0.66667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 62.99,
+            "mae": null,
+            "chapter": "09"
+          },
+          {
+            "peak": 255,
+            "change": 42.002,
+            "at": 0.67065,
+            "overflow": false,
+            "detail": "full",
+            "mean": 56.41,
+            "mae": null,
+            "chapter": "09"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 35.946,
+            "at": 0.74602,
+            "overflow": false,
+            "detail": "full",
+            "mean": 34.22,
+            "mae": null,
+            "chapter": "09"
+          },
+          {
+            "peak": 255,
+            "change": 13.656,
+            "at": 0.75,
+            "overflow": false,
+            "detail": "full",
+            "mean": 31.93,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 15.717,
+            "at": 0.75398,
+            "overflow": false,
+            "detail": "full",
+            "mean": 29.8,
+            "mae": null,
+            "chapter": "10"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 40.232,
+            "at": 0.82935,
+            "overflow": false,
+            "detail": "full",
+            "mean": 35.04,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 29.335,
+            "at": 0.83333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 37.58,
+            "mae": null,
+            "chapter": "11"
+          },
+          {
+            "peak": 255,
+            "change": 29.264,
+            "at": 0.83731,
+            "overflow": false,
+            "detail": "full",
+            "mean": 38.08,
+            "mae": null,
+            "chapter": "11"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 38.205,
+            "at": 0.91269,
+            "overflow": false,
+            "detail": "full",
+            "mean": 34.61,
+            "mae": null,
+            "chapter": "11"
+          },
+          {
+            "peak": 255,
+            "change": 4.755,
+            "at": 0.91667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 38.6,
+            "mae": null,
+            "chapter": "12"
+          },
+          {
+            "peak": 255,
+            "change": 4.466,
+            "at": 0.92065,
+            "overflow": false,
+            "detail": "full",
+            "mean": 39.01,
+            "mae": null,
+            "chapter": "12"
+          }
+        ]
+      ],
+      "resume": {
+        "held": true,
+        "peak": 238,
+        "change": 45.114,
+        "at": 0.54167,
+        "overflow": false,
+        "detail": "full",
+        "mean": 27.33,
+        "mae": 0.263,
+        "chapter": "07"
+      },
+      "navigation": true,
+      "reloadMAE": 0.591,
+      "reopen": {
+        "peak": 183,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.53,
+        "mae": null,
+        "chapter": "01"
+      },
+      "booking": true
+    },
+    {
+      "id": "chromium-390-film",
+      "version": "161.0.8219.4",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "start": {
+        "peak": 202,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 12.86,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 243,
+          "change": 3.761,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 14.65,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 31.038,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 33.18,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 34.365,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 18.77,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 253,
+          "change": 37.528,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.53,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 44.951,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.11,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 251,
+          "change": 46.217,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 37.98,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 31.849,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 19.9,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 56.817,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.51,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 253,
+          "change": 56.705,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 30.22,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 48.628,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 45.18,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 232,
+          "change": 42.266,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 12.35,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 227,
+          "change": 81.024,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 89.11,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 80.606,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.52,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0.666,
+        1.178,
+        1.074,
+        0.604,
+        0.347,
+        0.949,
+        1.142,
+        1.238,
+        0.724,
+        1.436,
+        1.063
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 23.281,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.73,
+        "mae": 0.714,
+        "chapter": "03"
+      },
+      "cuts": [
+        [
+          {
+            "peak": 249,
+            "change": 8.825,
+            "at": 0.07929,
+            "overflow": false,
+            "detail": "full",
+            "mean": 16.59,
+            "mae": null,
+            "chapter": "01"
+          },
+          {
+            "peak": 246,
+            "change": 7.471,
+            "at": 0.08333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 17.91,
+            "mae": null,
+            "chapter": "02"
+          },
+          {
+            "peak": 255,
+            "change": 8.37,
+            "at": 0.08728,
+            "overflow": false,
+            "detail": "full",
+            "mean": 18.46,
+            "mae": null,
+            "chapter": "02"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 54.074,
+            "at": 0.16272,
+            "overflow": false,
+            "detail": "full",
+            "mean": 60.62,
+            "mae": null,
+            "chapter": "02"
+          },
+          {
+            "peak": 255,
+            "change": 32.195,
+            "at": 0.16667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 62.11,
+            "mae": null,
+            "chapter": "03"
+          },
+          {
+            "peak": 255,
+            "change": 37.297,
+            "at": 0.17071,
+            "overflow": false,
+            "detail": "full",
+            "mean": 63.05,
+            "mae": null,
+            "chapter": "03"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 26.433,
+            "at": 0.24595,
+            "overflow": false,
+            "detail": "full",
+            "mean": 31.18,
+            "mae": null,
+            "chapter": "03"
+          },
+          {
+            "peak": 251,
+            "change": 14.597,
+            "at": 0.25,
+            "overflow": false,
+            "detail": "full",
+            "mean": 33.63,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 245,
+            "change": 15.897,
+            "at": 0.25405,
+            "overflow": false,
+            "detail": "full",
+            "mean": 34.03,
+            "mae": null,
+            "chapter": "04"
+          }
+        ],
+        [
+          {
+            "peak": 250,
+            "change": 43.558,
+            "at": 0.32929,
+            "overflow": false,
+            "detail": "full",
+            "mean": 46.09,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 249,
+            "change": 14.889,
+            "at": 0.33333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 47.21,
+            "mae": null,
+            "chapter": "05"
+          },
+          {
+            "peak": 255,
+            "change": 14.846,
+            "at": 0.33728,
+            "overflow": false,
+            "detail": "full",
+            "mean": 48.62,
+            "mae": null,
+            "chapter": "05"
+          }
+        ],
+        [
+          {
+            "peak": 246,
+            "change": 44.539,
+            "at": 0.41272,
+            "overflow": false,
+            "detail": "full",
+            "mean": 40.67,
+            "mae": null,
+            "chapter": "05"
+          },
+          {
+            "peak": 248,
+            "change": 13.287,
+            "at": 0.41667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 37.19,
+            "mae": null,
+            "chapter": "06"
+          },
+          {
+            "peak": 246,
+            "change": 5.585,
+            "at": 0.42071,
+            "overflow": false,
+            "detail": "full",
+            "mean": 35.93,
+            "mae": null,
+            "chapter": "06"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 33.279,
+            "at": 0.49595,
+            "overflow": false,
+            "detail": "full",
+            "mean": 31.33,
+            "mae": null,
+            "chapter": "06"
+          },
+          {
+            "peak": 218,
+            "change": 27.258,
+            "at": 0.5,
+            "overflow": false,
+            "detail": "full",
+            "mean": 15.56,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 237,
+            "change": 12.799,
+            "at": 0.50405,
+            "overflow": false,
+            "detail": "full",
+            "mean": 19.35,
+            "mae": null,
+            "chapter": "07"
+          }
+        ],
+        [
+          {
+            "peak": 246,
+            "change": 28.822,
+            "at": 0.57929,
+            "overflow": false,
+            "detail": "full",
+            "mean": 41.49,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 230,
+            "change": 9.895,
+            "at": 0.58333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 45.16,
+            "mae": null,
+            "chapter": "08"
+          },
+          {
+            "peak": 240,
+            "change": 17.424,
+            "at": 0.58728,
+            "overflow": false,
+            "detail": "full",
+            "mean": 43.62,
+            "mae": null,
+            "chapter": "08"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 73.147,
+            "at": 0.66272,
+            "overflow": false,
+            "detail": "full",
+            "mean": 65.74,
+            "mae": null,
+            "chapter": "08"
+          },
+          {
+            "peak": 255,
+            "change": 39.602,
+            "at": 0.66667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 61.52,
+            "mae": null,
+            "chapter": "09"
+          },
+          {
+            "peak": 255,
+            "change": 38.674,
+            "at": 0.67071,
+            "overflow": false,
+            "detail": "full",
+            "mean": 52.87,
+            "mae": null,
+            "chapter": "09"
+          }
+        ],
+        [
+          {
+            "peak": 254,
+            "change": 46.454,
+            "at": 0.74595,
+            "overflow": false,
+            "detail": "full",
+            "mean": 64.7,
+            "mae": null,
+            "chapter": "09"
+          },
+          {
+            "peak": 254,
+            "change": 23.787,
+            "at": 0.75,
+            "overflow": false,
+            "detail": "full",
+            "mean": 53.87,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 27.367,
+            "at": 0.75405,
+            "overflow": false,
+            "detail": "full",
+            "mean": 45.74,
+            "mae": null,
+            "chapter": "10"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 40.57,
+            "at": 0.82929,
+            "overflow": false,
+            "detail": "full",
+            "mean": 22.99,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 15.557,
+            "at": 0.83333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 21.89,
+            "mae": null,
+            "chapter": "11"
+          },
+          {
+            "peak": 245,
+            "change": 13.662,
+            "at": 0.83728,
+            "overflow": false,
+            "detail": "full",
+            "mean": 21.2,
+            "mae": null,
+            "chapter": "11"
+          }
+        ],
+        [
+          {
+            "peak": 254,
+            "change": 66.902,
+            "at": 0.91272,
+            "overflow": false,
+            "detail": "full",
+            "mean": 70.14,
+            "mae": null,
+            "chapter": "11"
+          },
+          {
+            "peak": 255,
+            "change": 1.828,
+            "at": 0.91667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 71.97,
+            "mae": null,
+            "chapter": "12"
+          },
+          {
+            "peak": 240,
+            "change": 2.911,
+            "at": 0.92071,
+            "overflow": false,
+            "detail": "full",
+            "mean": 72.56,
+            "mae": null,
+            "chapter": "12"
+          }
+        ]
+      ],
+      "resume": {
+        "held": true,
+        "peak": 239,
+        "change": 79.59,
+        "at": 0.54167,
+        "overflow": false,
+        "detail": "full",
+        "mean": 19.94,
+        "mae": 0.335,
+        "chapter": "07"
+      },
+      "orientation": [
+        {
+          "peak": 255,
+          "change": 38.502,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.33,
+          "mae": 33.673,
+          "chapter": "09"
+        },
+        {
+          "peak": 255,
+          "change": 36.919,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 18.8,
+          "mae": 0.606,
+          "chapter": "03"
+        }
+      ],
+      "reloadMAE": 0.606,
+      "reopen": {
+        "peak": 248,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 14.73,
+        "mae": null,
+        "chapter": "01"
+      },
+      "booking": true
+    },
+    {
+      "id": "chromium-375-film",
+      "version": "161.0.8219.4",
+      "width": 375,
+      "height": 667,
+      "dpr": 2,
+      "errors": [],
+      "start": {
+        "peak": 232,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 16.84,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 242,
+          "change": 1.451,
+          "at": 0.04173,
+          "overflow": false,
+          "detail": "full",
+          "mean": 16.83,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 38.267,
+          "at": 0.12506,
+          "overflow": false,
+          "detail": "full",
+          "mean": 39.05,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 39.865,
+          "at": 0.2084,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 22.47,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 241,
+          "change": 47.319,
+          "at": 0.29173,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 47.33,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 46.71,
+          "at": 0.37506,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.84,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 247,
+          "change": 50.723,
+          "at": 0.4584,
+          "overflow": false,
+          "detail": "full",
+          "mean": 45.38,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 238,
+          "change": 37.896,
+          "at": 0.54173,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 24.65,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 68.282,
+          "at": 0.62506,
+          "overflow": false,
+          "detail": "full",
+          "mean": 62.61,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 61.645,
+          "at": 0.7084,
+          "overflow": false,
+          "detail": "full",
+          "mean": 28.39,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 43.83,
+          "at": 0.79173,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 43.58,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 246,
+          "change": 41.317,
+          "at": 0.87506,
+          "overflow": false,
+          "detail": "full",
+          "mean": 13.64,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 227,
+          "change": 74.221,
+          "at": 0.9584,
+          "overflow": false,
+          "detail": "full",
+          "mean": 82.12,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 30,
+        "change": 73.915,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.22,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        1.111,
+        1.161,
+        0.568,
+        0.977,
+        2.306,
+        2.823,
+        5.249,
+        1.168,
+        3.302,
+        2.112
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 26.944,
+        "at": 0.2084,
+        "overflow": false,
+        "detail": "full",
+        "mean": 22.41,
+        "mae": 2.091,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "chromium-428-film",
+      "version": "161.0.8219.4",
+      "width": 428,
+      "height": 926,
+      "dpr": 3,
+      "errors": [],
+      "start": {
+        "peak": 204,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 12.94,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 243,
+          "change": 3.646,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 14.64,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 31.181,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 33.25,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 34.105,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 18.67,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 253,
+          "change": 37.143,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 36.53,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 44.552,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.12,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 253,
+          "change": 46.155,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 37.97,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 237,
+          "change": 31.652,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 19.96,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 56.671,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.52,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 251,
+          "change": 56.812,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 30.09,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 48.738,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 45.17,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 242,
+          "change": 42.219,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 12.37,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 227,
+          "change": 80.877,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 89.09,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 80.582,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.52,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        1.942,
+        2.058,
+        1.018,
+        0.798,
+        1.751,
+        1.65,
+        2.785,
+        0.866,
+        0.99,
+        1.128
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 23.417,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.79,
+        "mae": 1.425,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "chromium-360-film",
+      "version": "161.0.8219.4",
+      "width": 360,
+      "height": 800,
+      "dpr": 3,
+      "errors": [],
+      "start": {
+        "peak": 249,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 14.84,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 243,
+          "change": 1.161,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 14.86,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 32.334,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 33.62,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 33.791,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 18.2,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 252,
+          "change": 35.5,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 35.06,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 43.248,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 51.58,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 251,
+          "change": 46.241,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.22,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 30.949,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 19.59,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 55.068,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 50.38,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 250,
+          "change": 59.285,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 30.25,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 50.682,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 46.93,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 226,
+          "change": 43.877,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 12.21,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 227,
+          "change": 81.849,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 89.93,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 81.358,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.59,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.884,
+        0.59,
+        0.307,
+        0.696,
+        0.494,
+        0.635,
+        1.52,
+        0.437,
+        1.112,
+        0.918
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 22.772,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "atlas",
+        "mean": 18.16,
+        "mae": 0.437,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "chromium-412-film",
+      "version": "161.0.8219.4",
+      "width": 412,
+      "height": 915,
+      "dpr": 2.625,
+      "errors": [],
+      "start": {
+        "peak": 248,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 14.82,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 244,
+          "change": 1.16,
+          "at": 0.04171,
+          "overflow": false,
+          "detail": "full",
+          "mean": 14.84,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 32.611,
+          "at": 0.12505,
+          "overflow": false,
+          "detail": "full",
+          "mean": 33.76,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 34.042,
+          "at": 0.20838,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 18.27,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 253,
+          "change": 35.643,
+          "at": 0.29171,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 35.03,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 43.34,
+          "at": 0.37505,
+          "overflow": false,
+          "detail": "full",
+          "mean": 51.49,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 252,
+          "change": 46.274,
+          "at": 0.45838,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.19,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 240,
+          "change": 31.042,
+          "at": 0.54171,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 19.58,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 55.175,
+          "at": 0.62505,
+          "overflow": false,
+          "detail": "full",
+          "mean": 50.46,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 251,
+          "change": 59.417,
+          "at": 0.70838,
+          "overflow": false,
+          "detail": "full",
+          "mean": 30.18,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 51.06,
+          "at": 0.79171,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 47.04,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 238,
+          "change": 44.062,
+          "at": 0.87505,
+          "overflow": false,
+          "detail": "full",
+          "mean": 12.42,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 228,
+          "change": 81.749,
+          "at": 0.95838,
+          "overflow": false,
+          "detail": "full",
+          "mean": 89.84,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 30,
+        "change": 81.288,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.56,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.344,
+        0,
+        0,
+        0.787,
+        1.421,
+        0.99,
+        1.946,
+        0.426,
+        0.966,
+        1.263
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 22.861,
+        "at": 0.20838,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.28,
+        "mae": 1.403,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "chromium-768-film",
+      "version": "161.0.8219.4",
+      "width": 768,
+      "height": 1024,
+      "dpr": 2,
+      "errors": [],
+      "start": {
+        "peak": 251,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 21.43,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 250,
+          "change": 1.967,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 21.45,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 44.823,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 43.78,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 44.899,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 30.07,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 251,
+          "change": 58.55,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 60.19,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 49.751,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 54.26,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 251,
+          "change": 57.739,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 60.92,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 50.72,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 32.93,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 86.797,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 79.21,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 68.811,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 19.93,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 41.795,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 43.99,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 255,
+          "change": 42.579,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 17.45,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 227,
+          "change": 63.006,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 70.81,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 63.079,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 7.76,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0.829,
+        1.365,
+        1.26,
+        1.063,
+        0.632,
+        1.394,
+        1.1,
+        1.133,
+        5.908,
+        0.529,
+        1.226,
+        1.384
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 36.278,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 29.97,
+        "mae": 2.523,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "chromium-320-film",
+      "version": "161.0.8219.4",
+      "width": 320,
+      "height": 568,
+      "dpr": 2,
+      "errors": [],
+      "start": {
+        "peak": 239,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 16.6,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 244,
+          "change": 1.457,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 16.58,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 38.074,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 39,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 39.743,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 22.46,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 243,
+          "change": 47.214,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 47.2,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 46.197,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.83,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 245,
+          "change": 50.2,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 45.21,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 238,
+          "change": 37.693,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 24.74,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 68.417,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 62.77,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 61.242,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 27.69,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 43.554,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 43.73,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 244,
+          "change": 41.5,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 13.63,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 227,
+          "change": 74.184,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 82.02,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 73.849,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.19,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.409,
+        0,
+        0,
+        0.893,
+        0,
+        0,
+        4.356,
+        1.086,
+        3.14,
+        2.033
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 26.911,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 22.44,
+        "mae": 1.929,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "chromium-844-film",
+      "version": "161.0.8219.4",
+      "width": 844,
+      "height": 390,
+      "dpr": 3,
+      "errors": [],
+      "start": {
+        "peak": 255,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 28.61,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 255,
+          "change": 2.879,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 29.25,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 44.459,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 37.53,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 38.643,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 18.6,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 238,
+          "change": 36.781,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 36.33,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 253,
+          "change": 51.154,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 58.46,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 254,
+          "change": 70.284,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 90.98,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 81.816,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 20.28,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 77.867,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 72.89,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 64.58,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.05,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 40.725,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 38.62,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 250,
+          "change": 40.137,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.91,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 244,
+          "change": 44.134,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 49.42,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 33,
+        "change": 42.326,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 7.25,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        1.004,
+        1.043,
+        1.617,
+        0.476,
+        0.713,
+        0.843,
+        1.452,
+        2.566,
+        0.28,
+        1.043,
+        1.607
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 38.529,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.57,
+        "mae": 1.328,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "chromium-390-reduced",
+      "version": "161.0.8219.4",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "travel": 0,
+      "booking": true
+    },
+    {
+      "id": "chromium-1440-noGL",
+      "version": "161.0.8219.4",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "start": {
+        "peak": 239,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 23.1,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 242,
+          "change": 2.158,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 23.61,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 41.778,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.61,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 39.652,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 25.34,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 249,
+          "change": 52.943,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 52.26,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 253,
+          "change": 47.348,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 53.91,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 255,
+          "change": 61.829,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 80.15,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 238,
+          "change": 70.809,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 27.36,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 82.412,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 79.49,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 69.787,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.02,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 42.761,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 40.61,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 255,
+          "change": 44.469,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 31.8,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 252,
+          "change": 49.022,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 53.96,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 33,
+        "change": 46.509,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 7.58,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        1.582,
+        0.905,
+        1.018,
+        0.415,
+        1.062,
+        0.749,
+        1.308,
+        4.552,
+        0.37,
+        0.918,
+        1.449
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 37.87,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 25.32,
+        "mae": 1.977,
+        "chapter": "03"
+      },
+      "blocked": 1,
+      "booking": true
+    },
+    {
+      "id": "chromium-390-noJS",
+      "version": "161.0.8219.4",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": []
+    },
+    {
+      "id": "webkit-1440-film",
+      "version": "27.2",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "start": {
+        "peak": 192,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 20.36,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 244,
+          "change": 7.955,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 24.41,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 41.899,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 37.23,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 40.286,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.11,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 253,
+          "change": 53.628,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.66,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 253,
+          "change": 48.39,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 54.53,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 255,
+          "change": 62.054,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 81.02,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 238,
+          "change": 71.625,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 27.42,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 82.503,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 79.18,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 69.288,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.75,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 43.178,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 41,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 255,
+          "change": 44.991,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 32.61,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 253,
+          "change": 49.777,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 55.01,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 34,
+        "change": 46.93,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.2,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 38.051,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 25.11,
+        "mae": 0,
+        "chapter": "03"
+      },
+      "cuts": [
+        [
+          {
+            "peak": 255,
+            "change": 17.105,
+            "at": 0.07926,
+            "overflow": false,
+            "detail": "full",
+            "mean": 27.8,
+            "mae": null,
+            "chapter": "01"
+          },
+          {
+            "peak": 255,
+            "change": 14.374,
+            "at": 0.08324,
+            "overflow": false,
+            "detail": "full",
+            "mean": 28.47,
+            "mae": null,
+            "chapter": "01"
+          },
+          {
+            "peak": 255,
+            "change": 15.658,
+            "at": 0.08731,
+            "overflow": false,
+            "detail": "full",
+            "mean": 30.88,
+            "mae": null,
+            "chapter": "02"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 58.836,
+            "at": 0.16259,
+            "overflow": false,
+            "detail": "full",
+            "mean": 74.4,
+            "mae": null,
+            "chapter": "02"
+          },
+          {
+            "peak": 255,
+            "change": 36.449,
+            "at": 0.16667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 79.9,
+            "mae": null,
+            "chapter": "03"
+          },
+          {
+            "peak": 255,
+            "change": 38.124,
+            "at": 0.17065,
+            "overflow": false,
+            "detail": "full",
+            "mean": 80.19,
+            "mae": null,
+            "chapter": "03"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 37.178,
+            "at": 0.24593,
+            "overflow": false,
+            "detail": "full",
+            "mean": 44.88,
+            "mae": null,
+            "chapter": "03"
+          },
+          {
+            "peak": 254,
+            "change": 20.776,
+            "at": 0.25,
+            "overflow": false,
+            "detail": "full",
+            "mean": 44.36,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 254,
+            "change": 21.104,
+            "at": 0.25398,
+            "overflow": false,
+            "detail": "full",
+            "mean": 45.65,
+            "mae": null,
+            "chapter": "04"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 49.006,
+            "at": 0.32926,
+            "overflow": false,
+            "detail": "full",
+            "mean": 52.85,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 255,
+            "change": 17.906,
+            "at": 0.33324,
+            "overflow": false,
+            "detail": "full",
+            "mean": 52.62,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 255,
+            "change": 19.316,
+            "at": 0.33731,
+            "overflow": false,
+            "detail": "full",
+            "mean": 53.78,
+            "mae": null,
+            "chapter": "05"
+          }
+        ],
+        [
+          {
+            "peak": 254,
+            "change": 59.036,
+            "at": 0.41259,
+            "overflow": false,
+            "detail": "full",
+            "mean": 68.62,
+            "mae": null,
+            "chapter": "05"
+          },
+          {
+            "peak": 252,
+            "change": 28.252,
+            "at": 0.41667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 70.67,
+            "mae": null,
+            "chapter": "06"
+          },
+          {
+            "peak": 253,
+            "change": 22.326,
+            "at": 0.42065,
+            "overflow": false,
+            "detail": "full",
+            "mean": 74.33,
+            "mae": null,
+            "chapter": "06"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 60.922,
+            "at": 0.49593,
+            "overflow": false,
+            "detail": "full",
+            "mean": 76.44,
+            "mae": null,
+            "chapter": "06"
+          },
+          {
+            "peak": 255,
+            "change": 52.209,
+            "at": 0.5,
+            "overflow": false,
+            "detail": "full",
+            "mean": 57.97,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 255,
+            "change": 47.68,
+            "at": 0.50398,
+            "overflow": false,
+            "detail": "full",
+            "mean": 38.75,
+            "mae": null,
+            "chapter": "07"
+          }
+        ],
+        [
+          {
+            "peak": 251,
+            "change": 41.217,
+            "at": 0.57926,
+            "overflow": false,
+            "detail": "full",
+            "mean": 58.36,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 250,
+            "change": 25.778,
+            "at": 0.58324,
+            "overflow": false,
+            "detail": "full",
+            "mean": 68.12,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 250,
+            "change": 36.129,
+            "at": 0.58731,
+            "overflow": false,
+            "detail": "full",
+            "mean": 63.9,
+            "mae": null,
+            "chapter": "08"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 67.179,
+            "at": 0.66259,
+            "overflow": false,
+            "detail": "full",
+            "mean": 61.53,
+            "mae": null,
+            "chapter": "08"
+          },
+          {
+            "peak": 255,
+            "change": 39.768,
+            "at": 0.66667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 63.55,
+            "mae": null,
+            "chapter": "09"
+          },
+          {
+            "peak": 255,
+            "change": 42.169,
+            "at": 0.67065,
+            "overflow": false,
+            "detail": "full",
+            "mean": 57.06,
+            "mae": null,
+            "chapter": "09"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 36.354,
+            "at": 0.74593,
+            "overflow": false,
+            "detail": "full",
+            "mean": 34.89,
+            "mae": null,
+            "chapter": "09"
+          },
+          {
+            "peak": 255,
+            "change": 14.138,
+            "at": 0.75,
+            "overflow": false,
+            "detail": "full",
+            "mean": 32.5,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 15.863,
+            "at": 0.75398,
+            "overflow": false,
+            "detail": "full",
+            "mean": 30.36,
+            "mae": null,
+            "chapter": "10"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 40.44,
+            "at": 0.82926,
+            "overflow": false,
+            "detail": "full",
+            "mean": 35.36,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 28.988,
+            "at": 0.83324,
+            "overflow": false,
+            "detail": "full",
+            "mean": 37.69,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 29.152,
+            "at": 0.83731,
+            "overflow": false,
+            "detail": "full",
+            "mean": 38.53,
+            "mae": null,
+            "chapter": "11"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 39.114,
+            "at": 0.91259,
+            "overflow": false,
+            "detail": "full",
+            "mean": 35.35,
+            "mae": null,
+            "chapter": "11"
+          },
+          {
+            "peak": 255,
+            "change": 4.977,
+            "at": 0.91667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 39.48,
+            "mae": null,
+            "chapter": "12"
+          },
+          {
+            "peak": 255,
+            "change": 5.526,
+            "at": 0.92065,
+            "overflow": false,
+            "detail": "full",
+            "mean": 39.73,
+            "mae": null,
+            "chapter": "12"
+          }
+        ]
+      ],
+      "resume": {
+        "held": true,
+        "peak": 239,
+        "change": 45.555,
+        "at": 0.54167,
+        "overflow": false,
+        "detail": "full",
+        "mean": 27.4,
+        "mae": 0.172,
+        "chapter": "07"
+      },
+      "navigation": true,
+      "reloadMAE": 0.302,
+      "reopen": {
+        "peak": 184,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 19.6,
+        "mae": null,
+        "chapter": "01"
+      },
+      "booking": true
+    },
+    {
+      "id": "webkit-390-film",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "start": {
+        "peak": 249,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 14.99,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 244,
+          "change": 1.137,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 15.06,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 31.305,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 33.77,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 34.897,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 18.65,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 254,
+          "change": 37.791,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.9,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 45.194,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.64,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 252,
+          "change": 46.474,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 38.45,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 32.183,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 20,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 56.714,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.18,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 254,
+          "change": 57.049,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 31.17,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 48.853,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 45.68,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 238,
+          "change": 42.778,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 12.51,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 229,
+          "change": 81.82,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 89.89,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 80.909,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 9.01,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 23.586,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.65,
+        "mae": 0,
+        "chapter": "03"
+      },
+      "cuts": [
+        [
+          {
+            "peak": 251,
+            "change": 9.226,
+            "at": 0.07929,
+            "overflow": false,
+            "detail": "full",
+            "mean": 17.04,
+            "mae": null,
+            "chapter": "01"
+          },
+          {
+            "peak": 250,
+            "change": 7.982,
+            "at": 0.08323,
+            "overflow": false,
+            "detail": "full",
+            "mean": 17.91,
+            "mae": null,
+            "chapter": "01"
+          },
+          {
+            "peak": 252,
+            "change": 8.92,
+            "at": 0.08728,
+            "overflow": false,
+            "detail": "full",
+            "mean": 18.77,
+            "mae": null,
+            "chapter": "02"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 54.228,
+            "at": 0.16262,
+            "overflow": false,
+            "detail": "full",
+            "mean": 60.95,
+            "mae": null,
+            "chapter": "02"
+          },
+          {
+            "peak": 255,
+            "change": 32.708,
+            "at": 0.16667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 62.56,
+            "mae": null,
+            "chapter": "03"
+          },
+          {
+            "peak": 255,
+            "change": 37.398,
+            "at": 0.17062,
+            "overflow": false,
+            "detail": "full",
+            "mean": 63.64,
+            "mae": null,
+            "chapter": "03"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 26.851,
+            "at": 0.24595,
+            "overflow": false,
+            "detail": "full",
+            "mean": 31.62,
+            "mae": null,
+            "chapter": "03"
+          },
+          {
+            "peak": 255,
+            "change": 14.827,
+            "at": 0.25,
+            "overflow": false,
+            "detail": "full",
+            "mean": 34.01,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 248,
+            "change": 15.844,
+            "at": 0.25395,
+            "overflow": false,
+            "detail": "full",
+            "mean": 34.31,
+            "mae": null,
+            "chapter": "04"
+          }
+        ],
+        [
+          {
+            "peak": 250,
+            "change": 44.211,
+            "at": 0.32929,
+            "overflow": false,
+            "detail": "full",
+            "mean": 46.75,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 249,
+            "change": 15.256,
+            "at": 0.33323,
+            "overflow": false,
+            "detail": "full",
+            "mean": 47.63,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 255,
+            "change": 15.375,
+            "at": 0.33728,
+            "overflow": false,
+            "detail": "full",
+            "mean": 49.16,
+            "mae": null,
+            "chapter": "05"
+          }
+        ],
+        [
+          {
+            "peak": 254,
+            "change": 44.93,
+            "at": 0.41262,
+            "overflow": false,
+            "detail": "full",
+            "mean": 41.16,
+            "mae": null,
+            "chapter": "05"
+          },
+          {
+            "peak": 253,
+            "change": 13.848,
+            "at": 0.41667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 37.65,
+            "mae": null,
+            "chapter": "06"
+          },
+          {
+            "peak": 248,
+            "change": 5.645,
+            "at": 0.42062,
+            "overflow": false,
+            "detail": "full",
+            "mean": 36.29,
+            "mae": null,
+            "chapter": "06"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 33.54,
+            "at": 0.49595,
+            "overflow": false,
+            "detail": "full",
+            "mean": 31.69,
+            "mae": null,
+            "chapter": "06"
+          },
+          {
+            "peak": 218,
+            "change": 27.798,
+            "at": 0.5,
+            "overflow": false,
+            "detail": "full",
+            "mean": 16.01,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 246,
+            "change": 13.098,
+            "at": 0.50395,
+            "overflow": false,
+            "detail": "full",
+            "mean": 19.47,
+            "mae": null,
+            "chapter": "07"
+          }
+        ],
+        [
+          {
+            "peak": 246,
+            "change": 28.93,
+            "at": 0.57929,
+            "overflow": false,
+            "detail": "full",
+            "mean": 41.69,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 230,
+            "change": 9.809,
+            "at": 0.58323,
+            "overflow": false,
+            "detail": "full",
+            "mean": 45.4,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 246,
+            "change": 17.683,
+            "at": 0.58728,
+            "overflow": false,
+            "detail": "full",
+            "mean": 43.83,
+            "mae": null,
+            "chapter": "08"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 73.504,
+            "at": 0.66262,
+            "overflow": false,
+            "detail": "full",
+            "mean": 65.9,
+            "mae": null,
+            "chapter": "08"
+          },
+          {
+            "peak": 255,
+            "change": 39.779,
+            "at": 0.66667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 61.93,
+            "mae": null,
+            "chapter": "09"
+          },
+          {
+            "peak": 255,
+            "change": 38.511,
+            "at": 0.67062,
+            "overflow": false,
+            "detail": "full",
+            "mean": 53.59,
+            "mae": null,
+            "chapter": "09"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 46.387,
+            "at": 0.74595,
+            "overflow": false,
+            "detail": "full",
+            "mean": 65.26,
+            "mae": null,
+            "chapter": "09"
+          },
+          {
+            "peak": 255,
+            "change": 23.923,
+            "at": 0.75,
+            "overflow": false,
+            "detail": "full",
+            "mean": 54.52,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 27.159,
+            "at": 0.75395,
+            "overflow": false,
+            "detail": "full",
+            "mean": 46.49,
+            "mae": null,
+            "chapter": "10"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 41,
+            "at": 0.82929,
+            "overflow": false,
+            "detail": "full",
+            "mean": 23.37,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 15.492,
+            "at": 0.83323,
+            "overflow": false,
+            "detail": "full",
+            "mean": 22.4,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 13.899,
+            "at": 0.83728,
+            "overflow": false,
+            "detail": "full",
+            "mean": 21.42,
+            "mae": null,
+            "chapter": "11"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 67.44,
+            "at": 0.91262,
+            "overflow": false,
+            "detail": "full",
+            "mean": 70.45,
+            "mae": null,
+            "chapter": "11"
+          },
+          {
+            "peak": 255,
+            "change": 2.034,
+            "at": 0.91667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 72.49,
+            "mae": null,
+            "chapter": "12"
+          },
+          {
+            "peak": 255,
+            "change": 3.05,
+            "at": 0.92062,
+            "overflow": false,
+            "detail": "full",
+            "mean": 73.21,
+            "mae": null,
+            "chapter": "12"
+          }
+        ]
+      ],
+      "resume": {
+        "held": true,
+        "peak": 239,
+        "change": 80.278,
+        "at": 0.54167,
+        "overflow": false,
+        "detail": "full",
+        "mean": 20,
+        "mae": 0,
+        "chapter": "07"
+      },
+      "orientation": [
+        {
+          "peak": 255,
+          "change": 39.35,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 26.07,
+          "mae": 34.211,
+          "chapter": "09"
+        },
+        {
+          "peak": 255,
+          "change": 37.619,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 18.65,
+          "mae": 0,
+          "chapter": "03"
+        }
+      ],
+      "reloadMAE": 0,
+      "reopen": {
+        "peak": 186,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 12.66,
+        "mae": null,
+        "chapter": "01"
+      },
+      "booking": true
+    },
+    {
+      "id": "webkit-375-film",
+      "version": "27.2",
+      "width": 375,
+      "height": 667,
+      "dpr": 2,
+      "errors": [],
+      "start": {
+        "peak": 210,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 16.17,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 243,
+          "change": 3.869,
+          "at": 0.0416,
+          "overflow": false,
+          "detail": "full",
+          "mean": 17.37,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 38.56,
+          "at": 0.12494,
+          "overflow": false,
+          "detail": "full",
+          "mean": 39.52,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 40.431,
+          "at": 0.20827,
+          "overflow": false,
+          "detail": "full",
+          "mean": 22.19,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 244,
+          "change": 47.811,
+          "at": 0.2916,
+          "overflow": false,
+          "detail": "full",
+          "mean": 47.68,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 47.488,
+          "at": 0.37494,
+          "overflow": false,
+          "detail": "full",
+          "mean": 53.62,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 248,
+          "change": 50.921,
+          "at": 0.45827,
+          "overflow": false,
+          "detail": "full",
+          "mean": 45.9,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 238,
+          "change": 38.09,
+          "at": 0.5416,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 24.88,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 68.094,
+          "at": 0.62494,
+          "overflow": false,
+          "detail": "full",
+          "mean": 62.17,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 61.109,
+          "at": 0.70827,
+          "overflow": false,
+          "detail": "full",
+          "mean": 27.43,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 42.928,
+          "at": 0.7916,
+          "overflow": false,
+          "detail": "full",
+          "mean": 44.2,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 254,
+          "change": 42.195,
+          "at": 0.87494,
+          "overflow": false,
+          "detail": "full",
+          "mean": 14.09,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 229,
+          "change": 75.193,
+          "at": 0.95827,
+          "overflow": false,
+          "detail": "full",
+          "mean": 82.79,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 74.074,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.73,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.098,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 27.278,
+        "at": 0.20827,
+        "overflow": false,
+        "detail": "full",
+        "mean": 22.19,
+        "mae": 0,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "webkit-428-film",
+      "version": "27.2",
+      "width": 428,
+      "height": 926,
+      "dpr": 3,
+      "errors": [],
+      "start": {
+        "peak": 249,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 14.99,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 244,
+          "change": 1.14,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 15.06,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 31.209,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 33.77,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 34.607,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 18.61,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 254,
+          "change": 37.356,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 37.01,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 45.228,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.65,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 252,
+          "change": 46.485,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 38.6,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 32.327,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 20.01,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 56.75,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.22,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 253,
+          "change": 57.096,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 31.19,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 48.843,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 45.68,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 235,
+          "change": 42.715,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 12.5,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 229,
+          "change": 81.861,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 89.99,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 80.989,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 9.02,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.574,
+        0,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 23.59,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.64,
+        "mae": 1.574,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "webkit-360-film",
+      "version": "27.2",
+      "width": 360,
+      "height": 800,
+      "dpr": 3,
+      "errors": [],
+      "start": {
+        "peak": 123,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 10.12,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 245,
+          "change": 6.855,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 15.29,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 32.663,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 34.29,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 34.541,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 18.14,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 252,
+          "change": 36.076,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 35.41,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 43.469,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.14,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 253,
+          "change": 46.633,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.56,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 240,
+          "change": 31.161,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 19.72,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 54.899,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 49.98,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 253,
+          "change": 59.651,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 31.15,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 50.948,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 47.45,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 234,
+          "change": 44.362,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 12.43,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 228,
+          "change": 82.604,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 90.7,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 81.698,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 9.02,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.323,
+        0,
+        0.363,
+        0.731,
+        0.525,
+        0.641,
+        1.565,
+        0.42,
+        0.708,
+        1.004
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 22.995,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.12,
+        "mae": 0.707,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "webkit-412-film",
+      "version": "27.2",
+      "width": 412,
+      "height": 915,
+      "dpr": 2.625,
+      "errors": [],
+      "start": {
+        "peak": 142,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 10.93,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 245,
+          "change": 6.546,
+          "at": 0.04162,
+          "overflow": false,
+          "detail": "full",
+          "mean": 15.26,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 32.666,
+          "at": 0.12495,
+          "overflow": false,
+          "detail": "full",
+          "mean": 34.17,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 34.493,
+          "at": 0.20829,
+          "overflow": false,
+          "detail": "full",
+          "mean": 18.2,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 252,
+          "change": 36.284,
+          "at": 0.29162,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 35.41,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 43.635,
+          "at": 0.37495,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.19,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 253,
+          "change": 46.692,
+          "at": 0.45829,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.59,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 31.142,
+          "at": 0.54162,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 19.74,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 54.841,
+          "at": 0.62495,
+          "overflow": false,
+          "detail": "full",
+          "mean": 49.92,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 254,
+          "change": 59.895,
+          "at": 0.70829,
+          "overflow": false,
+          "detail": "full",
+          "mean": 31.81,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 51.318,
+          "at": 0.79162,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 47.45,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 241,
+          "change": 44.454,
+          "at": 0.87495,
+          "overflow": false,
+          "detail": "full",
+          "mean": 12.7,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 228,
+          "change": 82.295,
+          "at": 0.95829,
+          "overflow": false,
+          "detail": "full",
+          "mean": 90.5,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 81.51,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 9.01,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.332,
+        0,
+        0,
+        0.78,
+        0,
+        0,
+        1.109,
+        0,
+        0,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 23.167,
+        "at": 0.20829,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.2,
+        "mae": 0,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "webkit-768-film",
+      "version": "27.2",
+      "width": 768,
+      "height": 1024,
+      "dpr": 2,
+      "errors": [],
+      "start": {
+        "peak": 134,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 13.43,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 250,
+          "change": 11.645,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 21.94,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 44.994,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 44.4,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 45.645,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 29.76,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 251,
+          "change": 59.156,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 60.47,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 50.968,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 54.72,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 253,
+          "change": 57.939,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 61.42,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 240,
+          "change": 51.433,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 32.99,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 86.989,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 78.84,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 68.332,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 20.5,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 41.956,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 44.46,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 255,
+          "change": 42.88,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 17.66,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 239,
+          "change": 63.44,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 71.52,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 63.288,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.27,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.679,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 36.501,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 29.76,
+        "mae": 0,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "webkit-320-film",
+      "version": "27.2",
+      "width": 320,
+      "height": 568,
+      "dpr": 2,
+      "errors": [],
+      "start": {
+        "peak": 170,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 13.63,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 241,
+          "change": 6.075,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 17.12,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 38.293,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 39.62,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 40.229,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 22.41,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 246,
+          "change": 47.495,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 47.64,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 46.309,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 53.36,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 247,
+          "change": 50.477,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 45.7,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 238,
+          "change": 37.85,
+          "at": 0.54152,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 25.01,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 68.131,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 62.28,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 61.482,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 28.76,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 43.88,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 44.33,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 246,
+          "change": 41.736,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 13.61,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 229,
+          "change": 74.51,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 82.71,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 74.015,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.72,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.468,
+        0,
+        0,
+        1.085,
+        2.49,
+        3.33,
+        4.977,
+        2.137,
+        3.274,
+        2.087
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 27.287,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 22.25,
+        "mae": 2.137,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "webkit-844-film",
+      "version": "27.2",
+      "width": 844,
+      "height": 390,
+      "dpr": 3,
+      "errors": [],
+      "start": {
+        "peak": 98,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 14.04,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 255,
+          "change": 19.697,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 30.34,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 44.392,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 37.87,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 38.955,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 18.52,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 238,
+          "change": 36.644,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.23,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 254,
+          "change": 51.868,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 58.96,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 255,
+          "change": 70.876,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 91.66,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 82.448,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 20.34,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 77.892,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 72.5,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 64.4,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 26.07,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 41.436,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 38.93,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 252,
+          "change": 40.609,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 26.44,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 227,
+          "change": 44.604,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 49.94,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 31,
+        "change": 42.295,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 7.8,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.396,
+        0,
+        0,
+        0.816,
+        1.067,
+        1.65,
+        1.401,
+        1.433,
+        1.144,
+        1.449
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 39.531,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.39,
+        "mae": 1.433,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "webkit-390-reduced",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "travel": 0,
+      "booking": true
+    },
+    {
+      "id": "webkit-1440-noGL",
+      "version": "27.2",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "start": {
+        "peak": 181,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.04,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 243,
+          "change": 10.436,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 24.42,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 41.87,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 37.23,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 40.289,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.11,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 251,
+          "change": 53.595,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 52.68,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 253,
+          "change": 47.462,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 54.44,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 255,
+          "change": 62.004,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 80.98,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 238,
+          "change": 71.483,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 27.5,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 82.347,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 79.14,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 69.273,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.71,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 43.103,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 41.04,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 255,
+          "change": 44.719,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 32.46,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 253,
+          "change": 49.306,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 54.72,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 34,
+        "change": 46.676,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.16,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.468,
+        1.173,
+        0.316,
+        1.098,
+        0.686,
+        1.061,
+        4.449,
+        0.534,
+        0.692,
+        1.342
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 38.142,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 25.16,
+        "mae": 0.534,
+        "chapter": "03"
+      },
+      "blocked": 1,
+      "booking": true
+    },
+    {
+      "id": "webkit-390-noJS",
+      "version": "27.2",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": []
+    },
+    {
+      "id": "firefox-1440-film",
+      "version": "162.0.1",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "start": {
+        "peak": 239,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 23.21,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 242,
+          "change": 2.159,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 23.72,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 41.762,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.63,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 39.816,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.56,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 249,
+          "change": 53.219,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.5,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 253,
+          "change": 48.163,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 53.91,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 255,
+          "change": 61.843,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 80.27,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 237,
+          "change": 71.046,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 27.28,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 82.536,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 79.53,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 69.308,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.91,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 42.734,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 40.55,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 255,
+          "change": 44.547,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 32.1,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 252,
+          "change": 49.247,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 54.03,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 33,
+        "change": 46.535,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 7.63,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.713,
+        1.35,
+        0.411,
+        0.251,
+        0.894,
+        1.093,
+        1.261,
+        0.538,
+        0.918,
+        1.027
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 38.05,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 25.61,
+        "mae": 0.598,
+        "chapter": "03"
+      },
+      "cuts": [
+        [
+          {
+            "peak": 255,
+            "change": 17.087,
+            "at": 0.07933,
+            "overflow": false,
+            "detail": "full",
+            "mean": 27.38,
+            "mae": null,
+            "chapter": "01"
+          },
+          {
+            "peak": 255,
+            "change": 13.788,
+            "at": 0.08333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 28.13,
+            "mae": null,
+            "chapter": "01"
+          },
+          {
+            "peak": 255,
+            "change": 15.138,
+            "at": 0.08733,
+            "overflow": false,
+            "detail": "full",
+            "mean": 30.27,
+            "mae": null,
+            "chapter": "02"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 58.807,
+            "at": 0.16267,
+            "overflow": false,
+            "detail": "full",
+            "mean": 74.27,
+            "mae": null,
+            "chapter": "02"
+          },
+          {
+            "peak": 255,
+            "change": 36.021,
+            "at": 0.16667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 79.52,
+            "mae": null,
+            "chapter": "03"
+          },
+          {
+            "peak": 255,
+            "change": 37.94,
+            "at": 0.17067,
+            "overflow": false,
+            "detail": "full",
+            "mean": 79.92,
+            "mae": null,
+            "chapter": "03"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 36.783,
+            "at": 0.246,
+            "overflow": false,
+            "detail": "full",
+            "mean": 44.75,
+            "mae": null,
+            "chapter": "03"
+          },
+          {
+            "peak": 252,
+            "change": 20.373,
+            "at": 0.25,
+            "overflow": false,
+            "detail": "full",
+            "mean": 44.31,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 253,
+            "change": 20.885,
+            "at": 0.254,
+            "overflow": false,
+            "detail": "full",
+            "mean": 45.47,
+            "mae": null,
+            "chapter": "04"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 48.455,
+            "at": 0.32933,
+            "overflow": false,
+            "detail": "full",
+            "mean": 52.85,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 255,
+            "change": 17.214,
+            "at": 0.33333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 52.25,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 255,
+            "change": 18.49,
+            "at": 0.33733,
+            "overflow": false,
+            "detail": "full",
+            "mean": 53.29,
+            "mae": null,
+            "chapter": "05"
+          }
+        ],
+        [
+          {
+            "peak": 252,
+            "change": 58.774,
+            "at": 0.41267,
+            "overflow": false,
+            "detail": "full",
+            "mean": 68.22,
+            "mae": null,
+            "chapter": "05"
+          },
+          {
+            "peak": 249,
+            "change": 27.284,
+            "at": 0.41667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 70,
+            "mae": null,
+            "chapter": "06"
+          },
+          {
+            "peak": 246,
+            "change": 21.975,
+            "at": 0.42067,
+            "overflow": false,
+            "detail": "full",
+            "mean": 73.77,
+            "mae": null,
+            "chapter": "06"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 60.454,
+            "at": 0.496,
+            "overflow": false,
+            "detail": "full",
+            "mean": 75.84,
+            "mae": null,
+            "chapter": "06"
+          },
+          {
+            "peak": 255,
+            "change": 51.127,
+            "at": 0.5,
+            "overflow": false,
+            "detail": "full",
+            "mean": 57.84,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 255,
+            "change": 47.336,
+            "at": 0.504,
+            "overflow": false,
+            "detail": "full",
+            "mean": 38.71,
+            "mae": null,
+            "chapter": "07"
+          }
+        ],
+        [
+          {
+            "peak": 251,
+            "change": 41.328,
+            "at": 0.57933,
+            "overflow": false,
+            "detail": "full",
+            "mean": 58.36,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 250,
+            "change": 26.108,
+            "at": 0.58333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 67.98,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 250,
+            "change": 35.594,
+            "at": 0.58733,
+            "overflow": false,
+            "detail": "full",
+            "mean": 63.7,
+            "mae": null,
+            "chapter": "08"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 67.05,
+            "at": 0.66267,
+            "overflow": false,
+            "detail": "full",
+            "mean": 61.42,
+            "mae": null,
+            "chapter": "08"
+          },
+          {
+            "peak": 255,
+            "change": 39.577,
+            "at": 0.66667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 63.5,
+            "mae": null,
+            "chapter": "09"
+          },
+          {
+            "peak": 255,
+            "change": 41.987,
+            "at": 0.67067,
+            "overflow": false,
+            "detail": "full",
+            "mean": 57.22,
+            "mae": null,
+            "chapter": "09"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 35.942,
+            "at": 0.746,
+            "overflow": false,
+            "detail": "full",
+            "mean": 34.49,
+            "mae": null,
+            "chapter": "09"
+          },
+          {
+            "peak": 255,
+            "change": 13.894,
+            "at": 0.75,
+            "overflow": false,
+            "detail": "full",
+            "mean": 32.17,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 15.854,
+            "at": 0.754,
+            "overflow": false,
+            "detail": "full",
+            "mean": 29.94,
+            "mae": null,
+            "chapter": "10"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 40.172,
+            "at": 0.82933,
+            "overflow": false,
+            "detail": "full",
+            "mean": 35.03,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 29.342,
+            "at": 0.83333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 37.56,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 29.306,
+            "at": 0.83733,
+            "overflow": false,
+            "detail": "full",
+            "mean": 38.16,
+            "mae": null,
+            "chapter": "11"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 38.224,
+            "at": 0.91267,
+            "overflow": false,
+            "detail": "full",
+            "mean": 34.91,
+            "mae": null,
+            "chapter": "11"
+          },
+          {
+            "peak": 255,
+            "change": 4.762,
+            "at": 0.91667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 38.87,
+            "mae": null,
+            "chapter": "12"
+          },
+          {
+            "peak": 255,
+            "change": 4.768,
+            "at": 0.92067,
+            "overflow": false,
+            "detail": "full",
+            "mean": 39.06,
+            "mae": null,
+            "chapter": "12"
+          }
+        ]
+      ],
+      "resume": {
+        "held": true,
+        "peak": 238,
+        "change": 45.126,
+        "at": 0.54167,
+        "overflow": false,
+        "detail": "full",
+        "mean": 27.33,
+        "mae": 0.306,
+        "chapter": "07"
+      },
+      "navigation": true,
+      "reloadMAE": 0.579,
+      "reopen": {
+        "peak": 212,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 21.23,
+        "mae": null,
+        "chapter": "01"
+      },
+      "booking": true
+    },
+    {
+      "id": "firefox-390-film",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "start": {
+        "peak": 200,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 12.83,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 243,
+          "change": 3.84,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 14.69,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 31.142,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 33.3,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 34.496,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 18.99,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 254,
+          "change": 37.665,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.86,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 44.916,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.12,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 251,
+          "change": 46.113,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 38.1,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 31.926,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 19.9,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 56.833,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.56,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 251,
+          "change": 56.487,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 30.53,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 48.605,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 45.22,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 251,
+          "change": 42.269,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 12.4,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 227,
+          "change": 80.832,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 89.1,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 80.6,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.52,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.233,
+        1.047,
+        1.324,
+        0.701,
+        1.433,
+        1.109
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 23.487,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.95,
+        "mae": 0.701,
+        "chapter": "03"
+      },
+      "cuts": [
+        [
+          {
+            "peak": 249,
+            "change": 9.277,
+            "at": 0.07933,
+            "overflow": false,
+            "detail": "full",
+            "mean": 17,
+            "mae": null,
+            "chapter": "01"
+          },
+          {
+            "peak": 247,
+            "change": 7.996,
+            "at": 0.08333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 17.92,
+            "mae": null,
+            "chapter": "01"
+          },
+          {
+            "peak": 253,
+            "change": 8.82,
+            "at": 0.08733,
+            "overflow": false,
+            "detail": "full",
+            "mean": 18.58,
+            "mae": null,
+            "chapter": "02"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 54.021,
+            "at": 0.16267,
+            "overflow": false,
+            "detail": "full",
+            "mean": 60.67,
+            "mae": null,
+            "chapter": "02"
+          },
+          {
+            "peak": 255,
+            "change": 32.279,
+            "at": 0.16667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 62.17,
+            "mae": null,
+            "chapter": "03"
+          },
+          {
+            "peak": 255,
+            "change": 37.372,
+            "at": 0.17067,
+            "overflow": false,
+            "detail": "full",
+            "mean": 63.31,
+            "mae": null,
+            "chapter": "03"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 26.509,
+            "at": 0.246,
+            "overflow": false,
+            "detail": "full",
+            "mean": 31.44,
+            "mae": null,
+            "chapter": "03"
+          },
+          {
+            "peak": 252,
+            "change": 14.462,
+            "at": 0.25,
+            "overflow": false,
+            "detail": "full",
+            "mean": 33.92,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 243,
+            "change": 15.767,
+            "at": 0.254,
+            "overflow": false,
+            "detail": "full",
+            "mean": 34.3,
+            "mae": null,
+            "chapter": "04"
+          }
+        ],
+        [
+          {
+            "peak": 250,
+            "change": 43.694,
+            "at": 0.32933,
+            "overflow": false,
+            "detail": "full",
+            "mean": 46.79,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 249,
+            "change": 14.833,
+            "at": 0.33333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 47.21,
+            "mae": null,
+            "chapter": "04"
+          },
+          {
+            "peak": 255,
+            "change": 14.947,
+            "at": 0.33733,
+            "overflow": false,
+            "detail": "full",
+            "mean": 48.6,
+            "mae": null,
+            "chapter": "05"
+          }
+        ],
+        [
+          {
+            "peak": 246,
+            "change": 44.471,
+            "at": 0.41267,
+            "overflow": false,
+            "detail": "full",
+            "mean": 40.75,
+            "mae": null,
+            "chapter": "05"
+          },
+          {
+            "peak": 248,
+            "change": 13.487,
+            "at": 0.41667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 37.24,
+            "mae": null,
+            "chapter": "06"
+          },
+          {
+            "peak": 246,
+            "change": 5.556,
+            "at": 0.42067,
+            "overflow": false,
+            "detail": "full",
+            "mean": 35.97,
+            "mae": null,
+            "chapter": "06"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 33.059,
+            "at": 0.496,
+            "overflow": false,
+            "detail": "full",
+            "mean": 31.43,
+            "mae": null,
+            "chapter": "06"
+          },
+          {
+            "peak": 219,
+            "change": 26.911,
+            "at": 0.5,
+            "overflow": false,
+            "detail": "full",
+            "mean": 15.95,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 236,
+            "change": 12.743,
+            "at": 0.504,
+            "overflow": false,
+            "detail": "full",
+            "mean": 19.83,
+            "mae": null,
+            "chapter": "07"
+          }
+        ],
+        [
+          {
+            "peak": 246,
+            "change": 28.894,
+            "at": 0.57933,
+            "overflow": false,
+            "detail": "full",
+            "mean": 41.55,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 230,
+            "change": 9.798,
+            "at": 0.58333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 45.18,
+            "mae": null,
+            "chapter": "07"
+          },
+          {
+            "peak": 242,
+            "change": 17.595,
+            "at": 0.58733,
+            "overflow": false,
+            "detail": "full",
+            "mean": 43.68,
+            "mae": null,
+            "chapter": "08"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 72.935,
+            "at": 0.66267,
+            "overflow": false,
+            "detail": "full",
+            "mean": 65.97,
+            "mae": null,
+            "chapter": "08"
+          },
+          {
+            "peak": 255,
+            "change": 39.597,
+            "at": 0.66667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 62.09,
+            "mae": null,
+            "chapter": "09"
+          },
+          {
+            "peak": 255,
+            "change": 38.728,
+            "at": 0.67067,
+            "overflow": false,
+            "detail": "full",
+            "mean": 54.14,
+            "mae": null,
+            "chapter": "09"
+          }
+        ],
+        [
+          {
+            "peak": 254,
+            "change": 46.258,
+            "at": 0.746,
+            "overflow": false,
+            "detail": "full",
+            "mean": 64.71,
+            "mae": null,
+            "chapter": "09"
+          },
+          {
+            "peak": 255,
+            "change": 23.686,
+            "at": 0.75,
+            "overflow": false,
+            "detail": "full",
+            "mean": 54.01,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 27.209,
+            "at": 0.754,
+            "overflow": false,
+            "detail": "full",
+            "mean": 45.97,
+            "mae": null,
+            "chapter": "10"
+          }
+        ],
+        [
+          {
+            "peak": 255,
+            "change": 40.589,
+            "at": 0.82933,
+            "overflow": false,
+            "detail": "full",
+            "mean": 22.99,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 255,
+            "change": 15.449,
+            "at": 0.83333,
+            "overflow": false,
+            "detail": "full",
+            "mean": 21.98,
+            "mae": null,
+            "chapter": "10"
+          },
+          {
+            "peak": 250,
+            "change": 13.927,
+            "at": 0.83733,
+            "overflow": false,
+            "detail": "full",
+            "mean": 21.25,
+            "mae": null,
+            "chapter": "11"
+          }
+        ],
+        [
+          {
+            "peak": 254,
+            "change": 66.932,
+            "at": 0.91267,
+            "overflow": false,
+            "detail": "full",
+            "mean": 70.22,
+            "mae": null,
+            "chapter": "11"
+          },
+          {
+            "peak": 255,
+            "change": 1.905,
+            "at": 0.91667,
+            "overflow": false,
+            "detail": "full",
+            "mean": 72.12,
+            "mae": null,
+            "chapter": "12"
+          },
+          {
+            "peak": 242,
+            "change": 3.055,
+            "at": 0.92067,
+            "overflow": false,
+            "detail": "full",
+            "mean": 72.62,
+            "mae": null,
+            "chapter": "12"
+          }
+        ]
+      ],
+      "resume": {
+        "held": true,
+        "peak": 239,
+        "change": 79.587,
+        "at": 0.54167,
+        "overflow": false,
+        "detail": "full",
+        "mean": 19.94,
+        "mae": 0.36,
+        "chapter": "07"
+      },
+      "orientation": [
+        {
+          "peak": 255,
+          "change": 38.856,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 26.01,
+          "mae": 33.456,
+          "chapter": "09"
+        },
+        {
+          "peak": 255,
+          "change": 37.388,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 19.02,
+          "mae": 0.601,
+          "chapter": "03"
+        }
+      ],
+      "reloadMAE": 0.601,
+      "reopen": {
+        "peak": 179,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 11.82,
+        "mae": null,
+        "chapter": "01"
+      },
+      "booking": true
+    },
+    {
+      "id": "firefox-375-film",
+      "version": "162.0.1",
+      "width": 375,
+      "height": 667,
+      "dpr": 2,
+      "errors": [],
+      "start": {
+        "peak": 180,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 13.48,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 242,
+          "change": 6.066,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 16.93,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 38.347,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 39.06,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 39.954,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 22.72,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 241,
+          "change": 47.353,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 47.6,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 46.668,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 53.01,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 247,
+          "change": 50.625,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 45.52,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 238,
+          "change": 37.928,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 24.7,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 68.336,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 62.69,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 61.705,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 29.29,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 43.744,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 43.6,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 255,
+          "change": 41.601,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 13.84,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 228,
+          "change": 74.471,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 82,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 30,
+        "change": 73.787,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.23,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.506,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 27.188,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "atlas",
+        "mean": 22.72,
+        "mae": 0,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "firefox-428-film",
+      "version": "162.0.1",
+      "width": 428,
+      "height": 926,
+      "dpr": 3,
+      "errors": [],
+      "start": {
+        "peak": 181,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 11.66,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 243,
+          "change": 5.063,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 14.69,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 31.066,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 33.3,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 34.225,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 18.87,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 254,
+          "change": 37.326,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 37.06,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 44.6,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.12,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 251,
+          "change": 46.103,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 38.27,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 237,
+          "change": 31.909,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 19.96,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 56.815,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.66,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 253,
+          "change": 56.366,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 30.73,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 48.432,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 45.15,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 233,
+          "change": 42.221,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 12.4,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 227,
+          "change": 81.235,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 89.25,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 80.695,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.57,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.363,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1.069,
+        0,
+        1.419,
+        0.936
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 23.442,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "atlas",
+        "mean": 18.89,
+        "mae": 0.517,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "firefox-360-film",
+      "version": "162.0.1",
+      "width": 360,
+      "height": 800,
+      "dpr": 3,
+      "errors": [],
+      "start": {
+        "peak": 175,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 12.23,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 243,
+          "change": 5.229,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 14.91,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 32.451,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 33.76,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 33.961,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 18.42,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 252,
+          "change": 35.651,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 35.39,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 43.208,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 51.58,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 251,
+          "change": 46.222,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.25,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 30.976,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 19.59,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 55.122,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 50.43,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 250,
+          "change": 58.945,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 30.73,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 50.509,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 46.94,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 244,
+          "change": 43.856,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 12.31,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 227,
+          "change": 81.652,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 89.79,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 81.225,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.58,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.302,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 22.943,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "atlas",
+        "mean": 18.42,
+        "mae": 0,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "firefox-412-film",
+      "version": "162.0.1",
+      "width": 412,
+      "height": 915,
+      "dpr": 2.625,
+      "errors": [],
+      "start": {
+        "peak": 209,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 13.63,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 244,
+          "change": 3.703,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 14.9,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 32.641,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 33.86,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 34.135,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 18.47,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 253,
+          "change": 35.8,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 35.37,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 43.306,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 51.54,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 252,
+          "change": 46.239,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.21,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 30.991,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 19.61,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 55.165,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 50.47,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 253,
+          "change": 58.962,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 30.73,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 50.666,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 47.01,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 242,
+          "change": 44.099,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 12.37,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 228,
+          "change": 81.867,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 89.85,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 30,
+        "change": 81.303,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.56,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.338,
+        0,
+        0,
+        0.687,
+        0,
+        1.313,
+        2.314,
+        0.593,
+        1.567,
+        1.12
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 23.173,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 18.48,
+        "mae": 1.492,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "firefox-768-film",
+      "version": "162.0.1",
+      "width": 768,
+      "height": 1024,
+      "dpr": 2,
+      "errors": [],
+      "start": {
+        "peak": 229,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 20.44,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 250,
+          "change": 3.71,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 21.38,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 44.787,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 43.83,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 45.018,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 30.44,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 251,
+          "change": 58.46,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 60.48,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 49.778,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 54.26,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 251,
+          "change": 57.659,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 60.91,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 50.689,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 32.92,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 86.768,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 79.23,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 68.329,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 20.52,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 41.547,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 43.99,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 255,
+          "change": 42.546,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 17.5,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 236,
+          "change": 63.069,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 70.93,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 63.165,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 7.79,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.623,
+        0.507,
+        0.447,
+        1.454,
+        0.635,
+        0.798,
+        5.46,
+        0.506,
+        1.649,
+        1.685
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 36.496,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 30.32,
+        "mae": 2.447,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "firefox-320-film",
+      "version": "162.0.1",
+      "width": 320,
+      "height": 568,
+      "dpr": 2,
+      "errors": [],
+      "start": {
+        "peak": 192,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 14.19,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 244,
+          "change": 5.228,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 16.67,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 38.158,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 39.1,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 39.885,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 22.81,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 244,
+          "change": 47.455,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 47.53,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 46.455,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 52.99,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 255,
+          "change": 50.411,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 45.34,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 238,
+          "change": 37.903,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 24.79,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 68.625,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 62.95,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 60.983,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 28.45,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 43.578,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 43.88,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 247,
+          "change": 41.777,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 13.69,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 228,
+          "change": 74.509,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 82.19,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 29,
+        "change": 73.956,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 8.25,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.539,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 27.218,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "full",
+        "mean": 22.71,
+        "mae": 1.677,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "firefox-844-film",
+      "version": "162.0.1",
+      "width": 844,
+      "height": 390,
+      "dpr": 3,
+      "errors": [],
+      "start": {
+        "peak": 241,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 27.85,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 254,
+          "change": 4.389,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 29.4,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 44.376,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 37.39,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 38.534,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 18.78,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 239,
+          "change": 36.993,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 36.67,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 255,
+          "change": 51.282,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 58.42,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 254,
+          "change": 70.684,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 90.9,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 239,
+          "change": 81.809,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 20.24,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 77.879,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 72.78,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 64.234,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 26.26,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 40.992,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 38.41,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 252,
+          "change": 40.256,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 26.22,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 226,
+          "change": 44.336,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 49.27,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 30,
+        "change": 42.164,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 7.26,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.366,
+        0,
+        0.666,
+        0.196,
+        1.064,
+        1.633,
+        1.343,
+        0.34,
+        1.134,
+        1.395
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 38.971,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "atlas",
+        "mean": 18.78,
+        "mae": 0.34,
+        "chapter": "03"
+      },
+      "booking": true
+    },
+    {
+      "id": "firefox-390-reduced",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": [],
+      "travel": 0,
+      "booking": true
+    },
+    {
+      "id": "firefox-1440-noGL",
+      "version": "162.0.1",
+      "width": 1440,
+      "height": 900,
+      "dpr": 1,
+      "errors": [],
+      "start": {
+        "peak": 134,
+        "change": null,
+        "at": 0,
+        "overflow": false,
+        "detail": "full",
+        "mean": 14.41,
+        "mae": null,
+        "chapter": "01"
+      },
+      "frames": {
+        "0.041666666666666664": {
+          "peak": 243,
+          "change": 12.932,
+          "at": 0.04167,
+          "overflow": false,
+          "detail": "full",
+          "mean": 23.7,
+          "mae": null,
+          "chapter": "01"
+        },
+        "0.125": {
+          "peak": 255,
+          "change": 41.776,
+          "at": 0.125,
+          "overflow": false,
+          "detail": "full",
+          "mean": 36.65,
+          "mae": null,
+          "chapter": "02"
+        },
+        "0.20833333333333334": {
+          "peak": 255,
+          "change": 39.72,
+          "at": 0.20833,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 25.63,
+          "mae": null,
+          "chapter": "03"
+        },
+        "0.2916666666666667": {
+          "peak": 252,
+          "change": 53.073,
+          "at": 0.29167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 52.64,
+          "mae": null,
+          "chapter": "04"
+        },
+        "0.375": {
+          "peak": 253,
+          "change": 47.45,
+          "at": 0.375,
+          "overflow": false,
+          "detail": "full",
+          "mean": 53.99,
+          "mae": null,
+          "chapter": "05"
+        },
+        "0.4583333333333333": {
+          "peak": 255,
+          "change": 61.897,
+          "at": 0.45833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 80.31,
+          "mae": null,
+          "chapter": "06"
+        },
+        "0.5416666666666666": {
+          "peak": 237,
+          "change": 70.98,
+          "at": 0.54167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 27.37,
+          "mae": null,
+          "chapter": "07"
+        },
+        "0.625": {
+          "peak": 255,
+          "change": 82.471,
+          "at": 0.625,
+          "overflow": false,
+          "detail": "full",
+          "mean": 79.56,
+          "mae": null,
+          "chapter": "08"
+        },
+        "0.7083333333333334": {
+          "peak": 255,
+          "change": 69.322,
+          "at": 0.70833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 25.92,
+          "mae": null,
+          "chapter": "09"
+        },
+        "0.7916666666666666": {
+          "peak": 255,
+          "change": 42.802,
+          "at": 0.79167,
+          "overflow": false,
+          "detail": "atlas",
+          "mean": 40.59,
+          "mae": null,
+          "chapter": "10"
+        },
+        "0.875": {
+          "peak": 255,
+          "change": 44.616,
+          "at": 0.875,
+          "overflow": false,
+          "detail": "full",
+          "mean": 32.17,
+          "mae": null,
+          "chapter": "11"
+        },
+        "0.9583333333333334": {
+          "peak": 252,
+          "change": 49.421,
+          "at": 0.95833,
+          "overflow": false,
+          "detail": "full",
+          "mean": 54.19,
+          "mae": null,
+          "chapter": "12"
+        }
+      },
+      "end": {
+        "peak": 34,
+        "change": 46.642,
+        "at": 1,
+        "overflow": false,
+        "detail": "full",
+        "mean": 7.68,
+        "mae": null,
+        "chapter": "12",
+        "actionable": true
+      },
+      "reverseMAE": [
+        0,
+        0,
+        0.505,
+        0,
+        0,
+        0.064,
+        0.544,
+        0.658,
+        0.754,
+        0.159,
+        0.499,
+        0.758
+      ],
+      "burst": {
+        "peak": 255,
+        "change": 37.932,
+        "at": 0.20833,
+        "overflow": false,
+        "detail": "atlas",
+        "mean": 25.64,
+        "mae": 0.159,
+        "chapter": "03"
+      },
+      "blocked": 1,
+      "booking": true
+    },
+    {
+      "id": "firefox-390-noJS",
+      "version": "162.0.1",
+      "width": 390,
+      "height": 844,
+      "dpr": 3,
+      "errors": []
+    }
+  ]
+}

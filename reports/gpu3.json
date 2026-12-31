@@ -2,25 +2,25 @@
   {
     "quality": "auto",
     "start": {
-      "progress": "0.00000",
       "detail": "full",
+      "progress": "0.00000",
       "quality": "lite",
-      "probe": "12.40",
+      "probe": "8.10",
       "ready": "true",
       "settled": "true"
     },
     "samples": [
       {
         "t": 0.23,
-        "mean": 35.83425925925926
+        "mean": 35.83761574074074
       }
     ],
     "errors": [],
     "end": {
-      "progress": "0.22995",
       "detail": "full",
+      "progress": "0.22995",
       "quality": "lite",
-      "probe": "12.40",
+      "probe": "8.10",
       "ready": "true",
       "settled": "true"
     }
