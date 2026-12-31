@@ -38,27 +38,27 @@ export function shot(c,w,h,u,intro,a,player,position){
     const t=E(.75,2.55),f=E(1.67,2.54)
     const base=vertical?Math.min(w/1100,h/900):w/1740
     const z=macro(base*(.955+.045*intro),m/112,t)
-    const X=cx+(1004-(vertical?928:776))*base*(1-t)
-    const Y=mix(h*(vertical?.61:.54)-18*base,cy,t)
-    c.save();c.translate(X,Y);c.scale(z,z);c.translate(-1004,-477)
+    const X=cx+(1010-(vertical?928:776))*base*(1-t)
+    const Y=mix(h*(vertical?.61:.54)-22*base,cy,t)
+    c.save();c.translate(X,Y);c.scale(z,z);c.translate(-1010,-473)
     c.globalAlpha=.21+.71*intro+.08*E(0,1)
     c.drawImage(a.car,0,0)
     const beam=E(.79,1.29)*(1-E(1.85,2.56))
-    for(const x of [526,1004])light(c,x,x===526?470:477,152,beam*.88)
+    for(const x of [526,1010])light(c,x,x===526?470:473,152,beam*.88)
     const sweep=(intro+E(0,.92))/2
     light(c,1880*sweep,476,310,.27*Math.sin(sweep*Math.PI),'205,240,229')
     c.restore()
-    for(const [y,d] of [[Y-477*z,1],[Y+464*z,-1]]){
+    for(const [y,d] of [[Y-473*z,1],[Y+468*z,-1]]){
       const g=c.createLinearGradient(0,y,0,y+d*z*130)
       g.addColorStop(0,'#030506');g.addColorStop(1,'#03050600')
       c.fillStyle=g;c.fillRect(0,y,w,d*z*130)
     }
     if(u<1.67)return
     c.save();c.translate(X,Y)
-    const r=mix(z*54,m*(.41+.34*E(2.45,3.8)),f)
-    const outer=portal(cx,cy,0,w,h,E(1.8,2.74))
+    const r=mix(z*61,m*(.41+.34*E(2.45,3.8)),f)
+    const outer=portal(cx,cy,0,w,h,E(1.86,2.57))
     shade(outer*1.72)
-    detail('lamp',E(1.74,3.48),r,Math.min(1,f*2.7),-.59*(1-f),.63+.37*f)
+    detail('lamp',E(1.74,3.48),r,Math.min(1,f*2.7),.94*(1-E(2.07,2.55)),.55+.45*E(2.06,2.55))
     light(c,0,0,r*1.25,1.1*(1-f))
     reflection(c,r,E(2.08,3.25),.8)
     glass(c,r,E(2.45,3.42))

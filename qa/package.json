@@ -1,1 +1,1 @@
-{"private":true,"scripts":{"test":"node test.mjs"},"devDependencies":{"playwright":"1.66.1"}}
+{"private":true,"scripts":{"test":"node v3.mjs"},"devDependencies":{"playwright":"1.66.1"}}
